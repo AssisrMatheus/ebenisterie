@@ -45,6 +45,10 @@ VITE_PROGRESS_STORE=server pnpm run deploy
 
 After changing `src/db/schema.ts`: `pnpm db:generate` (writes SQL to `./drizzle`), then migrate.
 
+## Install & offline (PWA)
+
+The app installs to the home screen (`public/manifest.webmanifest`, icons in `public/pwa/`; Settings shows an **Install** button on Chromium and the Share → Add to Home Screen hint on iOS) and works offline. vite-plugin-pwa doesn't run under TanStack Start's build, so `src/pwa/vitePlugin.ts` emits `/sw.js` from `src/pwa/sw.js` at build time. On install it precaches the shell, the hashed bundle and the public assets (~6 MB). The Codex term photos (`public/terms/`, ~10 MB) download in the background afterwards. The worker version is a hash of those files, so each deploy that changes them ships a new worker. There's no worker in `pnpm dev`; use `pnpm build && pnpm preview` to try it.
+
 ## Run
 
 ```sh

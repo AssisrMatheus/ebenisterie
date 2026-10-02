@@ -2,13 +2,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
 import clsx from "clsx";
-import { BookOpen, Dices, Home, Ruler, Settings } from "lucide-react";
+import { BookOpen, Dices, Download, Home, Ruler, Settings } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { unlockAll } from "#/lib/devFlags";
 import { useHotkeys } from "#/lib/hotkeys";
 import { useTRPC } from "#/integrations/trpc/react";
 import { localeLabels, useLocale } from "#/lib/i18n";
 import { levelOf } from "#/lib/level";
+import { promptInstall, useInstallMode } from "#/lib/pwa";
 import { play, setSoundEnabled, unlockAudio } from "#/lib/sfx";
 import { m } from "#/paraglide/messages";
 import type { Locale } from "#/paraglide/runtime";
@@ -149,6 +150,7 @@ function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 	const [confirmReset, setConfirmReset] = useState(false);
 	const [name, setName] = useState(profile.data?.name ?? "");
 	const [units, setUnits] = useState(() => getPlanUnits());
+	const install = useInstallMode();
 
 	useEffect(() => {
 		if (profile.data) setName(profile.data.name);
@@ -218,6 +220,20 @@ function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 					className="h-11 w-full rounded-2xl border-2 border-alloy bg-ground px-3 font-semibold outline-none focus:border-crayon"
 				/>
 			</label>
+			{install && (
+				<div className="flex items-center justify-between gap-4">
+					<div>
+						<div className="font-semibold">{m.install_app()}</div>
+						<div className="text-sm text-graphite">{install === "ios" ? m.install_ios() : m.install_app_hint()}</div>
+					</div>
+					{install === "prompt" && (
+						<Button tone="sheet" size="sm" onClick={() => void promptInstall()}>
+							<Download className="size-4" />
+							{m.install_button()}
+						</Button>
+					)}
+				</div>
+			)}
 			<div className="border-t-2 border-alloy pt-3">
 				{confirmReset ? (
 					<div className="flex items-center justify-between gap-2">
