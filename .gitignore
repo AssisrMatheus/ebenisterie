@@ -13,3 +13,5 @@ __unconfig*
 todos.json
 data/
 src/paraglide
+.dev.vars*
+.claude/design-roll.session.json

@@ -1,0 +1,43 @@
+# Type pairs: display face / text face, all on Google Fonts and Fontsource.
+# Faces the scanner flags (Inter, Roboto, Space Grotesk, Geist, Syne, Sora,
+# Instrument Serif, Fraunces, Cal Sans) are left out.
+Big Shoulders Display / Literata
+Bricolage Grotesque / Source Serif 4
+Unbounded / Atkinson Hyperlegible
+Archivo Black / Archivo
+Gloock / Figtree
+DM Serif Display / Karla
+Young Serif / Hanken Grotesk
+Bebas Neue / Spectral
+Anton / Libre Franklin
+Alfa Slab One / Public Sans
+Rubik Mono One / Rubik
+Bungee / Work Sans
+Darker Grotesque / Newsreader
+Familjen Grotesk / Crimson Pro
+Schibsted Grotesk / Gelasio
+Epilogue / Zilla Slab
+Chivo / Chivo Mono
+Red Hat Display / Red Hat Mono
+IBM Plex Sans Condensed / IBM Plex Serif
+Bodoni Moda / Commissioner
+Libre Caslon Display / Libre Caslon Text
+Cormorant Garamond / Onest
+Abril Fatface / Lora
+Six Caps / Alegreya Sans
+League Gothic / Bitter
+Tilt Warp / Lexend
+Shrikhand / Golos Text
+Yeseva One / Josefin Sans
+Cinzel / EB Garamond
+Major Mono Display / Azeret Mono
+Silkscreen / Martian Mono
+Special Elite / Courier Prime
+Pathway Extreme / Old Standard TT
+Antonio / Barlow
+Ultra / Arvo
+Prata / Radio Canada
+Italiana / Overpass
+Bagel Fat One / Mulish
+Climate Crisis / Fragment Mono
+Federo / Alegreya

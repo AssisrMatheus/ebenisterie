@@ -21,15 +21,47 @@ Nothing is a photo: every piece is rendered with a **procedural solid-wood shade
 
 ## Stack
 
-Vite · TanStack Start (SPA mode) + Router · tRPC over a Start server route → Drizzle + SQLite (`better-sqlite3`, file `data/ebeniste.db`, auto-created) · React Three Fiber + drei · anime.js (with its three.js adapter) · Paraglide JS · Base UI · Tailwind 4 · ts-fsrs.
+Vite · TanStack Start (SPA mode) + Router on **Cloudflare Workers** (`@cloudflare/vite-plugin`, `wrangler.jsonc`) · tRPC · React Three Fiber + drei · anime.js (with its three.js adapter) · Paraglide JS · Base UI · Tailwind 4 · ts-fsrs.
+
+## Progress storage
+
+All content is code (`src/data/`); only player progress is stored. The tRPC router takes a `ProgressStore` from its context and wraps it in `createProgressService` (`src/progress/service.ts`), which owns the rules (XP, shavings, streaks, FSRS). A store is any adapter implementing `src/progress/store.ts`:
+
+| Adapter | Where | Used when |
+|---|---|---|
+| `adapters/local-storage.ts` | the browser's `localStorage` | `VITE_PROGRESS_STORE=local` (default): the router runs in the browser through tRPC's `localLink`, no server or database |
+| `adapters/drizzle.ts` | any Drizzle SQLite DB: Cloudflare D1, or better-sqlite3 / libSQL on a Node server | `VITE_PROGRESS_STORE=server`: the browser calls `/api/trpc` on the Worker, which uses D1 (binding `DB`) |
+
+To add another backend, implement `ProgressStore` and pass it as `{ store }` in a tRPC context (`root-provider.tsx` for the browser, `src/routes/api.trpc.$.tsx` for the server).
+
+Server mode (D1): uncomment `d1_databases` in `wrangler.jsonc`, then
+
+```sh
+pnpm exec wrangler d1 create ebenisterie --binding DB --update-config
+pnpm db:migrate:local      # local D1 for `pnpm dev` (state in .wrangler/)
+pnpm db:migrate:remote
+VITE_PROGRESS_STORE=server pnpm run deploy
+```
+
+After changing `src/db/schema.ts`: `pnpm db:generate` (writes SQL to `./drizzle`), then migrate.
 
 ## Run
 
 ```sh
 pnpm install
-pnpm dev          # http://localhost:3000 (also exposed on your LAN for phone testing)
-pnpm build && pnpm start
+pnpm dev          # http://localhost:3000, runs in workerd (also exposed on your LAN for phone testing)
+pnpm build && pnpm preview
 ```
+
+## Deploy (Cloudflare Workers, Free plan)
+
+```sh
+pnpm exec wrangler login
+pnpm run deploy   # vite build && wrangler deploy
+```
+
+Run `pnpm cf-typegen` after editing `wrangler.jsonc` to refresh `worker-configuration.d.ts`.
+With the default local store the Worker only serves the app shell and static assets, and needs no bindings. In server mode, mind the D1 Free limits: 100 bound parameters and 50 queries per request (the review queue looks its keys up in chunks of 100).
 
 UI strings live in `scripts/messages.py` → `pnpm messages` regenerates `messages/*.json`.
 Content: `src/data/{species,cuts,glossary,lessons}.ts` (aligned with the DEP 5352 learning guides; see `research/books-notes.md`).

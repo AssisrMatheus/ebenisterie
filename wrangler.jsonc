@@ -1,0 +1,21 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ebenisterie",
+	"compatibility_date": "2026-10-02",
+	"compatibility_flags": ["nodejs_compat"],
+	"main": "@tanstack/react-start/server-entry",
+	"observability": {
+		"enabled": true,
+	},
+	// Progress is kept in the browser (localStorage) by default, so no database is bound.
+	// To store it server-side in D1 instead: uncomment, run
+	// `pnpm exec wrangler d1 create ebenisterie --binding DB --update-config`,
+	// `pnpm db:migrate:remote`, and build with VITE_PROGRESS_STORE=server.
+	// "d1_databases": [
+	// 	{
+	// 		"binding": "DB",
+	// 		"database_name": "ebenisterie",
+	// 		"migrations_dir": "drizzle",
+	// 	},
+	// ],
+}

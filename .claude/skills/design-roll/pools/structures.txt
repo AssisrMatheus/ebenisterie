@@ -1,0 +1,24 @@
+# Macrostructures: the page's overall shape, chosen before any styling.
+# The broadsheet and the SaaS card kit are left out on purpose (catalog SD3, L1, L2).
+One continuous document scroll with no cards and no section boxes
+Fixed identity panel on one side, content scrolls on the other
+Dense index list beside a detail pane that fills the remaining space
+The primary data table is the hero, chrome stays minimal around it
+Poster grid of unequal tiles with type set large enough to read as image
+Two-page book spread with a center gutter, margins and folios
+Physical tabs along one edge that switch the whole workspace
+Everything strung along one timeline axis, horizontal or vertical
+One large interactive canvas with floating tool palettes
+Full-width horizontal bands, each with its own ground color
+Fixed instrument panel of readouts and gauges that fits one screen
+Layered collage with overlapping and rotated elements that collide on purpose
+Narrow reading column with wide margins for sidenotes and annotations
+The whole interface is one oversized physical object such as a ticket, card or label
+Bottom-anchored controls with content stacking upward from the base
+Sections that advance sideways on a horizontal track
+A single query field on top with results streaming beneath it
+Thick tool rail with labeled tools beside a large workspace
+A diagram or map with a legend that acts as the navigation
+Calendar-style grid where each cell holds an item
+Split screen with two equal halves that answer each other
+Stacked sheets with offset edges like a pile of paper

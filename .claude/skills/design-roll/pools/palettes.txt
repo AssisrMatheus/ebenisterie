@@ -1,0 +1,19 @@
+# Palette strategies: how color is distributed. The hues come from the lens and the subject.
+# Cream + terracotta and near-black + acid green are left out (catalog SD1, SD2).
+Two-ink print: one paper tone plus two spot inks, overlaps make a third color
+One mid-tone ground, neither near-white nor near-black, covering most of the viewport
+A dark ground that is a real hue rather than neutral black, with one light accent
+Monochrome: tints and shades of a single hue, no second hue anywhere
+Full-bleed color blocks where each section owns a flat ground from a four-color set
+Pale tinted ground, saturated dark type, one fluorescent accent under five percent of the area
+Colors sampled from one physical material named in the lens
+Palette pulled from one hero image or illustration, interface chrome stays neutral
+Two complementary hues at equal weight
+Grayscale with one color reserved for state such as selected, live or error
+Alternating light and dark sections with the accent flipping between them
+Duotone imagery matched by flat interface color
+Synthetic colors that do not occur in nature, excluding purple and indigo
+Low-contrast tonal ground with high-contrast type as the only sharp element
+Wayfinding code: each function or category owns one signal color
+Pastel triad on a deep ground
+Warm ground with cool type and accents, or the reverse
