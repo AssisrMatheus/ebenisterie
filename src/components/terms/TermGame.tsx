@@ -4,6 +4,7 @@
  * picture / scene / card and the panel marks the right option.
  */
 import clsx from "clsx";
+import { CrayonMark } from "#/components/ui";
 import { LessonScene } from "#/components/learn/LessonScene";
 import { dataLang, type L10n, useLocale } from "#/lib/i18n";
 import { firstSentence, hasQuizVisual, maskTerm, normalizeSpelling, scoreSpelling, type TermQuestion, termById } from "#/lib/terms/questions";
@@ -50,9 +51,9 @@ export function TermBoard({ q, revealed }: TermProps) {
 
 function DefinitionBox({ text, small }: { text: string; small?: boolean }) {
 	return (
-		<div className={clsx("rounded-2xl border-2 border-rose/40 bg-rose/10", small ? "px-3 py-2" : "p-3")}>
-			<div className="text-xs font-semibold uppercase tracking-widest text-rose-dark">{m.term_definition()}</div>
-			<p className={clsx("font-display leading-snug", small ? "text-sm" : "text-lg")}>{text}</p>
+		<div className={clsx("rounded-2xl border-2 border-ink/40 bg-ink/10", small ? "px-3 py-2" : "p-3")}>
+			<div className="font-display text-sm font-bold text-graphite">{m.term_definition()}</div>
+			<p className={clsx("font-display leading-snug", small ? "text-base" : "text-xl")}>{text}</p>
 		</div>
 	);
 }
@@ -82,17 +83,18 @@ function Options({
 							setAnswer(o);
 						}}
 						className={clsx(
-							"min-h-14 rounded-2xl border-2 border-b-[5px] bg-paper px-3 py-2 text-left leading-tight transition active:translate-y-[2px] active:border-b-2",
-							cols === 2 ? "font-display font-semibold" : "text-sm",
-							picked && !revealed && "!border-sky bg-sky/10 text-sky-dark",
-							!picked && !revealed && "border-sawdust hover:border-rose",
-							state === "correct" && "!border-leaf bg-leaf/15 text-leaf-dark",
-							state === "wrong" && "!border-tomato bg-tomato/10 text-tomato-dark animate-shake",
-							revealed && !state && "border-sawdust opacity-60",
+							"relative min-h-14 rounded-lg border-2 border-b-[5px] bg-sheet px-3 py-2.5 text-left transition active:translate-y-[2px] active:border-b-2",
+							cols === 2 ? "font-display font-bold leading-tight" : "text-base leading-snug",
+							picked && !revealed && "!border-crayon bg-crayon/10 text-crayon-deep",
+							!picked && !revealed && "border-alloy border-b-graphite/50 hover:border-ink",
+							state === "correct" && "!border-crayon bg-crayon/10 text-ink",
+							state === "wrong" && "!border-ink bg-ink/10 text-ink animate-shake",
+							revealed && !state && "border-alloy opacity-60",
 						)}
 					>
 						<span className="block">{label(o)}</span>
-						{s && <span className="mt-0.5 block font-sans text-xs font-normal text-ink-soft">{s}</span>}
+						{s && <span className="mt-0.5 block font-sans text-sm font-normal text-graphite">{s}</span>}
+						{state === "correct" && <CrayonMark kind="right" className="pointer-events-none absolute -top-2.5 -right-2 size-10" />}
 					</button>
 				);
 			})}
@@ -117,15 +119,15 @@ export function TermPanel(props: TermProps) {
 		return (
 			<div className="space-y-2">
 				{hasQuizVisual(d) && <DefinitionBox small text={maskTerm(t(d.def), d)} />}
-				{!revealed && <p className="text-xs text-ink-soft max-lg:hidden">{m.term_type_hint()}</p>}
+				{!revealed && <p className="text-sm text-graphite max-lg:hidden">{m.term_type_hint()}</p>}
 				<LetterPad value={typed} onChange={setAnswer} disabled={revealed} />
 				{revealed && (
-					<div className="space-y-1 rounded-2xl bg-cream/80 p-3 text-center font-display">
+					<div className="space-y-1 rounded-2xl bg-ground/80 p-3 text-center font-display">
 						<p>
 							{m.term_you()} <b>{typed || "—"}</b> · {m.term_answer()} <b>{d.term}</b> ·{" "}
-							<span className={score > 0.8 ? "text-leaf-dark" : score > 0.4 ? "text-sun-dark" : "text-tomato"}>{Math.round(score * 100)} %</span>
+							<span className={score > 0.8 ? "text-crayon-deep" : score > 0.4 ? "text-crayon-deep" : "text-ink"}>{Math.round(score * 100)} %</span>
 						</p>
-						{score === 0.5 && <p className="text-sm text-sun-dark">{m.term_accents()}</p>}
+						{score === 0.5 && <p className="text-sm text-crayon-deep">{m.term_accents()}</p>}
 					</div>
 				)}
 			</div>

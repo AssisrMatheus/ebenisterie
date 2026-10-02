@@ -177,8 +177,8 @@ export function PlayScene({
 					<div className="absolute left-1/2 top-1/2 aspect-square w-[min(80%,70vh)] -translate-x-1/2 -translate-y-1/2 rounded-full border-[6px] border-ink/80 shadow-[0_0_0_200vmax_rgb(43_33_24/0.82),inset_0_0_30px_rgb(0_0_0/0.35)]" />
 				</div>
 			)}
-			<div className="absolute inset-x-0 bottom-2 flex justify-center gap-1.5 px-2">
-				<div className="flex gap-1 rounded-2xl bg-paper/90 p-1 shadow-chunky backdrop-blur">
+			<div className="absolute inset-x-0 bottom-2 max-lg:bottom-11 flex justify-center gap-1.5 px-2">
+				<div className="flex gap-1 rounded-lg border-[1.5px] border-alloy bg-sheet p-1 shadow-chunky-sm">
 					{views.map((v) => (
 						<button
 							key={v.id}
@@ -189,7 +189,7 @@ export function PlayScene({
 							}}
 							className={clsx(
 								"flex items-center gap-1 rounded-xl px-3 py-1.5 font-display text-sm font-semibold transition",
-								view === v.id ? "bg-sky text-white" : "text-ink-soft hover:bg-sawdust",
+								view === v.id ? "bg-crayon text-ink" : "text-graphite hover:bg-alloy",
 							)}
 						>
 							{v.id === "iso" && <Box className="size-4" />}
@@ -207,7 +207,7 @@ export function PlayScene({
 					}}
 					className={clsx(
 						"flex items-center gap-1 rounded-2xl px-3 font-display text-sm font-semibold shadow-chunky transition",
-						loupe ? "bg-sun text-ink" : "bg-paper/90 text-ink-soft",
+						loupe ? "bg-crayon text-ink" : "bg-sheet/90 text-graphite",
 					)}
 					title={m.loupe()}
 				>

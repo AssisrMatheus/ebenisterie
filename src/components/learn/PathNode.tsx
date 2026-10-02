@@ -13,28 +13,17 @@ import {
 	useRole,
 } from "@floating-ui/react";
 import clsx from "clsx";
-import { Check, Lock, RotateCcw, Star } from "lucide-react";
+import { Lock, RotateCcw } from "lucide-react";
 import { useRef } from "react";
-import { Button } from "#/components/ui";
+import { Button, CrayonMark, Stars } from "#/components/ui";
 import { useLocale } from "#/lib/i18n";
 import type { Lesson } from "#/lib/learn/types";
 import { play } from "#/lib/sfx";
 import { m } from "#/paraglide/messages";
 
-export const TONE_BG = {
-	sky: "bg-sky border-sky-dark",
-	sun: "bg-sun border-sun-dark",
-	leaf: "bg-leaf border-leaf-dark",
-	tomato: "bg-tomato border-tomato-dark",
-	grape: "bg-grape border-[#4b3469] text-white",
-	teal: "bg-teal border-teal-dark text-white",
-	rose: "bg-rose border-rose-dark text-white",
-} as const;
-
 /** One lesson node on the path; its card floats in a portal (never covered by other nodes). */
 export function PathNode({
 	lesson,
-	tone,
 	offset: dx,
 	prog,
 	locked,
@@ -44,7 +33,6 @@ export function PathNode({
 	onStart,
 }: {
 	lesson: Lesson;
-	tone: keyof typeof TONE_BG;
 	offset: number;
 	prog?: { stars: number };
 	locked: boolean;
@@ -94,37 +82,20 @@ export function PathNode({
 				aria-disabled={locked}
 				{...getReferenceProps()}
 				className={clsx(
-					"relative grid size-20 place-items-center rounded-full border-b-[6px] text-4xl shadow-chunky transition active:translate-y-1 active:border-b-2",
+					"relative grid size-20 place-items-center rounded-full border-2 border-b-[7px] text-4xl transition active:translate-y-1 active:border-b-[3px]",
 					locked
-						? "border-[#cbb898] bg-sawdust grayscale"
+						? "border-alloy border-b-graphite/50 bg-ground [&>*]:opacity-70"
 						: prog
-							? TONE_BG[tone]
-							: "border-sun-dark bg-sun",
-					current &&
-						"animate-float ring-4 ring-sun/60 ring-offset-4 ring-offset-cream",
+							? "border-ink-edge bg-ink"
+							: "border-crayon-deep bg-crayon",
+					current && "animate-float outline-[3px] outline-offset-[6px] outline-ink outline-dashed",
 				)}
 				aria-label={t(lesson.title)}
 			>
-				{locked ? <Lock className="size-8 text-ink-soft" /> : lesson.icon}
-				{prog && (
-					<span className="absolute -bottom-2 -right-1 grid size-7 place-items-center rounded-full border-2 border-paper bg-leaf text-white">
-						<Check className="size-4" />
-					</span>
-				)}
+				{locked ? <Lock className="size-7 text-graphite" /> : lesson.icon}
+				{prog && <CrayonMark kind="right" className="pointer-events-none absolute -inset-2 size-[calc(100%+1rem)]" />}
 			</button>
-			{prog && (
-				<div className="mt-1 flex justify-center">
-					{[0, 1, 2].map((i) => (
-						<Star
-							key={i}
-							className={clsx(
-								"size-4",
-								i < prog.stars ? "fill-sun text-sun-dark" : "text-sawdust",
-							)}
-						/>
-					))}
-				</div>
-			)}
+			{prog && <Stars n={prog.stars} className="mt-1.5 gap-0.5 [&>svg]:size-5" />}
 			<FloatingPortal>
 				{open && (
 					<div
@@ -133,30 +104,30 @@ export function PathNode({
 						{...getFloatingProps()}
 						className="z-50 w-64"
 					>
-						<div className="animate-pop rounded-2xl border-2 border-b-[5px] border-sawdust bg-paper p-3 text-center shadow-xl">
+						<div className="sheet animate-pop rounded-xl p-4 text-center">
 							<FloatingArrow
 								ref={arrowRef}
 								context={context}
-								fill="#fffdf8"
-								stroke="#f3e3c7"
-								strokeWidth={2}
+								fill="#fafbf9"
+								stroke="#c3c9cb"
+								strokeWidth={1.5}
 								width={18}
 								height={9}
 							/>
-							<div className="font-display text-lg font-bold">
+							<div className="font-display text-xl font-extrabold leading-tight tracking-tight">
 								{t(lesson.title)}
 							</div>
 							{locked ? (
-								<div className="mt-1 flex items-center justify-center gap-1.5 text-sm text-ink-soft">
+								<div className="mt-1 flex items-center justify-center gap-1.5 text-sm text-graphite">
 									<Lock className="size-4 shrink-0" /> {m.locked()}
 								</div>
 							) : (
 								<>
-									<div className="mb-2 text-xs text-ink-soft">
+									<div className="mb-3 text-base text-graphite">
 										{m.steps_n({ n: lesson.steps.length })}
 									</div>
 									<Button
-										tone={prog ? "paper" : tone}
+										tone={prog ? "sheet" : "crayon"}
 										className="w-full"
 										onClick={onStart}
 									>
@@ -177,7 +148,7 @@ export function PathNode({
 					<div
 						ref={bubble.refs.setFloating}
 						style={bubble.floatingStyles}
-						className="pointer-events-none z-40 whitespace-nowrap rounded-xl bg-ink px-2 py-1 font-display text-xs font-bold uppercase text-cream"
+						className="plaque pointer-events-none z-40 whitespace-nowrap py-1 font-display text-sm font-bold"
 					>
 						{m.start_lesson()}
 					</div>

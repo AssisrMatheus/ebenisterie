@@ -128,7 +128,7 @@ export function MathFigure({
 						x={220}
 						y={226}
 						textAnchor="middle"
-						className="fill-leaf-dark font-display text-[18px] font-bold"
+						className="fill-crayon-deep font-display text-[18px] font-bold"
 					>
 						{answer}
 					</text>
@@ -312,7 +312,7 @@ export function MathFigure({
 					<text
 						x={ox}
 						y={46}
-						className="fill-tomato font-display text-[26px] font-bold"
+						className="fill-ink font-display text-[26px] font-bold"
 					>
 						× {f.count}
 					</text>
@@ -518,7 +518,7 @@ export function MathFigure({
 						x={400}
 						y={y0 + (f.rows.length + 1) * rh + 18}
 						textAnchor="end"
-						className="fill-ink-soft text-[10px] font-bold"
+						className="fill-graphite text-[10px] font-bold"
 					>
 						{f.note}
 					</text>
@@ -557,7 +557,7 @@ export function MathFigure({
 				<text
 					x={x + W / 2 + 12}
 					y={y + H / 2 - 8}
-					className="fill-tomato font-display text-[16px] font-bold"
+					className="fill-ink font-display text-[16px] font-bold"
 				>
 					?
 				</text>
@@ -616,7 +616,7 @@ export function MathFigure({
 						<text
 							x={236}
 							y={104}
-							className="fill-tomato font-display text-[16px] font-bold"
+							className="fill-ink font-display text-[16px] font-bold"
 						>
 							?
 						</text>
@@ -634,7 +634,7 @@ export function MathFigure({
 						<text
 							x={pts[1][0] - 30}
 							y={pts[1][1] + 6}
-							className="fill-tomato font-display text-[16px] font-bold"
+							className="fill-ink font-display text-[16px] font-bold"
 						>
 							?
 						</text>
@@ -644,7 +644,7 @@ export function MathFigure({
 					x={220}
 					y={230}
 					textAnchor="middle"
-					className="fill-ink-soft text-[11px] font-bold"
+					className="fill-graphite text-[11px] font-bold"
 				>
 					n = {f.n}
 				</text>

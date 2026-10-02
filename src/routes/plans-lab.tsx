@@ -57,24 +57,24 @@ function FurnitureLab({
 	const hl = sel ? `repere:${sel.repere}` : null;
 	const cutView = axis === "y" ? "face" : axis === "x" ? "face" : "dessus";
 	return (
-		<section className="space-y-4 rounded-3xl bg-cream p-3 shadow-chunky sm:p-5">
+		<section className="space-y-4 rounded-3xl bg-ground p-3 shadow-chunky sm:p-5">
 			<header className="flex flex-wrap items-center gap-2">
 				<h2 className="font-display text-2xl font-bold">
 					{KIND_NAMES[f.kind][lang]}
 				</h2>
-				<code className="rounded bg-sawdust px-2 text-xs">{f.id}</code>
-				<span className="text-sm text-ink-soft">
+				<code className="rounded bg-alloy px-2 text-xs">{f.id}</code>
+				<span className="text-sm text-graphite">
 					{f.size.map((v) => Math.round(v)).join(" × ")} mm · {f.parts.length}{" "}
 					pièces
 				</span>
 				{sel && (
-					<span className="rounded-full bg-sun px-3 py-0.5 text-sm font-bold">
+					<span className="rounded-full bg-crayon px-3 py-0.5 text-sm font-bold">
 						{sel.letter} — {partLabel(sel, lang)}
 					</span>
 				)}
 				<button
 					type="button"
-					className="ml-auto rounded-xl bg-paper px-3 py-1 text-sm font-semibold shadow-chunky-sm"
+					className="ml-auto rounded-xl bg-sheet px-3 py-1 text-sm font-semibold shadow-chunky-sm"
 					onClick={() => setDims((d) => (d === "parts" ? "overall" : "parts"))}
 				>
 					dims: {dims}
@@ -147,7 +147,7 @@ function FurnitureLab({
 						highlight={hl}
 					/>
 				</div>
-				<div className="rounded-xl border border-ink/10 bg-paper p-1">
+				<div className="rounded-xl border border-ink/10 bg-sheet p-1">
 					<IsoView
 						furniture={f}
 						highlight={hl}
@@ -155,7 +155,7 @@ function FurnitureLab({
 						className="h-36 w-full"
 					/>
 				</div>
-				<div className="rounded-xl border border-ink/10 bg-paper p-1">
+				<div className="rounded-xl border border-ink/10 bg-sheet p-1">
 					<IsoView
 						furniture={f}
 						highlight={hl}
@@ -248,13 +248,13 @@ function PlansLab() {
 				<h1 className="font-display text-3xl font-bold">Plans lab</h1>
 				<button
 					type="button"
-					className="rounded-xl bg-sky px-3 py-1.5 font-semibold text-white shadow-chunky-sm"
+					className="rounded-xl bg-crayon px-3 py-1.5 font-semibold text-ink shadow-chunky-sm"
 					onClick={() => setSeed(randomSeed())}
 				>
 					Nouveau
 				</button>
 				<select
-					className="rounded-lg bg-paper px-2 py-1"
+					className="rounded-lg bg-sheet px-2 py-1"
 					value={only}
 					onChange={(e) => setOnly(e.target.value as FurnitureKind | "")}
 				>
@@ -266,7 +266,7 @@ function PlansLab() {
 					))}
 				</select>
 				<select
-					className="rounded-lg bg-paper px-2 py-1"
+					className="rounded-lg bg-sheet px-2 py-1"
 					value={lang}
 					onChange={(e) => setLang(e.target.value as DataLang)}
 				>
@@ -275,14 +275,14 @@ function PlansLab() {
 					<option value="pt">PT</option>
 				</select>
 				<select
-					className="rounded-lg bg-paper px-2 py-1"
+					className="rounded-lg bg-sheet px-2 py-1"
 					value={units}
 					onChange={(e) => setUnits(e.target.value as Units)}
 				>
 					<option value="mm">mm</option>
 					<option value="in">po</option>
 				</select>
-				<code className="text-xs text-ink-soft">seed {seed}</code>
+				<code className="text-xs text-graphite">seed {seed}</code>
 			</div>
 			{list.map((f) => (
 				<FurnitureLab key={f.id} f={f} lang={lang} units={units} />

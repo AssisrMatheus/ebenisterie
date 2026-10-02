@@ -366,7 +366,7 @@ function Shell({
 					{legend.map((z) => (
 						<span
 							key={z}
-							className="flex items-center gap-1 rounded-full bg-paper/90 px-2 py-0.5 text-[11px] font-semibold shadow-sm"
+							className="flex items-center gap-1 rounded-full bg-sheet/90 px-2 py-0.5 font-display text-xs font-bold shadow-sm"
 						>
 							<span
 								className="size-2.5 rounded-full"
@@ -391,7 +391,7 @@ function Shell({
 						play("click");
 						onReplay();
 					}}
-					className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-paper/90 px-2.5 py-1 font-display text-xs font-semibold shadow-chunky-sm"
+					className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-sheet/90 px-2.5 py-1 font-display text-xs font-semibold shadow-chunky-sm"
 				>
 					<RotateCcw className="size-3.5" />
 					{m.replay()}

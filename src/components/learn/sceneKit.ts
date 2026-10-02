@@ -20,9 +20,10 @@ export interface TapLayer {
 
 /** teaching magnification for log rounds (rings / rays legible at a glance) */
 export const TEACH = 2.6;
-export const SUN = "#ffca3a";
-export const LEAF = "#8ac926";
-export const TOMATO = "#ff595e";
+/** highlight and "right" share the one state colour (lumber crayon); "wrong" is ink */
+export const SUN = "#ff6b1a";
+export const LEAF = "#ff6b1a";
+export const TOMATO = "#22272a";
 
 export function stateColor(id: string, highlight: string | null | undefined, t?: TapLayer) {
 	if (t?.result?.id === id) return t.result.ok ? LEAF : TOMATO;

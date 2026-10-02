@@ -164,13 +164,13 @@ export function Arrow3D({
 
 	const c =
 		state === "correct"
-			? "#8ac926"
+			? "#ff6b1a"
 			: state === "wrong"
-				? "#ff595e"
+				? "#22272a"
 				: state === "missed"
-					? "#ffca3a"
+					? "#fafbf9"
 					: selected
-						? "#ffca3a"
+						? "#ff6b1a"
 						: color;
 	const head = radius * 3.2;
 	const shaft = len - head * (doubleHeaded ? 2 : 1);

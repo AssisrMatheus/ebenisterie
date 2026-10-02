@@ -61,7 +61,7 @@ function DevTools() {
 			<div className="flex flex-wrap items-center gap-2">
 				<button
 					type="button"
-					className="rounded bg-sky px-2 text-white"
+					className="rounded bg-crayon px-2 text-ink"
 					onClick={() => setExploded((e) => !e)}
 				>
 					explode

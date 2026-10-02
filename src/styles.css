@@ -1,45 +1,71 @@
-@import "@fontsource-variable/fredoka";
-@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/epilogue";
+@import "@fontsource/zilla-slab/400.css";
+@import "@fontsource/zilla-slab/400-italic.css";
+@import "@fontsource/zilla-slab/600.css";
+@import "@fontsource/zilla-slab/700.css";
 @import "tailwindcss";
 
+/*
+ * Ébéniste: a garden of specimen labels.
+ * The UI is aluminium, graphite and white sheets; the wood in the 3D scenes
+ * is the only warm material. One colour, the lumber-grader's crayon, is kept
+ * for state: selected, current, correct, live.
+ */
 @theme {
-	--font-display: "Fredoka Variable", "Nunito Variable", system-ui, sans-serif;
-	--font-sans: "Nunito Variable", system-ui, sans-serif;
+	--font-display: "Epilogue Variable", "Epilogue", system-ui, sans-serif;
+	--font-sans: "Zilla Slab", "Rockwell", Georgia, serif;
 
-	--color-cream: #fff8ec;
-	--color-paper: #fffdf8;
-	--color-ink: #2b2118;
-	--color-ink-soft: #6b5a4a;
-	--color-sawdust: #f3e3c7;
+	/* materials */
+	--color-ground: #e2e5e3; /* the bench under the sheets */
+	--color-sheet: #fafbf9; /* a white index sheet */
+	--color-alloy: #c3c9cb; /* anodised aluminium: rules, tracks, sheet edges */
+	--color-graphite: #586065; /* secondary text, pencil lines */
+	--color-ink: #22272a; /* plaques and text */
+	--color-ink-edge: #0b0d0e; /* the folded lip under a plaque */
 
-	--color-tomato: #ff595e;
-	--color-tomato-dark: #d63c42;
-	--color-sun: #ffca3a;
-	--color-sun-dark: #e0a800;
-	--color-leaf: #8ac926;
-	--color-leaf-dark: #5f9a0f;
-	--color-sky: #1982c4;
-	--color-sky-dark: #0f5f94;
-	--color-grape: #6a4c93;
-	--color-teal: #1fa39a;
-	--color-teal-dark: #147a73;
-	--color-rose: #ff70a6;
-	--color-rose-dark: #d94f86;
+	/* the one state colour: lumber crayon (keel) */
+	--color-crayon: #ff6b1a;
+	--color-crayon-deep: #c24800;
 
-	--shadow-chunky: 0 4px 0 0 rgb(0 0 0 / 0.18);
-	--shadow-chunky-sm: 0 2px 0 0 rgb(0 0 0 / 0.18);
+	--radius-lg: 0.375rem;
+	--radius-xl: 0.4375rem;
+	--radius-2xl: 0.5rem;
+	--radius-3xl: 0.75rem;
 
-	--animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+	/* small steps a notch above Tailwind's; see font-size-adjust in base for the slab */
+	--text-xs: 0.8125rem;
+	--text-xs--line-height: 1.45;
+	--text-sm: 0.9375rem;
+	--text-sm--line-height: 1.5;
+	--text-base: 1.0625rem;
+	--text-base--line-height: 1.55;
+
+	/* the adjusted slab sets larger than its nominal size, so the named leadings open up */
+	--leading-tight: 1.3;
+	--leading-snug: 1.45;
+
+	--text-display: 3.75rem;
+	--text-display--line-height: 0.92;
+	--text-display--letter-spacing: -0.035em;
+
+	/* offset sheet edges, not drop shadows */
+	--shadow-chunky: 0 3px 0 0 var(--color-ink-edge);
+	--shadow-chunky-sm: 0 2px 0 0 rgb(11 13 14 / 0.55);
+	--shadow-sheet: 3px 3px 0 -1px var(--color-sheet), 3px 3px 0 0 var(--color-alloy), 6px 6px 0 -1px var(--color-sheet),
+		6px 6px 0 0 var(--color-alloy);
+
+	--animate-pop: pop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
 	--animate-shake: shake 0.4s ease-in-out;
 	--animate-float: float 3s ease-in-out infinite;
+	--animate-draw: draw 0.5s cubic-bezier(0.6, 0, 0.3, 1) forwards;
 
 	@keyframes pop {
 		0% {
-			transform: scale(0.85);
+			transform: translateY(6px);
 			opacity: 0;
 		}
 		100% {
-			transform: scale(1);
+			transform: translateY(0);
 			opacity: 1;
 		}
 	}
@@ -70,7 +96,12 @@
 			transform: translateY(0);
 		}
 		50% {
-			transform: translateY(-6px);
+			transform: translateY(-5px);
+		}
+	}
+	@keyframes draw {
+		to {
+			stroke-dashoffset: 0;
 		}
 	}
 }
@@ -83,9 +114,16 @@
 	}
 	body {
 		margin: 0;
-		background: var(--color-cream);
+		background: var(--color-ground);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
+		font-size: 1.0625rem;
+		/*
+		 * Zilla Slab's x-height is 0.45em against Epilogue's 0.54em, so at the same
+		 * size it reads ~17% smaller. Scale the slab up to a common x-height; the
+		 * geometric face is left at its own size.
+		 */
+		font-size-adjust: 0.52;
 		-webkit-tap-highlight-color: transparent;
 		overscroll-behavior: none;
 	}
@@ -93,31 +131,95 @@
 	h2,
 	h3 {
 		font-family: var(--font-display);
+		font-weight: 800;
+		letter-spacing: -0.02em;
 	}
 	button {
 		cursor: pointer;
 	}
+	/* diagram labels: the geometric face stays legible when a drawing is scaled down */
+	svg text {
+		font-family: var(--font-display);
+	}
+	h1,
+	h2,
+	h3,
+	svg text,
+	.font-display {
+		font-size-adjust: none;
+	}
+	.font-sans {
+		font-size-adjust: 0.52;
+	}
+	::selection {
+		background: var(--color-crayon);
+		color: var(--color-ink);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
 @utility bg-workshop {
-	background-color: var(--color-cream);
+	background-color: var(--color-ground);
 }
 
-body::before {
-	content: "";
-	position: fixed;
-	inset: 0;
-	pointer-events: none;
-	z-index: 100;
-	background: url("/textures/paper.jpg");
-	background-size: 512px;
-	mix-blend-mode: multiply;
-	opacity: 0.07;
-}
-
+/* the photographer's sweep the specimens sit on */
 @utility bg-stage {
-	background:
-		radial-gradient(ellipse at 50% 35%, #fffaf0 0%, #fbe9c8 55%, #f1d3a2 100%);
+	background: radial-gradient(ellipse 80% 70% at 50% 38%, #ffffff 0%, #eef0ef 45%, #cfd4d5 100%);
+}
+
+/*
+ * Signature: an engraved aluminium specimen plaque, two rivets at the ends.
+ * Text is cut through the anodising, so it reads sheet-white on ink.
+ */
+@utility plaque {
+	position: relative;
+	background-color: var(--color-ink);
+	background-image:
+		radial-gradient(circle at 0.7rem 50%, #8d969a 0 0.17rem, #3b4246 0.18rem 0.26rem, transparent 0.27rem),
+		radial-gradient(circle at calc(100% - 0.7rem) 50%, #8d969a 0 0.17rem, #3b4246 0.18rem 0.26rem, transparent 0.27rem),
+		linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 55%);
+	color: var(--color-sheet);
+	border-radius: 0.375rem;
+	padding-inline: 1.6rem;
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.12),
+		0 2px 0 0 var(--color-ink-edge);
+	text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
+}
+
+/* the stake the plaque is screwed to */
+@utility stake {
+	background: linear-gradient(90deg, #8d969a, #c3c9cb 40%, #6d7579);
+}
+
+/* a sheet lying on top of a small pile of others */
+@utility sheet {
+	background-color: var(--color-sheet);
+	border: 1.5px solid var(--color-alloy);
+	box-shadow: var(--shadow-sheet);
+}
+
+/* graduations along an edge: a steel rule */
+@utility rule-ticks {
+	background-image:
+		repeating-linear-gradient(90deg, var(--color-graphite) 0 1px, transparent 1px 40px),
+		repeating-linear-gradient(90deg, var(--color-alloy) 0 1px, transparent 1px 8px);
+	background-size:
+		100% 9px,
+		100% 5px;
+	background-position:
+		0 0,
+		0 0;
+	background-repeat: repeat-x;
 }
 
 @utility pb-safe {

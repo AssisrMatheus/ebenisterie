@@ -172,7 +172,7 @@ function EdgeLens({
 					x={40}
 					y={92}
 					textAnchor="middle"
-					className="fill-ink-soft text-[9px] font-bold"
+					className="fill-graphite text-[9px] font-bold"
 				>
 					{title}
 				</text>
@@ -315,7 +315,7 @@ function OrderPanel({ q, answer, setAnswer, revealed }: GameProps) {
 	};
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					tr(
 						"Tap the steps in the order you do them.",
@@ -335,14 +335,14 @@ function OrderPanel({ q, answer, setAnswer, revealed }: GameProps) {
 							disabled={revealed || i >= 0}
 							onClick={() => pick(c.id)}
 							className={clsx(
-								"flex items-center gap-3 rounded-2xl border-2 border-b-4 bg-paper px-3 py-2.5 text-left font-display font-semibold transition",
+								"flex items-center gap-3 rounded-2xl border-2 border-b-4 bg-sheet px-3 py-2.5 text-left font-display font-semibold transition",
 								revealed
 									? ok
-										? "border-leaf"
-										: "border-tomato"
+										? "border-crayon"
+										: "border-ink"
 									: i >= 0
-										? "border-sun"
-										: "border-sawdust active:translate-y-0.5",
+										? "border-crayon"
+										: "border-alloy active:translate-y-0.5",
 							)}
 						>
 							<span
@@ -350,7 +350,7 @@ function OrderPanel({ q, answer, setAnswer, revealed }: GameProps) {
 								style={{ background: c.color }}
 							/>
 							<span className="flex-1">{t(c.name)}</span>
-							<span className="grid size-7 place-items-center rounded-full bg-cream font-bold">
+							<span className="grid size-7 place-items-center rounded-full bg-ground font-bold">
 								{i >= 0 ? i + 1 : ""}
 							</span>
 						</button>
@@ -361,13 +361,13 @@ function OrderPanel({ q, answer, setAnswer, revealed }: GameProps) {
 				<button
 					type="button"
 					onClick={() => setAnswer({ done: false, score: 0, state: [] })}
-					className="text-sm font-semibold text-sky-dark underline"
+					className="text-sm font-semibold text-crayon-deep underline"
 				>
 					{t(tr("Start over", "Recomeçar", "Recommencer"))}
 				</button>
 			)}
 			{revealed && (
-				<p className="rounded-2xl bg-cream/80 p-3 text-center font-display">
+				<p className="rounded-2xl bg-ground/80 p-3 text-center font-display">
 					{t(
 						tr(
 							"The guide: grinder → coarse side → fine side.",
@@ -586,7 +586,7 @@ function BurrPanel({ q, answer, setAnswer, revealed }: GameProps) {
 	const pick = answer?.v;
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					tr(
 						"A burr (morfil) curls on the flat side of the edge. How do you take it off?",
@@ -608,16 +608,16 @@ function BurrPanel({ q, answer, setAnswer, revealed }: GameProps) {
 							setAnswer({ done: true, v: i, score: good ? 1 : 0 });
 						}}
 						className={clsx(
-							"w-full rounded-2xl border-2 border-b-4 bg-paper px-3 py-2.5 text-left font-display font-semibold transition",
+							"w-full rounded-2xl border-2 border-b-4 bg-sheet px-3 py-2.5 text-left font-display font-semibold transition",
 							revealed
 								? good
-									? "border-leaf bg-leaf/15"
+									? "border-crayon bg-crayon/15"
 									: chosen
-										? "border-tomato bg-tomato/10"
-										: "border-sawdust opacity-60"
+										? "border-ink bg-ink/10"
+										: "border-alloy opacity-60"
 								: chosen
-									? "border-sky bg-sky/10"
-									: "border-sawdust",
+									? "border-crayon bg-crayon/10"
+									: "border-alloy",
 						)}
 					>
 						{t(BURR_OPTIONS[o])}

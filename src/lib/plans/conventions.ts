@@ -105,16 +105,16 @@ export const PLAN = {
 	arrow: { style: "filled" as ArrowStyle, length: 2.6, width: 0.95 },
 
 	text: {
-		font: '"Nunito Variable", "Nunito", system-ui, sans-serif',
+		font: '"Epilogue Variable", "Epilogue", system-ui, sans-serif',
 		dim: 2.9,
 		label: 2.7,
 		bubble: 3,
 		title: 3.2,
 		cartouche: 2.5,
 		/** responsive drawings: dimension values never render below this many CSS px… */
-		minPx: 7.5,
+		minPx: 12,
 		/** …up to this text enlargement */
-		maxAutoScale: 1.7,
+		maxAutoScale: 2.6,
 		/** space between the dimension line and its value (values sit centred ABOVE the line) */
 		dimGap: 0.9,
 	},

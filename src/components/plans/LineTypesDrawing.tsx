@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { LineKind } from "#/lib/games/plans";
 
-const INK = "#2b2118";
+const INK = "#22272a";
 const HL = "#e0a800";
 
 /**
@@ -78,7 +78,7 @@ export function LineTypesDrawing({
 					<path d="M0,0 L10,5 L0,10 z" fill={stroke("cutting")} />
 				</marker>
 			</defs>
-			<rect width="520" height="300" fill="#fffdf8" />
+			<rect width="520" height="300" fill="#fafbf9" />
 			{/* visible outline: the rail */}
 			<rect x="60" y="90" width="400" height="120" fill="none" stroke={stroke("visible")} strokeWidth={w("visible", 2.4)} filter={glow("visible")} />
 			{/* hidden lines: a mortise inside */}
@@ -117,8 +117,8 @@ export function LineTypesDrawing({
 					markerStart="url(#lt-arrow)"
 					markerEnd="url(#lt-arrow)"
 				/>
-				<rect x="228" y="38" width="64" height="20" fill="#fffdf8" />
-				<text x="260" y="53" textAnchor="middle" fontSize="16" fontFamily="Nunito Variable, sans-serif" fontWeight="700" fill={stroke("dimension")}>
+				<rect x="228" y="38" width="64" height="20" fill="#fafbf9" />
+				<text x="260" y="53" textAnchor="middle" fontSize="16" fontFamily="Epilogue Variable, sans-serif" fontWeight="700" fill={stroke("dimension")}>
 					600
 				</text>
 			</g>
@@ -128,16 +128,16 @@ export function LineTypesDrawing({
 				<line x1="280" y1="72" x2="252" y2="72" strokeDasharray="0" markerEnd="url(#lt-cut)" />
 				<line x1="280" y1="233" x2="252" y2="233" strokeDasharray="0" markerEnd="url(#lt-cut)" />
 			</g>
-			<text x="232" y="78" fontSize="18" fontWeight="800" fill={stroke("cutting")} fontFamily="Fredoka Variable, sans-serif">
+			<text x="232" y="78" fontSize="18" fontWeight="800" fill={stroke("cutting")} fontFamily="Epilogue Variable, sans-serif">
 				A
 			</text>
-			<text x="232" y="250" fontSize="18" fontWeight="800" fill={stroke("cutting")} fontFamily="Fredoka Variable, sans-serif">
+			<text x="232" y="250" fontSize="18" fontWeight="800" fill={stroke("cutting")} fontFamily="Epilogue Variable, sans-serif">
 				A
 			</text>
 			{markers?.map((k, i) => (
 				<g key={k} transform={`translate(${ANCHOR[k][0]} ${ANCHOR[k][1]})`}>
 					<circle r="13" fill="#ffca3a" stroke={INK} strokeWidth="2" />
-					<text y="5.5" textAnchor="middle" fontSize="15" fontWeight="800" fill={INK} fontFamily="Fredoka Variable, sans-serif">
+					<text y="5.5" textAnchor="middle" fontSize="15" fontWeight="800" fill={INK} fontFamily="Epilogue Variable, sans-serif">
 						{i + 1}
 					</text>
 				</g>

@@ -49,16 +49,16 @@ export function NumberPad({
 	];
 	return (
 		<div className="space-y-2">
-			<div className="flex h-14 items-center justify-between rounded-2xl border-2 border-b-4 border-sawdust bg-paper px-4 font-display">
+			<div className="flex h-14 items-center justify-between rounded-2xl border-2 border-b-4 border-alloy bg-sheet px-4 font-display">
 				<span
 					className={clsx(
 						"text-3xl font-bold tabular-nums",
-						!value && "text-ink-soft/40",
+						!value && "text-graphite/40",
 					)}
 				>
 					{value || (mode === "fraction" ? "0 0/0" : "0,0")}
 				</span>
-				<span className="text-lg font-semibold text-ink-soft">{unit}</span>
+				<span className="text-lg font-semibold text-graphite">{unit}</span>
 			</div>
 			<div className="grid grid-cols-3 gap-1.5">
 				{keys.map((k) => (
@@ -70,8 +70,8 @@ export function NumberPad({
 						className={clsx(
 							"h-11 rounded-xl border-2 border-b-4 font-display text-xl font-bold transition active:translate-y-0.5 disabled:opacity-40",
 							/\d/.test(k)
-								? "border-sawdust bg-paper"
-								: "border-sky-dark bg-sky text-white",
+								? "border-alloy bg-sheet"
+								: "border-ink-edge bg-ink text-sheet",
 						)}
 					>
 						{k === "⌫" ? (
@@ -90,7 +90,7 @@ export function NumberPad({
 						type="button"
 						disabled={disabled}
 						onClick={() => press("⌫")}
-						className="flex h-10 flex-1 items-center justify-center rounded-xl border-2 border-b-4 border-sawdust bg-paper font-display font-bold disabled:opacity-40"
+						className="flex h-10 flex-1 items-center justify-center rounded-xl border-2 border-b-4 border-alloy bg-sheet font-display font-bold disabled:opacity-40"
 					>
 						<Delete className="size-5" />
 					</button>
@@ -98,7 +98,7 @@ export function NumberPad({
 						type="button"
 						disabled={disabled}
 						onClick={() => press("C")}
-						className="h-10 flex-1 rounded-xl border-2 border-b-4 border-sawdust bg-paper font-display font-bold disabled:opacity-40"
+						className="h-10 flex-1 rounded-xl border-2 border-b-4 border-alloy bg-sheet font-display font-bold disabled:opacity-40"
 					>
 						C
 					</button>

@@ -69,7 +69,7 @@ export function Stage2D({
 		<div className="relative flex h-full flex-col bg-stage pt-20">
 			<div className="relative min-h-0 flex-1">{children}</div>
 			{caption && (
-				<div className="px-3 pb-3 text-center font-display text-sm font-semibold text-ink-soft">
+				<div className="px-3 pb-3 text-center font-display text-sm font-semibold text-graphite">
 					{caption}
 				</div>
 			)}
@@ -94,7 +94,7 @@ export function SliderPanel({
 	onChange,
 	disabled,
 	result,
-	gradient = "from-sky via-sun to-tomato",
+	gradient = "from-crayon via-crayon to-ink",
 }: {
 	help: ReactNode;
 	label: string;
@@ -112,13 +112,13 @@ export function SliderPanel({
 }) {
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">{help}</p>
+			<p className="text-sm text-graphite">{help}</p>
 			<div className="flex items-end justify-between gap-2 font-display">
-				<span className="text-sm text-ink-soft">{left}</span>
+				<span className="text-sm text-graphite">{left}</span>
 				{display !== undefined && (
 					<span className="text-4xl font-bold tabular-nums">{display}</span>
 				)}
-				<span className="text-right text-sm text-ink-soft">{right}</span>
+				<span className="text-right text-sm text-graphite">{right}</span>
 			</div>
 			<AngleSlider
 				value={value}
@@ -131,7 +131,7 @@ export function SliderPanel({
 				gradient={gradient}
 			/>
 			{result && (
-				<div className="rounded-2xl bg-cream/80 p-3 text-center font-display text-base">
+				<div className="rounded-2xl bg-ground/80 p-3 text-center font-display text-base">
 					{result}
 				</div>
 			)}
@@ -158,10 +158,10 @@ export function ResultLine({
 				className={clsx(
 					"font-bold",
 					score > 0.8
-						? "text-leaf-dark"
+						? "text-crayon-deep"
 						: score > 0.4
-							? "text-sun-dark"
-							: "text-tomato",
+							? "text-crayon-deep"
+							: "text-ink",
 				)}
 			>
 				{Math.round(score * 100)} %

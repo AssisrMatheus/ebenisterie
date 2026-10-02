@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: I2 — emoji here are game content (module and lesson art, currencies, share grid, ◀ ▶ slider ends), not decoration
 import { createFileRoute } from "@tanstack/react-router";
 import clsx from "clsx";
 import { useState } from "react";
@@ -35,9 +36,9 @@ function DevMath() {
 	};
 	const props = { q, answer, setAnswer, revealed };
 	const btn =
-		"rounded-lg bg-paper/90 px-1.5 py-0.5 text-[11px] font-bold shadow-chunky-sm";
+		"rounded-lg bg-sheet/90 px-1.5 py-0.5 text-xs font-bold shadow-chunky-sm";
 	return (
-		<div className="fixed inset-0 z-50 flex flex-col bg-cream lg:flex-row">
+		<div className="fixed inset-0 z-50 flex flex-col bg-ground lg:flex-row">
 			<div className="relative min-h-0 flex-1">
 				<div className="absolute inset-x-0 top-0 z-10 flex flex-wrap items-center gap-1 px-2 pt-2">
 					{LAYOUT_VARIANTS.map((v) => (
@@ -45,7 +46,7 @@ function DevMath() {
 							key={v}
 							type="button"
 							onClick={() => reset(seed, v)}
-							className={clsx(btn, v === variant && "bg-sky! text-white")}
+							className={clsx(btn, v === variant && "bg-crayon! text-ink")}
 						>
 							{v.replace("sheet_", "")}
 						</button>
@@ -67,26 +68,26 @@ function DevMath() {
 					</button>
 					<button
 						type="button"
-						className={clsx(btn, revealed && "bg-leaf! text-white")}
+						className={clsx(btn, revealed && "bg-crayon! text-ink")}
 						onClick={() => setRevealed((r) => !r)}
 					>
 						revealed
 					</button>
 				</div>
 				<div className="absolute inset-x-3 top-9 z-10">
-					<div className="mx-auto w-fit max-w-full rounded-2xl bg-ink/80 px-3 py-1 text-center font-display text-sm lg:text-base font-semibold text-cream shadow-chunky backdrop-blur">
+					<div className="mx-auto w-fit max-w-full plaque py-1 text-center font-display text-sm font-bold lg:text-base">
 						{t(layoutPrompt(q))}
 					</div>
 				</div>
 				<LAYOUT.Board key={`${variant}${seed}`} {...props} />
 			</div>
-			<div className="relative z-20 -mt-4 flex max-h-[58dvh] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-3xl border-t-2 border-sawdust bg-paper p-4 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] lg:mt-0 lg:max-h-none lg:w-[420px] lg:rounded-none lg:border-t-0 lg:border-l-2">
+			<div className="relative z-20 -mt-4 flex max-h-[58dvh] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-3xl border-t-2 border-alloy bg-sheet p-4 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] lg:mt-0 lg:max-h-none lg:w-[420px] lg:rounded-none lg:border-t-0 lg:border-l-2">
 				<LAYOUT.Panel key={`${variant}${seed}`} {...props} />
 				<button
 					type="button"
 					disabled={!answer?.done && !revealed}
 					onClick={() => setRevealed((r) => !r)}
-					className="rounded-2xl border-b-4 border-leaf-dark bg-leaf py-3 font-display text-lg font-bold text-white disabled:opacity-40"
+					className="rounded-2xl border-b-4 border-crayon-deep bg-crayon py-3 font-display text-lg font-bold text-ink disabled:opacity-40"
 				>
 					{revealed ? "Continuer" : "Vérifier"}
 					{answer?.done && ` · score ${answer.score}`}

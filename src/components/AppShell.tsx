@@ -1,7 +1,8 @@
+// avoid-ai-design-ignore-file: I2 — 🔥 streak and 🪵 shavings are the game's own currencies
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
 import clsx from "clsx";
-import { BarChart3, BookOpen, Home, Settings } from "lucide-react";
+import { BookOpen, Home, Ruler, Settings } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { unlockAll } from "#/lib/devFlags";
 import { useTRPC } from "#/integrations/trpc/react";
@@ -45,35 +46,37 @@ export function AppShell({ children }: { children: ReactNode }) {
 		if (profile.data) setSoundEnabled(profile.data.soundOn);
 	}, [profile.data]);
 
-	if (inGame) return <div className="min-h-dvh bg-cream">{children}</div>;
+	if (inGame) return <div className="min-h-dvh bg-ground">{children}</div>;
 
 	const p = profile.data;
 	const lvl = levelOf(p?.xp ?? 0);
 
 	return (
-		<div className="min-h-dvh bg-workshop pb-24 md:pb-6">
-			<header className="pt-safe sticky top-0 z-30 border-b-2 border-sawdust/70 bg-cream/85 backdrop-blur">
-				<div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2">
-					<Link to="/" className="mr-auto flex items-center gap-2" onClick={() => play("click")}>
-						<img src="/favicon.svg" alt="" className="size-9" />
-						<span className="font-display text-xl font-bold tracking-tight text-ink">Ébéniste</span>
+		<div className="min-h-dvh bg-workshop pb-24 md:pb-10">
+			<header className="pt-safe sticky top-0 z-30 bg-ground">
+				<div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
+					<Link to="/" className="plaque mr-auto flex h-10 items-center" onClick={() => play("click")}>
+						<span className="font-display text-lg font-extrabold tracking-[-0.03em]">Ébéniste</span>
 					</Link>
 					<nav className="hidden gap-1 md:flex">
 						<NavLink to="/" icon={<Home className="size-4" />} label={m.nav_home()} active={path === "/"} />
 						<NavLink to="/codex" icon={<BookOpen className="size-4" />} label={m.nav_codex()} active={path.startsWith("/codex")} />
-						<NavLink to="/stats" icon={<BarChart3 className="size-4" />} label={m.nav_stats()} active={path.startsWith("/stats")} />
+						<NavLink to="/stats" icon={<Ruler className="size-4" />} label={m.nav_stats()} active={path.startsWith("/stats")} />
 					</nav>
-					<div className="flex items-center gap-1.5 font-display text-sm font-semibold">
-						<span className="rounded-full bg-tomato/15 px-2 py-1 text-tomato-dark" title={m.streak()}>
-							🔥 {p?.streak ?? 0}
-						</span>
-						<span className="rounded-full bg-sun/30 px-2 py-1" title={m.shavings()}>
-							🪵 {p?.shavings ?? 0}
-						</span>
-						<span className="hidden rounded-full bg-sky/15 px-2 py-1 text-sky-dark sm:inline" title="XP">
-							Nv {lvl.level}
-						</span>
-					</div>
+					<dl className="flex items-baseline gap-3 font-display text-lg font-extrabold tabular-nums">
+						<div className="flex items-baseline gap-1" title={m.streak()}>
+							<dt className="text-base">🔥</dt>
+							<dd className={clsx((p?.streak ?? 0) > 0 && "text-crayon-deep")}>{p?.streak ?? 0}</dd>
+						</div>
+						<div className="flex items-baseline gap-1" title={m.shavings()}>
+							<dt className="text-base">🪵</dt>
+							<dd>{p?.shavings ?? 0}</dd>
+						</div>
+						<div className="hidden items-baseline gap-1 sm:flex" title="XP">
+							<dt className="font-sans text-sm font-semibold text-graphite">Nv</dt>
+							<dd>{lvl.level}</dd>
+						</div>
+					</dl>
 					<button
 						type="button"
 						aria-label={m.settings()}
@@ -81,18 +84,19 @@ export function AppShell({ children }: { children: ReactNode }) {
 							play("click");
 							setSettings(true);
 						}}
-						className="grid size-10 place-items-center rounded-2xl bg-paper shadow-chunky-sm"
+						className="grid size-10 place-items-center rounded-lg border-2 border-b-4 border-alloy border-b-graphite/60 bg-sheet transition active:translate-y-0.5 active:border-b-2"
 					>
 						<Settings className="size-5" />
 					</button>
 				</div>
+				<div aria-hidden className="rule-ticks h-[9px] border-t-[1.5px] border-graphite/70" />
 			</header>
-			<main className="mx-auto max-w-5xl px-4 py-4">{children}</main>
+			<main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
 			{/* mobile tab bar */}
-			<nav className="pb-safe fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-sawdust bg-paper/95 backdrop-blur md:hidden">
+			<nav className="pb-safe fixed inset-x-0 bottom-0 z-30 flex border-t-[1.5px] border-graphite/70 bg-sheet md:hidden">
 				<TabLink to="/" icon={<Home className="size-6" />} label={m.nav_home()} active={path === "/"} />
 				<TabLink to="/codex" icon={<BookOpen className="size-6" />} label={m.nav_codex()} active={path.startsWith("/codex")} />
-				<TabLink to="/stats" icon={<BarChart3 className="size-6" />} label={m.nav_stats()} active={path.startsWith("/stats")} />
+				<TabLink to="/stats" icon={<Ruler className="size-6" />} label={m.nav_stats()} active={path.startsWith("/stats")} />
 			</nav>
 			<SettingsModal open={settings} onOpenChange={setSettings} />
 		</div>
@@ -105,8 +109,8 @@ function NavLink({ to, icon, label, active }: { to: string; icon: ReactNode; lab
 			to={to}
 			onClick={() => play("click")}
 			className={clsx(
-				"flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-display text-sm font-semibold",
-				active ? "bg-ink text-cream" : "text-ink-soft hover:bg-sawdust",
+				"flex items-center gap-1.5 rounded-md px-3 py-1.5 font-display text-sm font-bold",
+				active ? "bg-ink text-sheet shadow-chunky" : "text-graphite hover:bg-alloy/60 hover:text-ink",
 			)}
 		>
 			{icon}
@@ -121,8 +125,8 @@ function TabLink({ to, icon, label, active }: { to: string; icon: ReactNode; lab
 			to={to}
 			onClick={() => play("click")}
 			className={clsx(
-				"flex flex-1 flex-col items-center gap-0.5 py-2 font-display text-xs font-semibold",
-				active ? "text-sky" : "text-ink-soft",
+				"relative flex flex-1 flex-col items-center gap-0.5 py-2 font-display text-xs font-bold",
+				active ? "text-ink after:absolute after:inset-x-6 after:top-0 after:h-1 after:rounded-b-sm after:bg-crayon" : "text-graphite",
 			)}
 		>
 			{icon}
@@ -158,7 +162,7 @@ function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 			onOpenChange={onOpenChange}
 			title={m.settings()}
 			footer={
-				<Button tone="sky" onClick={() => onOpenChange(false)}>
+				<Button tone="ink" onClick={() => onOpenChange(false)}>
 					{m.close()}
 				</Button>
 			}
@@ -175,8 +179,8 @@ function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 								change(l);
 							}}
 							className={clsx(
-								"rounded-2xl border-2 border-b-4 px-2 py-2 font-display text-sm font-semibold",
-								l === locale ? "border-sky bg-sky/10 text-sky-dark" : "border-sawdust bg-paper",
+								"rounded-lg border-2 border-b-4 px-2 py-2 font-display text-sm font-bold",
+								l === locale ? "border-crayon bg-crayon/10 text-ink" : "border-alloy bg-sheet",
 							)}
 						>
 							<div className="text-xl">{localeLabels[l].flag}</div>
@@ -207,15 +211,15 @@ function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 					maxLength={40}
 					onChange={(e) => setName(e.target.value)}
 					onBlur={() => name.trim() && name !== profile.data?.name && void save({ name: name.trim() })}
-					className="h-11 w-full rounded-2xl border-2 border-sawdust bg-cream px-3 font-semibold outline-none focus:border-sky"
+					className="h-11 w-full rounded-2xl border-2 border-alloy bg-ground px-3 font-semibold outline-none focus:border-crayon"
 				/>
 			</label>
-			<div className="border-t-2 border-sawdust pt-3">
+			<div className="border-t-2 border-alloy pt-3">
 				{confirmReset ? (
 					<div className="flex items-center justify-between gap-2">
-						<span className="text-sm font-semibold text-tomato-dark">{m.reset_confirm()}</span>
+						<span className="text-sm font-semibold text-ink">{m.reset_confirm()}</span>
 						<Button
-							tone="tomato"
+							tone="ink"
 							size="sm"
 							onClick={async () => {
 								const p = await reset.mutateAsync();
@@ -228,7 +232,7 @@ function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 						</Button>
 					</div>
 				) : (
-					<Button tone="paper" size="sm" onClick={() => setConfirmReset(true)}>
+					<Button tone="sheet" size="sm" onClick={() => setConfirmReset(true)}>
 						{m.reset_progress()}
 					</Button>
 				)}

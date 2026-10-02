@@ -52,7 +52,7 @@ export function Nomenclature({
 	return (
 		<div
 			className={clsx(
-				"overflow-x-auto rounded-xl border-2 border-ink/80 bg-paper",
+				"overflow-x-auto rounded-xl border-2 border-ink/80 bg-sheet",
 				className,
 			)}
 		>
@@ -63,7 +63,7 @@ export function Nomenclature({
 					</caption>
 				)}
 				<thead>
-					<tr className="border-b border-ink/60 bg-sawdust/60 text-xs font-bold uppercase tracking-wide">
+					<tr className="border-b border-ink/60 bg-alloy/60 text-xs font-bold uppercase tracking-wide">
 						{showLetter && (
 							<th className="px-2 py-1.5 text-center">{T.letter[lang]}</th>
 						)}
@@ -72,19 +72,19 @@ export function Nomenclature({
 						<th className="px-2 py-1.5 text-right">{T.qty[lang]}</th>
 						<th className="px-2 py-1.5 text-right">
 							{T.thickness[lang]}{" "}
-							<span className="font-semibold normal-case text-ink-soft">
+							<span className="font-semibold normal-case text-graphite">
 								({u})
 							</span>
 						</th>
 						<th className="px-2 py-1.5 text-right">
 							{T.width[lang]}{" "}
-							<span className="font-semibold normal-case text-ink-soft">
+							<span className="font-semibold normal-case text-graphite">
 								({u})
 							</span>
 						</th>
 						<th className="px-2 py-1.5 text-right">
 							{T.length[lang]}{" "}
-							<span className="font-semibold normal-case text-ink-soft">
+							<span className="font-semibold normal-case text-graphite">
 								({u})
 							</span>
 						</th>
@@ -104,13 +104,13 @@ export function Nomenclature({
 								onClick={onRowClick ? () => onRowClick(r) : undefined}
 								className={clsx(
 									"border-b border-ink/15 last:border-b-0 transition-colors",
-									on ? "bg-sun" : "odd:bg-cream/60",
-									onRowClick && "cursor-pointer hover:bg-sun/40",
+									on ? "bg-crayon" : "odd:bg-ground/60",
+									onRowClick && "cursor-pointer hover:bg-crayon/40",
 								)}
 							>
 								{showLetter && (
 									<td className="px-2 py-1">
-										<span className="mx-auto flex size-6 items-center justify-center rounded-full border-2 border-ink bg-paper text-xs font-extrabold">
+										<span className="mx-auto flex size-6 items-center justify-center rounded-full border-2 border-ink bg-sheet text-xs font-extrabold">
 											{r.letter}
 										</span>
 									</td>

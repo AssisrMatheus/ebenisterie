@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { PathNode } from "#/components/learn/PathNode";
 import { z } from "zod";
@@ -11,7 +11,7 @@ import { unlockAll } from "#/lib/devFlags";
 import { useLocale } from "#/lib/i18n";
 import { play } from "#/lib/sfx";
 import { m } from "#/paraglide/messages";
-import { MODULE_TONE, moduleTitle } from "./play.$module";
+import { moduleTitle } from "./play.$module";
 
 export const Route = createFileRoute("/learn/$module")({
 	params: {
@@ -35,41 +35,40 @@ function LearnPath() {
 	const units = UNITS.filter((u) => u.module === module).sort((a, b) => a.index - b.index);
 	const unlocked = unlockAll();
 	const firstOpen = unlocked ? -1 : lessons.findIndex((l) => !done.has(l.id));
-	const tone = MODULE_TONE[module];
 	const doneCount = lessons.filter((l) => done.has(l.id)).length;
 
 	return (
-		<div className="mx-auto max-w-xl space-y-4">
-			<div className="flex items-center gap-2">
-				<Link to="/" className="inline-flex items-center gap-1 font-semibold text-ink-soft">
+		<div className="mx-auto max-w-xl space-y-8">
+			<header className="space-y-4">
+				<Link to="/" className="inline-flex items-center gap-1 font-display text-sm font-bold text-graphite hover:text-ink">
 					<ArrowLeft className="size-4" /> {m.home()}
 				</Link>
-			</div>
-			<Card tone={tone} className="space-y-2">
-				<div className="text-xs font-semibold uppercase tracking-widest opacity-80">{m.learn_mode()}</div>
-				<h1 className="font-display text-3xl font-bold">{moduleTitle(module)}</h1>
-				<Meter value={lessons.length ? doneCount / lessons.length : 0} tone="paper" />
-				<div className="text-sm font-semibold">{m.lessons_done({ done: doneCount, total: lessons.length })}</div>
-				{unlocked && <div className="w-fit rounded-full bg-paper/25 px-2 py-0.5 text-xs font-semibold">🔓 {m.unlock_all_on()}</div>}
-			</Card>
+				<h1 className="font-display text-5xl font-extrabold leading-[0.92] tracking-[-0.04em] text-balance">{moduleTitle(module)}</h1>
+				<div className="space-y-1.5">
+					<Meter value={lessons.length ? doneCount / lessons.length : 0} label={m.progress()} />
+					<div className="flex justify-between font-display text-sm font-bold tabular-nums text-graphite">
+						<span>{m.lessons_done({ done: doneCount, total: lessons.length })}</span>
+						{unlocked && <span>🔓 {m.unlock_all_on()}</span>}
+					</div>
+				</div>
+			</header>
 
 			{units.map((u) => {
 				const ul = lessons.filter((l) => l.unit === u.index);
 				return (
-					<section key={u.index} className="space-y-4">
-						<div className="rounded-2xl border-2 border-b-4 border-sawdust bg-paper px-4 py-3">
-							<div className="text-xs font-semibold uppercase tracking-widest text-ink-soft">{m.unit_n({ n: u.index + 1 })}</div>
-							<div className="font-display text-xl font-bold">{t(u.title)}</div>
-							<div className="text-sm text-ink-soft">{t(u.goal)}</div>
+					<section key={u.index} className="space-y-6">
+						<div className="plaque py-3.5">
+							<div className="text-sm text-sheet/65">{m.unit_n({ n: u.index + 1 })}</div>
+							<div className="font-display text-2xl font-extrabold leading-tight tracking-tight">{t(u.title)}</div>
+							<div className="text-base leading-snug text-sheet/80">{t(u.goal)}</div>
 						</div>
-						<div className="relative flex flex-col items-center gap-5 py-2">
+						<div className="relative flex flex-col items-center gap-7 pt-10 pb-2">
 							{ul.map((l) => {
 								const idx = lessons.indexOf(l);
 								return (
 									<PathNode
 										key={l.id}
 										lesson={l}
-										tone={tone}
 										offset={Math.sin(idx * 1.25) * 90}
 										prog={done.get(l.id)}
 										locked={firstOpen !== -1 && idx > firstOpen}
@@ -86,15 +85,14 @@ function LearnPath() {
 			})}
 
 			<Link to="/play/$module" params={{ module }} className="block" onClick={() => play("click")}>
-				<Card className="flex items-center gap-3">
-					<div className="grid size-12 place-items-center rounded-2xl bg-grape text-2xl text-white">🔁</div>
+				<Card className="flex items-center gap-4">
+					<RotateCcw className="size-8 shrink-0 text-crayon-deep" />
 					<div>
-						<div className="font-display text-lg font-bold">{m.review_node()}</div>
-						<div className="text-sm text-ink-soft">{m.review_mode()} · {moduleTitle(module)}</div>
+						<div className="font-display text-xl font-extrabold tracking-tight">{m.review_node()}</div>
+						<div className="text-base text-graphite">{m.review_mode()}, {moduleTitle(module)}</div>
 					</div>
 				</Card>
 			</Link>
 		</div>
 	);
 }
-

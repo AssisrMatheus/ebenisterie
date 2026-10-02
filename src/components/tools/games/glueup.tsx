@@ -271,7 +271,7 @@ function PanelBoard({ answer, setAnswer, revealed }: GameProps) {
 				<text
 					x={PX0}
 					y={PY0 - 32}
-					className="fill-ink-soft text-[9px] font-bold"
+					className="fill-graphite text-[9px] font-bold"
 				>
 					{t(
 						tr(
@@ -307,7 +307,7 @@ function PanelPanel({ answer, setAnswer, revealed }: GameProps) {
 	};
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					tr(
 						"The boards are glued. Tap the panel to place pipe clamps so every glue joint is pressed along its whole length, and choose the cauls between the jaws and the wood.",
@@ -326,8 +326,8 @@ function PanelPanel({ answer, setAnswer, revealed }: GameProps) {
 						className={clsx(
 							"rounded-xl border-2 border-b-4 px-1 py-1.5 font-display text-sm font-semibold",
 							st.cauls === c.id
-								? "border-sky bg-sky text-white"
-								: "border-sawdust bg-paper",
+								? "border-crayon bg-crayon text-ink"
+								: "border-alloy bg-sheet",
 						)}
 					>
 						{t(c.name)}
@@ -337,10 +337,10 @@ function PanelPanel({ answer, setAnswer, revealed }: GameProps) {
 			<p className="text-sm font-semibold">
 				{sorted.length} {t(tr("clamp(s)", "grampo(s)", "serre(s)"))}
 				{sorted.length > 0 &&
-					` · ${sorted.map((c) => `${Math.round((c - PX0) * MMPX)} mm`).join(" · ")}`}
+					`: ${sorted.map((c) => `${Math.round((c - PX0) * MMPX)} mm`).join(", ")}`}
 			</p>
 			{revealed && (
-				<div className="space-y-1 rounded-2xl bg-cream/80 p-3 text-sm">
+				<div className="space-y-1 rounded-2xl bg-ground/80 p-3 text-sm">
 					<p>
 						{t(
 							tr(
@@ -351,7 +351,7 @@ function PanelPanel({ answer, setAnswer, revealed }: GameProps) {
 						)}{" "}
 						<b>{Math.round(s.coverage * 100)} %</b>
 						{st.cauls === "none" &&
-							` · ${t(tr("no cauls: the jaws dent the edges", "sem calços: os mordentes marcam", "sans cales : les mâchoires marquent les chants"))}`}
+							`. ${t(tr("no cauls: the jaws dent the edges", "sem calços: os mordentes marcam", "sans cales : les mâchoires marquent les chants"))}`}
 					</p>
 					<ResultLine
 						mine={`${sorted.length}`}
@@ -468,7 +468,7 @@ function PressureBoard({ q, answer, revealed }: GameProps) {
 					x={220}
 					y={210}
 					textAnchor="middle"
-					className="fill-ink-soft text-[10px] font-bold"
+					className="fill-graphite text-[10px] font-bold"
 				>
 					{t(
 						tr(
@@ -631,7 +631,7 @@ function AlignBoard({ q, answer, revealed }: GameProps) {
 					x={220}
 					y={mid + 104}
 					textAnchor="middle"
-					className="fill-ink-soft text-[10px] font-bold"
+					className="fill-graphite text-[10px] font-bold"
 				>
 					{t(
 						tr(

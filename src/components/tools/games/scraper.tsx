@@ -118,7 +118,7 @@ function BurnishBoard({ q, answer, revealed }: GameProps) {
 					x={cx}
 					y={top + 150}
 					textAnchor="middle"
-					className="fill-ink-soft text-[10px] font-bold"
+					className="fill-graphite text-[10px] font-bold"
 				>
 					{t(
 						tr(

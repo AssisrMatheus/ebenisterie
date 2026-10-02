@@ -182,7 +182,7 @@ export function CellsScene({
 									width={s - 2 * wall}
 									height={s - 2 * wall}
 									rx={8}
-									fill={water === "green" ? "#5fb3f0" : "#fff8ec"}
+									fill={water === "green" ? "#5fb3f0" : "#fafbf9"}
 									className={clsx(
 										cellT,
 										on("lumen") && "animate-pulse",
@@ -254,7 +254,7 @@ export function CellsScene({
 							width={16}
 							height={204}
 							rx={8}
-							fill={water === "green" ? "#5fb3f0" : "#fff8ec"}
+							fill={water === "green" ? "#5fb3f0" : "#fafbf9"}
 							className={cellT}
 						/>
 					</g>
@@ -262,7 +262,7 @@ export function CellsScene({
 						x={48}
 						y={236}
 						textAnchor="middle"
-						className="fill-ink-soft text-[9px]"
+						className="fill-graphite text-[9px]"
 					>
 						{t(L.micro)}
 					</text>
@@ -271,14 +271,14 @@ export function CellsScene({
 							<text
 								x={100}
 								y={112}
-								className="fill-tomato font-display text-[10px] font-bold"
+								className="fill-ink font-display text-[10px] font-bold"
 							>
 								↔ {t(L.across)}
 							</text>
 							<text
 								x={100}
 								y={128}
-								className="fill-leaf-dark font-display text-[10px] font-bold"
+								className="fill-crayon-deep font-display text-[10px] font-bold"
 							>
 								↕ {t(L.along)}
 							</text>
@@ -295,7 +295,7 @@ export function CellsScene({
 				<button
 					type="button"
 					onClick={() => setRun((r) => r + 1)}
-					className="absolute bottom-2 right-2 rounded-full bg-paper/90 px-2.5 py-1 font-display text-xs font-semibold shadow-chunky-sm"
+					className="absolute bottom-2 right-2 rounded-full bg-sheet/90 px-2.5 py-1 font-display text-xs font-semibold shadow-chunky-sm"
 				>
 					↺
 				</button>

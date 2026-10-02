@@ -1,7 +1,8 @@
+// avoid-ai-design-ignore-file: I2 — emoji are the game's currencies (🔥 🪵), its share grid and lesson art
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import clsx from "clsx";
-import { Lightbulb, Share2, Sparkles, X } from "lucide-react";
+import { Lightbulb, Share2, X } from "lucide-react";
 import { animate } from "animejs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
@@ -18,7 +19,7 @@ import {
 	hasBoard,
 	scoreOf,
 } from "#/components/play/questions";
-import { Button, Card, Meter, Pill } from "#/components/ui";
+import { Button, Card, MarkRow, Meter, markOf, PileEdges, Stars, Verdict } from "#/components/ui";
 import { useTRPC } from "#/integrations/trpc/react";
 import type { ModuleId } from "#/lib/games/common";
 import { CUTS_ITEM_KEYS, generateCutsQuestion } from "#/lib/games/cuts";
@@ -327,8 +328,6 @@ function Session({
 		return () => window.removeEventListener("keydown", onKey);
 	}, [revealed, check, next, done]);
 
-	const tone = MODULE_TONE[module];
-
 	if (done) {
 		return (
 			<SessionEnd
@@ -352,23 +351,23 @@ function Session({
 		<div className="flex h-dvh flex-col lg:flex-row">
 			{/* 3D */}
 			<div className="relative min-h-0 flex-1">
-				<div className="pt-safe absolute inset-x-0 top-0 z-10 flex items-center gap-3 px-3 pt-2">
+				<div className="pt-safe absolute inset-x-0 top-0 z-10 flex items-center gap-3 px-3 pt-2 lg:pr-9">
 					<Link
 						to="/"
 						onClick={() => play("deselect")}
-						className="grid size-10 shrink-0 place-items-center rounded-2xl bg-paper/90 shadow-chunky-sm"
+						className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-b-4 border-alloy border-b-graphite/60 bg-sheet"
 						aria-label={m.quit()}
 					>
 						<X className="size-5" />
 					</Link>
-					<Meter value={(idx + (revealed ? 1 : 0)) / questions.length} tone={tone} label={m.progress()} />
+					<Meter value={(idx + (revealed ? 1 : 0)) / questions.length} label={m.progress()} />
 					<ScoreHud total={total} mult={comboMult(combo)} pop={pop} target={questions.length * 150} />
-					<Pill tone="paper" className="shrink-0 max-sm:hidden">
+					<span className="shrink-0 font-display text-base font-extrabold tabular-nums max-sm:hidden">
 						🪵 {profile.data?.shavings ?? "…"}
-					</Pill>
+					</span>
 				</div>
 				<div className="absolute inset-x-3 top-16 z-10 lg:top-16">
-					<div className="mx-auto w-fit max-w-full animate-pop rounded-2xl bg-ink/80 px-4 py-2 text-center font-display text-lg font-semibold text-cream shadow-chunky backdrop-blur">
+					<div className="plaque mx-auto w-fit max-w-full animate-pop py-2.5 text-center font-display text-lg font-bold leading-snug tracking-tight md:text-xl">
 						{promptOf(q)}
 					</div>
 				</div>
@@ -387,24 +386,27 @@ function Session({
 				)}
 			</div>
 
-			{/* Panel */}
+			{/* Panel: the top sheet of the deck */}
+			<div className="relative z-20 -mt-4 flex max-h-[58dvh] shrink-0 flex-col lg:mt-0 lg:max-h-none lg:w-[440px]">
+				<PileEdges left={questions.length - idx - 1} />
 			<div
 				ref={checkRef}
-				className={clsx(
-					"pb-safe relative z-20 -mt-4 flex max-h-[58dvh] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-3xl lg:max-h-none border-t-2 border-sawdust bg-paper p-4 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] lg:mt-0 lg:w-[420px] lg:rounded-none lg:border-l-2 lg:border-t-0",
-				)}
+				className="pb-safe relative flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-xl border-t-[1.5px] border-alloy bg-sheet p-4 lg:rounded-none lg:rounded-l-xl lg:border-t-0 lg:border-l-[1.5px] lg:p-5"
 			>
 				<div className="flex items-center justify-between gap-2">
-					<Pill tone={tone}>
-						{moduleTitle(module)} · {idx + 1}/{questions.length}
-					</Pill>
+					<div className="font-display text-base font-bold">
+						{moduleTitle(module)}{" "}
+						<span className="tabular-nums text-graphite">
+							{idx + 1}/{questions.length}
+						</span>
+					</div>
 					<button
 						type="button"
 						onClick={() => void buyTip()}
 						disabled={revealed || tipsShown >= tips.length}
 						className={clsx(
-							"flex items-center gap-1.5 rounded-2xl border-b-4 border-sun-dark bg-sun px-3 py-1.5 font-display text-sm font-semibold transition active:translate-y-[2px] disabled:opacity-40",
-							tipError && "animate-shake bg-tomato text-white",
+							"flex items-center gap-1.5 rounded-lg border-2 border-b-4 border-alloy border-b-graphite/60 bg-sheet px-3 py-1.5 font-display text-sm font-bold transition active:translate-y-[2px] active:border-b-2 disabled:opacity-40",
+							tipError && "animate-shake border-ink-edge bg-ink text-sheet",
 						)}
 					>
 						<Lightbulb className="size-4" />
@@ -415,8 +417,8 @@ function Session({
 				{tipsShown > 0 && (
 					<div className="space-y-1.5">
 						{tips.slice(0, tipsShown).map((tip, i) => (
-							<div key={tip} className="flex animate-pop gap-2 rounded-2xl bg-sun/25 p-2.5 text-sm">
-								<Sparkles className="mt-0.5 size-4 shrink-0 text-sun-dark" />
+							<div key={tip} className="flex animate-pop gap-2 rounded-lg border-l-4 border-crayon bg-ground p-2.5 text-base leading-snug">
+								<Lightbulb className="mt-1 size-4 shrink-0 text-crayon-deep" />
 								<span>
 									<b>{m.tip_n({ n: i + 1 })}</b> {tip}
 								</span>
@@ -428,33 +430,27 @@ function Session({
 				<QuestionPanel q={q} answer={answer} setAnswer={setAnswer} revealed={revealed} onFrame={setFrame} />
 
 				{revealed && grade && last ? (
-					<div
-						className={clsx(
-							"animate-pop space-y-2 rounded-2xl p-3",
-							grade.tone === "leaf" && "bg-leaf/15 text-leaf-dark",
-							grade.tone === "sun" && "bg-sun/25 text-ink",
-							grade.tone === "tomato" && "bg-tomato/10 text-tomato-dark",
-						)}
-					>
-						<div className="flex items-center justify-between font-display text-xl font-bold">
-							<span>{grade.label}</span>
-							<span className="text-right text-base">
+					<Verdict
+						kind={markOf(grade.tone)}
+						title={grade.label}
+						aside={
+							<>
 								+{last.xp} XP
 								{last.tips > 0 && (
-									<span className="block text-xs font-semibold opacity-80">{m.tip_penalty({ pct: Math.round(TIP_PENALTY * last.tips * 100) })}</span>
+									<span className="block font-sans text-xs font-semibold text-graphite">
+										{m.tip_penalty({ pct: Math.round(TIP_PENALTY * last.tips * 100) })}
+									</span>
 								)}
-							</span>
-						</div>
-						<div className="text-sm text-ink">
-							<Explanation q={q} t={t} />
-						</div>
-						<Button tone={grade.tone} size="lg" className="w-full" onClick={() => void next()} sound={null}>
-							{idx + 1 < questions.length ? m.continue_btn() : m.finish_btn()}
-						</Button>
-					</div>
+							</>
+						}
+						action={idx + 1 < questions.length ? m.continue_btn() : m.finish_btn()}
+						onAction={() => void next()}
+					>
+						<Explanation q={q} t={t} />
+					</Verdict>
 				) : (
 					<Button
-						tone="leaf"
+						tone="crayon"
 						size="lg"
 						className="w-full"
 						disabled={!canCheck(q, answer) || record.isPending}
@@ -464,6 +460,7 @@ function Session({
 						{m.check_btn()}
 					</Button>
 				)}
+			</div>
 			</div>
 		</div>
 	);
@@ -513,56 +510,47 @@ function SessionEnd({
 		}
 	};
 	return (
-		<div className="flex min-h-dvh items-center justify-center p-4">
-			<Card className="w-full max-w-md animate-pop space-y-5 text-center">
-				<div className="text-sm font-semibold uppercase tracking-widest text-ink-soft">{moduleTitle(module)}</div>
-				<div className="flex justify-center gap-2 text-5xl">
-					{[0, 1, 2].map((i) => (
-						<span
-							key={i}
-							className={clsx("transition", i < s ? "animate-pop" : "opacity-20 grayscale")}
-							style={{ animationDelay: `${i * 180}ms` }}
-						>
-							⭐
-						</span>
-					))}
-				</div>
-				<h1 className="font-display text-4xl font-bold">
+		<div className="flex min-h-dvh items-center justify-center bg-ground p-4">
+			<div className="sheet w-full max-w-md animate-pop space-y-6 rounded-xl p-6 text-center">
+				<div className="plaque mx-auto -mt-10 w-fit py-1.5 font-display text-base font-bold">{moduleTitle(module)}</div>
+				<Stars n={s} />
+				<h1 className="font-display text-4xl font-extrabold leading-none tracking-tight">
 					{avg >= 0.95 ? m.end_perfect() : avg >= 0.75 ? m.end_great() : avg >= 0.4 ? m.end_ok() : m.end_retry()}
 				</h1>
-				<div className="text-3xl tracking-widest">{grid}</div>
+				<MarkRow kinds={results.map((r) => markOf(gradeOf(r.score).tone))} />
 				<FinalScore total={total} target={target} bestCombo={bestCombo} module={module} />
-				<div className="grid grid-cols-3 gap-2">
-					<Card tone="leaf" className="!p-2">
-						<div className="text-xs font-semibold opacity-90">{m.accuracy()}</div>
-						<div className="font-display text-2xl font-bold">{Math.round(avg * 100)}%</div>
-					</Card>
-					<Card tone="sun" className="!p-2">
-						<div className="text-xs font-semibold opacity-90">XP</div>
-						<div className="font-display text-2xl font-bold">+{xp}</div>
-					</Card>
-					<Card tone="tomato" className="!p-2">
-						<div className="text-xs font-semibold opacity-90">{m.streak()}</div>
-						<div className="font-display text-2xl font-bold">
-							🔥 {streak}
-							{streakUp && <span className="ml-1 text-sm">↑</span>}
-						</div>
-					</Card>
-				</div>
+				<dl className="grid grid-cols-3 divide-x-[1.5px] divide-alloy border-y-[1.5px] border-alloy py-3">
+					<div>
+						<dt className="text-sm text-graphite">{m.accuracy()}</dt>
+						<dd className="font-display text-3xl font-extrabold tabular-nums">{Math.round(avg * 100)}%</dd>
+					</div>
+					<div>
+						<dt className="text-sm text-graphite">XP</dt>
+						<dd className="font-display text-3xl font-extrabold tabular-nums">+{xp}</dd>
+					</div>
+					<div>
+						<dt className="text-sm text-graphite">{m.streak()}</dt>
+						<dd className={clsx("font-display text-3xl font-extrabold tabular-nums", streakUp && "text-crayon-deep")}>
+							🔥{streak}
+						</dd>
+					</div>
+				</dl>
 				<div className="flex flex-col gap-2">
 					{module !== "daily" && (
-						<Button tone="sky" size="lg" onClick={onReplay}>
+						<Button tone="crayon" size="lg" onClick={onReplay}>
 							{m.replay()}
 						</Button>
 					)}
-					<Button tone="paper" size="lg" onClick={() => void share()}>
-						<Share2 className="size-5" /> {copied ? m.copied() : m.share()}
-					</Button>
-					<Button tone="ink" size="md" onClick={onHome}>
-						{m.home()}
-					</Button>
+					<div className="grid grid-cols-2 gap-2">
+						<Button tone="sheet" onClick={() => void share()}>
+							<Share2 className="size-5" /> {copied ? m.copied() : m.share()}
+						</Button>
+						<Button tone="ink" onClick={onHome}>
+							{m.home()}
+						</Button>
+					</div>
 				</div>
-			</Card>
+			</div>
 		</div>
 	);
 }
@@ -570,14 +558,14 @@ function SessionEnd({
 function DailyAlreadyDone({ grid, score }: { grid: string; score: number }) {
 	return (
 		<div className="flex min-h-dvh items-center justify-center p-4">
-			<Card className="w-full max-w-md space-y-4 text-center">
+			<Card className="w-full max-w-md space-y-4 p-6 text-center">
 				<div className="text-5xl">📅</div>
-				<h1 className="font-display text-3xl font-bold">{m.daily_done_title()}</h1>
-				<p className="text-ink-soft">{m.daily_done_body()}</p>
+				<h1 className="font-display text-4xl font-extrabold leading-none tracking-tight">{m.daily_done_title()}</h1>
+				<p className="text-graphite">{m.daily_done_body()}</p>
 				<div className="text-3xl tracking-widest">{grid}</div>
-				<div className="font-display text-2xl font-bold">{score}%</div>
+				<div className="font-display text-5xl font-extrabold tabular-nums">{score}%</div>
 				<Link to="/" className="block">
-					<Button tone="sky" size="lg" className="w-full">
+					<Button tone="ink" size="lg" className="w-full">
 						{m.home()}
 					</Button>
 				</Link>
@@ -628,8 +616,8 @@ function ScoreHud({
 		<div className="relative flex shrink-0 items-center gap-1.5">
 			<span
 				className={clsx(
-					"rounded-full px-2 py-0.5 font-display text-sm font-bold tabular-nums shadow-chunky-sm transition",
-					hot ? "animate-pulse bg-gradient-to-r from-tomato to-sun text-white" : mult > 1 ? "bg-sky text-white" : "bg-paper text-ink-soft",
+					"rounded-md border-2 px-2 py-0.5 font-display text-sm font-extrabold tabular-nums transition",
+					hot ? "animate-pulse border-ink bg-crayon text-ink" : mult > 1 ? "border-crayon bg-crayon text-ink" : "border-alloy bg-sheet text-graphite",
 				)}
 				title="Mult"
 			>
@@ -638,8 +626,8 @@ function ScoreHud({
 			</span>
 			<span
 				className={clsx(
-					"min-w-14 rounded-full bg-ink px-2.5 py-0.5 text-right font-display text-sm font-bold tabular-nums text-cream",
-					shown >= target && "bg-leaf-dark",
+					"min-w-16 rounded-md border-2 border-ink-edge bg-ink px-2.5 py-0.5 text-right font-display text-sm font-extrabold tabular-nums text-sheet",
+					shown >= target && "text-crayon",
 				)}
 			>
 				{shown}
@@ -647,7 +635,7 @@ function ScoreHud({
 			{pop && (
 				<span
 					key={pop.key}
-					className="pointer-events-none absolute -bottom-7 right-0 animate-pop whitespace-nowrap rounded-lg bg-sun px-1.5 font-display text-xs font-bold text-ink shadow-chunky-sm"
+					className="pointer-events-none absolute -bottom-7 right-0 animate-pop whitespace-nowrap rounded-md bg-crayon px-1.5 font-display text-xs font-extrabold text-ink"
 				>
 					{pop.pts} × {pop.mult.toFixed(1)} = {Math.round(pop.pts * pop.mult)}
 				</span>
@@ -667,11 +655,11 @@ function FinalScore({ total, target, bestCombo, module }: { total: number; targe
 	const reached = total >= target;
 	return (
 		<div className="space-y-1">
-			<div className={clsx("font-display text-5xl font-bold tabular-nums", reached ? "text-leaf-dark" : "text-ink")}>{shown}</div>
-			<div className="text-sm font-semibold text-ink-soft">
-				{reached ? m.target_reached({ target }) : m.target_missed({ target })} · {m.best_combo({ n: bestCombo })}
+			<div className={clsx("font-display text-7xl font-extrabold leading-none tracking-[-0.04em] tabular-nums", reached ? "text-crayon-deep" : "text-ink")}>{shown}</div>
+			<div className="text-sm font-semibold text-graphite">
+				{reached ? m.target_reached({ target }) : m.target_missed({ target })}. {m.best_combo({ n: bestCombo })}
 			</div>
-			{record && total > 0 && <div className="animate-pop font-display text-lg font-bold text-tomato">🏆 {m.new_record()}</div>}
+			{record && total > 0 && <div className="animate-pop font-display text-lg font-bold text-ink">🏆 {m.new_record()}</div>}
 		</div>
 	);
 }

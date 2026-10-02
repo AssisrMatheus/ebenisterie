@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: I2 — emoji here are game content (module and lesson art, currencies, share grid, ◀ ▶ slider ends), not decoration
 import { m } from "#/paraglide/messages";
 
 export function levelOf(xp: number) {
@@ -15,8 +16,8 @@ export function rankOf(level: number) {
 }
 
 export function gradeOf(score: number) {
-	if (score >= 0.999) return { label: m.grade_perfect(), tone: "leaf" as const, emoji: "🟩" };
-	if (score >= 0.8) return { label: m.grade_good(), tone: "leaf" as const, emoji: "🟩" };
-	if (score >= 0.5) return { label: m.grade_almost(), tone: "sun" as const, emoji: "🟨" };
-	return { label: m.grade_oops(), tone: "tomato" as const, emoji: "🟥" };
+	if (score >= 0.999) return { label: m.grade_perfect(), tone: "crayon" as const, emoji: "🟩" };
+	if (score >= 0.8) return { label: m.grade_good(), tone: "crayon" as const, emoji: "🟩" };
+	if (score >= 0.5) return { label: m.grade_almost(), tone: "alloy" as const, emoji: "🟨" };
+	return { label: m.grade_oops(), tone: "ink" as const, emoji: "🟥" };
 }

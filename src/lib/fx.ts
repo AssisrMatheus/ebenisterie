@@ -1,6 +1,6 @@
 import { animate, stagger } from "animejs";
 
-const COLORS = ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93"];
+const COLORS = ["#ff6b1a", "#22272a", "#fafbf9", "#c3c9cb", "#ff6b1a"];
 
 /** Confetti + wood-shaving burst from a point on screen (DOM, animated with anime.js). */
 export function burst(x = window.innerWidth / 2, y = window.innerHeight / 2, count = 28) {
@@ -32,10 +32,10 @@ export function burst(x = window.innerWidth / 2, y = window.innerHeight / 2, cou
 }
 
 /** Pop a floating "+10 XP" style label. */
-export function floatText(text: string, x: number, y: number, color = "#5f9a0f") {
+export function floatText(text: string, x: number, y: number, color = "#c24800") {
 	const el = document.createElement("div");
 	el.textContent = text;
-	el.style.cssText = `position:fixed;left:${x}px;top:${y}px;transform:translate(-50%,-50%);font:700 22px 'Fredoka Variable',sans-serif;color:${color};pointer-events:none;z-index:81;text-shadow:0 2px 0 #fff`;
+	el.style.cssText = `position:fixed;left:${x}px;top:${y}px;transform:translate(-50%,-50%);font:700 22px 'Epilogue Variable',sans-serif;color:${color};pointer-events:none;z-index:81;text-shadow:0 2px 0 #fff`;
 	document.body.appendChild(el);
 	animate(el, { y: -60, opacity: [1, 0], duration: 1100, ease: "outCubic", onComplete: () => el.remove() });
 }

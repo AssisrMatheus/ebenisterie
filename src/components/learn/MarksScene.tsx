@@ -303,7 +303,7 @@ export function FrameMarksScene({
 									className="fill-ink font-display text-[10px] font-bold"
 									style={{
 										paintOrder: "stroke",
-										stroke: "#fff8ec",
+										stroke: "#fafbf9",
 										strokeWidth: 3,
 									}}
 									pointerEvents="none"
@@ -319,7 +319,7 @@ export function FrameMarksScene({
 				<button
 					type="button"
 					onClick={() => setRun((r) => r + 1)}
-					className="absolute bottom-2 right-2 rounded-full bg-paper/90 px-2.5 py-1 font-display text-xs font-semibold shadow-chunky-sm"
+					className="absolute bottom-2 right-2 rounded-full bg-sheet/90 px-2.5 py-1 font-display text-xs font-semibold shadow-chunky-sm"
 				>
 					↺
 				</button>

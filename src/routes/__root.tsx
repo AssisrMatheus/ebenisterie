@@ -17,7 +17,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 		meta: [
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-			{ name: "theme-color", content: "#ffca3a" },
+			{ name: "theme-color", content: "#e2e5e3" },
 			{ title: "Ébéniste — Wood Lab" },
 		],
 		links: [

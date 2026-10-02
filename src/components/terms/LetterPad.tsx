@@ -58,7 +58,7 @@ export function LetterPad({ value, onChange, disabled }: { value: string; onChan
 			onClick={() => press(k)}
 			className={clsx(
 				"h-9 min-w-0 flex-1 rounded-lg border-2 border-b-4 font-display text-lg font-bold transition active:translate-y-0.5 disabled:opacity-40",
-				cls ?? "border-sawdust bg-paper",
+				cls ?? "border-alloy bg-sheet",
 			)}
 		>
 			{k}
@@ -68,11 +68,11 @@ export function LetterPad({ value, onChange, disabled }: { value: string; onChan
 	return (
 		<div className="space-y-1.5">
 			<div
-				className="flex h-12 items-center overflow-hidden rounded-2xl border-2 border-b-4 border-sawdust bg-paper px-4 font-display"
+				className="flex h-12 items-center overflow-hidden rounded-2xl border-2 border-b-4 border-alloy bg-sheet px-4 font-display"
 				aria-live="polite"
 			>
-				<span className={clsx("truncate text-2xl font-bold", !value && "text-ink-soft/40")}>{value || "…"}</span>
-				{!disabled && <span className="ml-0.5 h-7 w-0.5 shrink-0 animate-pulse bg-rose" />}
+				<span className={clsx("truncate text-2xl font-bold", !value && "text-graphite/40")}>{value || "…"}</span>
+				{!disabled && <span className="ml-0.5 h-7 w-0.5 shrink-0 animate-pulse bg-ink" />}
 			</div>
 			{!disabled && ROWS.map((row, i) => (
 				<div key={row} className={clsx("flex gap-1", i === 1 && "px-[4%]")}>
@@ -82,7 +82,7 @@ export function LetterPad({ value, onChange, disabled }: { value: string; onChan
 							disabled={disabled}
 							onClick={() => press(" ")}
 							aria-label={m.term_space()}
-							className="h-9 flex-[1.4] rounded-lg border-2 border-b-4 border-sawdust bg-paper font-display text-xs font-semibold text-ink-soft transition active:translate-y-0.5 disabled:opacity-40"
+							className="h-9 flex-[1.4] rounded-lg border-2 border-b-4 border-alloy bg-sheet font-display text-xs font-semibold text-graphite transition active:translate-y-0.5 disabled:opacity-40"
 						>
 							␣
 						</button>
@@ -96,14 +96,14 @@ export function LetterPad({ value, onChange, disabled }: { value: string; onChan
 							disabled={disabled}
 							onClick={() => press("⌫")}
 							aria-label={m.term_erase()}
-							className="flex h-9 flex-[1.4] items-center justify-center rounded-lg border-2 border-b-4 border-sky-dark bg-sky text-white transition active:translate-y-0.5 disabled:opacity-40"
+							className="flex h-9 flex-[1.4] items-center justify-center rounded-lg border-2 border-b-4 border-ink-edge bg-ink text-sheet transition active:translate-y-0.5 disabled:opacity-40"
 						>
 							<Delete className="size-5" />
 						</button>
 					)}
 				</div>
 			))}
-			{!disabled && <div className="flex gap-1">{ACCENTS.map((k) => key(k, "border-rose-dark bg-rose text-white"))}</div>}
+			{!disabled && <div className="flex gap-1">{ACCENTS.map((k) => key(k, "border-ink-edge bg-ink text-white"))}</div>}
 		</div>
 	);
 }

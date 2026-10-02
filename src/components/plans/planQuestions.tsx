@@ -98,8 +98,8 @@ export function FurnitureStage({
 /** Paper board for 2D drawings. */
 function Paper({ children }: { children: ReactNode }) {
 	return (
-		<div className="flex h-full items-center justify-center overflow-hidden bg-[#f5ecd9] p-3 pt-16 pb-4">
-			<HoldZoom className="flex h-full max-h-full w-full max-w-4xl items-center justify-center rounded-xl bg-paper p-1 shadow-chunky [&>svg]:h-full [&>svg]:w-full">
+		<div className="flex h-full items-center justify-center overflow-hidden bg-ground p-3 pt-16 pb-4">
+			<HoldZoom className="flex h-full max-h-full w-full max-w-4xl items-center justify-center rounded-xl bg-sheet p-1 shadow-chunky [&>svg]:h-full [&>svg]:w-full">
 				{children}
 			</HoldZoom>
 		</div>
@@ -333,15 +333,15 @@ function Choice({
 				onPick();
 			}}
 			className={clsx(
-				"relative block h-full w-full overflow-hidden rounded-2xl border-2 border-b-[5px] bg-paper p-1 transition active:translate-y-[2px]",
-				picked && !revealed && "!border-sky ring-2 ring-sky/30",
-				!picked && !revealed && "border-sawdust",
-				revealed && correct && "!border-leaf bg-leaf/10",
-				revealed && picked && !correct && "animate-shake !border-tomato bg-tomato/10",
-				revealed && !picked && !correct && "border-sawdust opacity-50",
+				"relative block h-full w-full overflow-hidden rounded-2xl border-2 border-b-[5px] bg-sheet p-1 transition active:translate-y-[2px]",
+				picked && !revealed && "!border-crayon ring-2 ring-crayon/30",
+				!picked && !revealed && "border-alloy",
+				revealed && correct && "!border-crayon bg-crayon/10",
+				revealed && picked && !correct && "animate-shake !border-ink bg-ink/10",
+				revealed && !picked && !correct && "border-alloy opacity-50",
 			)}
 		>
-			<span className="absolute left-1.5 top-1 z-10 rounded-md bg-ink px-1.5 font-display text-xs font-bold text-cream">{i + 1}</span>
+			<span className="absolute left-1.5 top-1 z-10 rounded-md bg-ink px-1.5 font-display text-xs font-bold text-ground">{i + 1}</span>
 			{/* fixed box: tall / thin drawings are fitted, never stretched */}
 			<div className="flex h-28 w-full items-center justify-center p-1 sm:h-36">{render("h-full w-full")}</div>
 			</button>
@@ -379,12 +379,12 @@ function TextChoices<T extends string | number>({
 							setValue(o);
 						}}
 						className={clsx(
-							"min-h-12 rounded-2xl border-2 border-b-[5px] bg-paper px-3 py-2 text-left font-display font-semibold leading-tight transition active:translate-y-[2px]",
-							picked && !revealed && "!border-sky bg-sky/10 text-sky-dark",
-							!picked && !revealed && "border-sawdust",
-							revealed && ok && "!border-leaf bg-leaf/15 text-leaf-dark",
-							revealed && picked && !ok && "animate-shake !border-tomato bg-tomato/10 text-tomato-dark",
-							revealed && !picked && !ok && "border-sawdust opacity-60",
+							"min-h-12 rounded-2xl border-2 border-b-[5px] bg-sheet px-3 py-2 text-left font-display font-semibold leading-tight transition active:translate-y-[2px]",
+							picked && !revealed && "!border-crayon bg-crayon/10 text-crayon-deep",
+							!picked && !revealed && "border-alloy",
+							revealed && ok && "!border-crayon bg-crayon/15 text-crayon-deep",
+							revealed && picked && !ok && "animate-shake !border-ink bg-ink/10 text-ink",
+							revealed && !picked && !ok && "border-alloy opacity-60",
 						)}
 					>
 						{label(o)}
@@ -430,7 +430,7 @@ export function PlanPanel({
 							/>
 						))}
 					</div>
-					<p className="text-center text-xs text-ink-soft">{m.hold_to_zoom()}</p>
+					<p className="text-center text-xs text-graphite">{m.hold_to_zoom()}</p>
 				</>
 			);
 		case "plan_section":
@@ -448,7 +448,7 @@ export function PlanPanel({
 							/>
 						))}
 					</div>
-					<p className="text-center text-xs text-ink-soft">{m.hold_to_zoom()}</p>
+					<p className="text-center text-xs text-graphite">{m.hold_to_zoom()}</p>
 				</>
 			);
 		case "plan_iso":
@@ -459,7 +459,7 @@ export function PlanPanel({
 							<Choice key={o.id} {...idx(i)} correct={i === q.answer} render={(cls) => <IsoView furniture={o} background={false} className={cls} />} />
 						))}
 					</div>
-					<p className="text-center text-xs text-ink-soft">{m.hold_to_zoom()}</p>
+					<p className="text-center text-xs text-graphite">{m.hold_to_zoom()}</p>
 				</>
 			);
 		case "plan_name":
@@ -501,7 +501,7 @@ export function PlanPanel({
 			);
 		case "plan_part":
 			return (
-				<p className="text-sm text-ink-soft">
+				<p className="text-sm text-graphite">
 					{typeof answer === "string"
 						? m.plan_you_picked({
 								part: partLabel(q.furniture.parts.find((p) => p.id === answer) ?? { role: q.role }, lang),

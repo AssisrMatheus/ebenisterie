@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: I2 — emoji here are game content (module and lesson art, currencies, share grid, ◀ ▶ slider ends), not decoration
 /**
  * Put the steps of a glue-up in order (C4 p. 134-144, C6 p. 6-8, 78-79). The cards are in the side
  * panel; the scene shows the timeline being built. Score = longest run already in the right order.
@@ -110,21 +111,21 @@ function SequenceBoard({ answer, revealed }: GameProps) {
 							className={clsx(
 								"flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-b-4 p-1.5 text-center",
 								id === undefined
-									? "border-dashed border-sawdust bg-paper/40"
+									? "border-dashed border-alloy bg-sheet/40"
 									: revealed
 										? wrong
-											? "border-sun bg-sun/15"
-											: "border-leaf bg-leaf/15"
-										: "border-sky bg-paper",
+											? "border-crayon bg-crayon/15"
+											: "border-crayon bg-crayon/15"
+										: "border-crayon bg-sheet",
 							)}
 						>
-							<span className="font-display text-xs font-bold text-ink-soft">
+							<span className="font-display text-xs font-bold text-graphite">
 								{slot + 1}
 							</span>
 							{id !== undefined && (
 								<>
 									<span className="text-2xl">{STEPS[id].icon}</span>
-									<span className="line-clamp-2 text-[9px] font-semibold leading-tight">
+									<span className="line-clamp-2 font-display text-[0.8125rem] font-bold leading-tight">
 										{t(STEPS[id].name)}
 									</span>
 								</>
@@ -156,7 +157,7 @@ function SequencePanel({ q, answer, setAnswer, revealed }: GameProps) {
 	};
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					tr(
 						"Tap the steps of a glue-up in the order you do them.",
@@ -174,15 +175,15 @@ function SequencePanel({ q, answer, setAnswer, revealed }: GameProps) {
 						disabled={revealed || i >= 0}
 						onClick={() => pick(id)}
 						className={clsx(
-							"flex w-full items-center gap-2 rounded-2xl border-2 border-b-4 bg-paper px-3 py-2 text-left font-display text-sm font-semibold transition",
+							"flex w-full items-center gap-2 rounded-2xl border-2 border-b-4 bg-sheet px-3 py-2 text-left font-display text-sm font-semibold transition",
 							i >= 0
-								? "border-sky opacity-60"
-								: "border-sawdust active:translate-y-0.5",
+								? "border-crayon opacity-60"
+								: "border-alloy active:translate-y-0.5",
 						)}
 					>
 						<span className="text-lg">{STEPS[id].icon}</span>
 						<span className="flex-1">{t(STEPS[id].name)}</span>
-						<span className="grid size-6 place-items-center rounded-full bg-cream text-xs font-bold">
+						<span className="grid size-6 place-items-center rounded-full bg-ground text-xs font-bold">
 							{i >= 0 ? i + 1 : ""}
 						</span>
 					</button>
@@ -192,7 +193,7 @@ function SequencePanel({ q, answer, setAnswer, revealed }: GameProps) {
 				<button
 					type="button"
 					onClick={() => setAnswer({ done: false, score: 0, state: [] })}
-					className="text-sm font-semibold text-sky-dark underline"
+					className="text-sm font-semibold text-crayon-deep underline"
 				>
 					{t(tr("Start over", "Recomeçar", "Recommencer"))}
 				</button>

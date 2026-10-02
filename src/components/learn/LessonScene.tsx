@@ -1097,14 +1097,14 @@ function DrawingScene({
 		? Object.fromEntries(t.markers.map((v, i) => [v, String(i + 1)]))
 		: undefined;
 	return (
-		<div className="flex h-full flex-col items-center justify-center gap-2 overflow-hidden bg-[#f5ecd9] p-3 pt-14">
+		<div className="flex h-full flex-col items-center justify-center gap-2 overflow-hidden bg-ground p-3 pt-14">
 			<div
 				className={clsx(
 					"flex min-h-0 w-full max-w-5xl flex-1 gap-2",
 					spec.section && "flex-col sm:flex-row",
 				)}
 			>
-				<HoldZoom className="flex min-h-0 flex-1 items-center justify-center rounded-xl bg-paper p-1 shadow-chunky [&>svg]:h-full [&>svg]:w-full">
+				<HoldZoom className="flex min-h-0 flex-1 items-center justify-center rounded-xl bg-sheet p-1 shadow-chunky [&>svg]:h-full [&>svg]:w-full">
 					<Sheet
 						furniture={f}
 						lang={lang}
@@ -1139,7 +1139,7 @@ function DrawingScene({
 					/>
 				</HoldZoom>
 				{spec.section && plane && (
-					<HoldZoom className="flex min-h-0 flex-1 items-center justify-center rounded-xl bg-paper p-1 shadow-chunky [&>svg]:h-full [&>svg]:w-full">
+					<HoldZoom className="flex min-h-0 flex-1 items-center justify-center rounded-xl bg-sheet p-1 shadow-chunky [&>svg]:h-full [&>svg]:w-full">
 						<SectionView
 							furniture={f}
 							plane={plane}
@@ -1153,7 +1153,7 @@ function DrawingScene({
 				)}
 			</div>
 			{spec.list && (
-				<div className="max-h-[40%] w-full max-w-5xl shrink-0 overflow-auto rounded-xl bg-paper p-2 shadow-chunky">
+				<div className="max-h-[40%] w-full max-w-5xl shrink-0 overflow-auto rounded-xl bg-sheet p-2 shadow-chunky">
 					<Nomenclature
 						furniture={f}
 						lang={lang}
@@ -1176,9 +1176,9 @@ function LinesScene({
 }) {
 	const h = lit(spec, t) as LineKind | null;
 	return (
-		<div className="flex h-full items-center justify-center overflow-hidden bg-[#f5ecd9] p-3 pt-14">
+		<div className="flex h-full items-center justify-center overflow-hidden bg-ground p-3 pt-14">
 			<HoldZoom
-				className="flex max-h-full w-full max-w-3xl items-center justify-center rounded-xl bg-paper p-1 shadow-chunky [&>svg]:max-h-full"
+				className="flex max-h-full w-full max-w-3xl items-center justify-center rounded-xl bg-sheet p-1 shadow-chunky [&>svg]:max-h-full"
 				zoom={
 					<LineTypesDrawing
 						highlight={h}
@@ -1227,8 +1227,8 @@ function ProjectScene({
 				viewKey={phase >= 1 ? "p" : "i"}
 			/>
 			{phase >= 2 && (
-				<div className="pointer-events-none absolute bottom-16 right-3 left-3 animate-pop rounded-2xl border-2 border-b-4 border-sawdust bg-paper/95 p-1 shadow-xl sm:left-auto sm:w-[min(46%,480px)]">
-					<div className="px-2 pt-1 font-display text-sm font-bold text-grape">
+				<div className="pointer-events-none absolute bottom-16 right-3 left-3 animate-pop rounded-2xl border-2 border-b-4 border-alloy bg-sheet/95 p-1 shadow-xl sm:left-auto sm:w-[min(46%,480px)]">
+					<div className="px-2 pt-1 font-display text-sm font-bold text-ink">
 						{viewName(spec.view)}
 					</div>
 					{/* fixed height: the drawing is fitted inside, never overflows */}

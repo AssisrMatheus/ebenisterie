@@ -34,7 +34,7 @@ function Codex() {
 	const navigate = Route.useNavigate();
 	return (
 		<div className="space-y-4">
-			<h1 className="font-display text-3xl font-bold">{m.nav_codex()}</h1>
+			<h1 className="font-display text-5xl font-extrabold leading-[0.92] tracking-[-0.04em]">{m.nav_codex()}</h1>
 			<Tabs.Root
 				value={tab}
 				onValueChange={(v) => {
@@ -42,7 +42,7 @@ function Codex() {
 					void navigate({ search: { tab: v as "species" | "cuts" | "glossary" | "terms" } });
 				}}
 			>
-				<Tabs.List className="flex gap-1 rounded-2xl bg-sawdust/70 p-1">
+				<Tabs.List className="flex gap-1 rounded-2xl bg-alloy/70 p-1">
 					{(
 						[
 							["species", m.tab_species()],
@@ -54,7 +54,7 @@ function Codex() {
 						<Tabs.Tab
 							key={v}
 							value={v}
-							className="min-w-0 flex-1 truncate rounded-xl px-1.5 py-2 font-display text-sm font-semibold text-ink-soft transition sm:px-3 sm:text-base data-active:bg-paper data-active:text-ink data-active:shadow-chunky-sm"
+							className="min-w-0 flex-1 truncate rounded-xl px-1.5 py-2 font-display text-sm font-semibold text-graphite transition sm:px-3 sm:text-base data-active:bg-sheet data-active:text-ink data-active:shadow-chunky-sm"
 						>
 							{label}
 						</Tabs.Tab>
@@ -106,14 +106,14 @@ function SpeciesTab({ id, onPick }: { id?: string; onPick: (id: string) => void 
 							onPick(s.id);
 						}}
 						className={clsx(
-							"flex shrink-0 items-center gap-2 rounded-2xl border-2 border-b-4 bg-paper p-2 text-left",
-							s.id === current.id ? "border-leaf" : "border-sawdust",
+							"flex shrink-0 items-center gap-2 rounded-2xl border-2 border-b-4 bg-sheet p-2 text-left",
+							s.id === current.id ? "border-crayon" : "border-alloy",
 						)}
 					>
 						<Swatch a={s.heartwood} b={s.sapwood} />
 						<div className="pr-2">
 							<div className="whitespace-nowrap font-display font-semibold leading-tight">{t(s.names)}</div>
-							<div className="whitespace-nowrap text-xs italic text-ink-soft">{s.latin}</div>
+							<div className="whitespace-nowrap text-xs italic text-graphite">{s.latin}</div>
 						</div>
 					</button>
 				))}
@@ -121,8 +121,8 @@ function SpeciesTab({ id, onPick }: { id?: string; onPick: (id: string) => void 
 			<div className="space-y-3">
 				<div className="flex flex-wrap items-center justify-between gap-2">
 					<div>
-						<h2 className="font-display text-2xl font-bold">{t(current.names)}</h2>
-						<div className="italic text-ink-soft">{current.latin}</div>
+						<h2 className="font-display text-4xl font-extrabold leading-none tracking-tight">{t(current.names)}</h2>
+						<div className="italic text-graphite">{current.latin}</div>
 					</div>
 					<Segmented
 						value={mode}
@@ -133,7 +133,7 @@ function SpeciesTab({ id, onPick }: { id?: string; onPick: (id: string) => void 
 						]}
 					/>
 				</div>
-				<div className="h-72 overflow-hidden rounded-3xl border-2 border-b-[6px] border-sawdust md:h-96">
+				<div className="h-72 overflow-hidden rounded-3xl border-2 border-b-[6px] border-alloy md:h-96">
 					{mode === "board" ? (
 						<PlayScene className="h-full" frame={frame} resetKey={piece.id}>
 							<Assembly dropKey={piece.id} onSettled={(b) => setFrame(framesForBox(pieceSize(piece), [0, 0, 0], b))}>
@@ -147,11 +147,11 @@ function SpeciesTab({ id, onPick }: { id?: string; onPick: (id: string) => void 
 					)}
 				</div>
 				<div className="flex flex-wrap gap-2">
-					<Button tone="paper" size="sm" onClick={() => setSeed((s) => s + 1)}>
+					<Button tone="sheet" size="sm" onClick={() => setSeed((s) => s + 1)}>
 						{m.new_sample()}
 					</Button>
 					<Link to="/play/$module" params={{ module: "species" }} search={{ focus: `species:${current.id}` }}>
-						<Button tone="leaf" size="sm" sound="click">
+						<Button tone="crayon" size="sm" sound="click">
 							<Play className="size-4" /> {m.practice_this()}
 						</Button>
 					</Link>
@@ -173,17 +173,17 @@ function SpeciesTab({ id, onPick }: { id?: string; onPick: (id: string) => void 
 					<Card className="space-y-2">
 						<h3 className="font-display text-lg font-bold">{m.facts()}</h3>
 						<dl className="grid grid-cols-2 gap-2 text-sm">
-							<dt className="text-ink-soft">{m.density()}</dt>
+							<dt className="text-graphite">{m.density()}</dt>
 							<dd className="font-semibold">{current.density} kg/m³</dd>
-							<dt className="text-ink-soft">Janka</dt>
+							<dt className="text-graphite">Janka</dt>
 							<dd className="font-semibold">{current.hardnessJanka} lbf</dd>
-							<dt className="text-ink-soft">{m.porosity()}</dt>
+							<dt className="text-graphite">{m.porosity()}</dt>
 							<dd className="font-semibold">{ANATOMY[current.id]?.conifer ? m.por_none() : porosityLabel(current.porosity)}</dd>
-							<dt className="text-ink-soft">{m.pores_visible()}</dt>
+							<dt className="text-graphite">{m.pores_visible()}</dt>
 							<dd className="font-semibold">{poreVisLabel(ANATOMY[current.id]?.poreVis)}</dd>
 							{ANATOMY[current.id]?.bookPores && (
 								<>
-									<dt className="text-ink-soft">{m.book_class()}</dt>
+									<dt className="text-graphite">{m.book_class()}</dt>
 									<dd className="font-semibold">{bookLabel(ANATOMY[current.id]!.bookPores!)}</dd>
 								</>
 							)}
@@ -198,7 +198,7 @@ function SpeciesTab({ id, onPick }: { id?: string; onPick: (id: string) => void 
 						</div>
 						<h3 className="pt-2 font-display text-lg font-bold">{m.uses()}</h3>
 						<p className="text-sm">{t(current.uses)}</p>
-						{current.figureNotes && <p className="text-sm text-ink-soft">{t(current.figureNotes)}</p>}
+						{current.figureNotes && <p className="text-sm text-graphite">{t(current.figureNotes)}</p>}
 					</Card>
 				</div>
 			</div>
@@ -261,8 +261,8 @@ function CutsTab({ id, onPick }: { id?: CutId; onPick: (id: CutId) => void }) {
 							onPick(k);
 						}}
 						className={clsx(
-							"shrink-0 rounded-2xl border-2 border-b-4 bg-paper px-3 py-2 text-left font-display font-semibold",
-							k === current ? "border-sun-dark" : "border-sawdust",
+							"shrink-0 rounded-2xl border-2 border-b-4 bg-sheet px-3 py-2 text-left font-display font-semibold",
+							k === current ? "border-crayon-deep" : "border-alloy",
 						)}
 					>
 						{t(cutById(k).names)}
@@ -270,8 +270,8 @@ function CutsTab({ id, onPick }: { id?: CutId; onPick: (id: CutId) => void }) {
 				))}
 			</div>
 			<div className="space-y-3">
-				<h2 className="font-display text-2xl font-bold">{t(c.names)}</h2>
-				<div className="h-72 overflow-hidden rounded-3xl border-2 border-b-[6px] border-sawdust md:h-96">
+				<h2 className="font-display text-4xl font-extrabold leading-none tracking-tight">{t(c.names)}</h2>
+				<div className="h-72 overflow-hidden rounded-3xl border-2 border-b-[6px] border-alloy md:h-96">
 					<PlayScene className="h-full" frame={frame} resetKey={piece.id}>
 						<Assembly dropKey={piece.id} onSettled={(b) => setFrame(framesForBox(pieceSize(piece), [0, 0, 0], b))}>
 							<PieceMesh piece={piece} />
@@ -279,23 +279,23 @@ function CutsTab({ id, onPick }: { id?: CutId; onPick: (id: CutId) => void }) {
 					</PlayScene>
 				</div>
 				<div className="flex flex-wrap gap-2">
-					<Button tone="paper" size="sm" onClick={() => setSeed((s) => s + 1)}>
+					<Button tone="sheet" size="sm" onClick={() => setSeed((s) => s + 1)}>
 						{m.new_sample()}
 					</Button>
 					<Link to="/play/$module" params={{ module: "cuts" }} search={{ focus: `cuts:${current}` }}>
-						<Button tone="sun" size="sm" sound="click">
+						<Button tone="crayon" size="sm" sound="click">
 							<Play className="size-4" /> {m.practice_this()}
 						</Button>
 					</Link>
 					{c.ringAngleMax > 0 && !c.pithIncluded && (
-						<Pill tone="sky">
+						<Pill tone="ink">
 							{c.ringAngleMin}°–{c.ringAngleMax}°
 						</Pill>
 					)}
 				</div>
 				<Card className="space-y-2">
 					<p>{t(c.description)}</p>
-					<p className="text-sm text-ink-soft">{t(c.faceLook)}</p>
+					<p className="text-sm text-graphite">{t(c.faceLook)}</p>
 				</Card>
 			</div>
 		</div>
@@ -316,8 +316,8 @@ function GlossaryTab() {
 	);
 	return (
 		<div className="space-y-3">
-			<label className="flex items-center gap-2 rounded-2xl border-2 border-sawdust bg-paper px-3">
-				<Search className="size-4 text-ink-soft" />
+			<label className="flex items-center gap-2 rounded-2xl border-2 border-alloy bg-sheet px-3">
+				<Search className="size-4 text-graphite" />
 				<input
 					value={q}
 					onChange={(e) => setQ(e.target.value)}
@@ -336,7 +336,7 @@ function GlossaryTab() {
 						}}
 						className={clsx(
 							"rounded-full px-3 py-1 font-display text-sm font-semibold",
-							cat === c ? "bg-ink text-cream" : "bg-sawdust/70 text-ink-soft",
+							cat === c ? "bg-ink text-ground" : "bg-alloy/70 text-graphite",
 						)}
 					>
 						{categoryLabel(c)}
@@ -347,7 +347,7 @@ function GlossaryTab() {
 				{list.map((g) => (
 					<Card key={g.id} className="!p-3">
 						<div className="font-display text-lg font-bold">{t(g.term)}</div>
-						<div className="mb-1 text-xs text-ink-soft">
+						<div className="mb-1 text-xs text-graphite">
 							EN {g.term.en} · FR {g.term.fr} · PT {g.term.pt}
 						</div>
 						<p className="text-sm">{t(g.definition)}</p>

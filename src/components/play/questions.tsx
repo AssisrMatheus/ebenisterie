@@ -2,7 +2,8 @@ import clsx from "clsx";
 import { type ReactNode, useCallback } from "react";
 import type * as THREE from "three";
 import { Assembly, FaceHighlight, PieceMesh } from "#/components/three/Pieces";
-import { AngleSlider } from "#/components/ui";
+import { AngleSlider, CrayonMark } from "#/components/ui";
+import { useMinSvgText } from "#/lib/useMinSvgText";
 import { pieceSize, speciesById, type Vec3 } from "#/lib/games/common";
 import { type CutId, type CutIdQuestion, type AngleQuestion, cutById, type SawZoneQuestion, scoreAngle } from "#/lib/games/cuts";
 import { SawLogScene, zoneName, ZONE_COLOR } from "#/components/learn/SawScenes";
@@ -87,10 +88,9 @@ export function OptionGrid<T extends string>({
 	sub?: (v: T) => ReactNode;
 	cols?: number;
 }) {
-	const palette = ["border-tomato", "border-sun-dark", "border-leaf", "border-sky", "border-grape", "border-tomato"];
 	return (
 		<div className={clsx("grid gap-2", cols === 3 ? "grid-cols-3" : "grid-cols-2")}>
-			{options.map((o, i) => {
+			{options.map((o) => {
 				const picked = value === o;
 				const state = revealed ? (o === correct ? "correct" : picked ? "wrong" : null) : null;
 				return (
@@ -103,16 +103,17 @@ export function OptionGrid<T extends string>({
 							onPick(o);
 						}}
 						className={clsx(
-							"min-h-14 rounded-2xl border-2 border-b-[5px] bg-paper px-3 py-2 text-left font-display font-semibold leading-tight transition active:translate-y-[2px] active:border-b-2",
-							picked && !revealed && "!border-sky bg-sky/10 text-sky-dark",
-							!picked && !revealed && `border-sawdust hover:${palette[i]}`,
-							state === "correct" && "!border-leaf bg-leaf/15 text-leaf-dark",
-							state === "wrong" && "!border-tomato bg-tomato/10 text-tomato-dark animate-shake",
-							revealed && !state && "border-sawdust opacity-60",
+							"relative min-h-14 rounded-lg border-2 border-b-[5px] bg-sheet px-3 py-2 text-left font-display text-[1.0625rem] font-bold leading-tight transition active:translate-y-[2px] active:border-b-2",
+							picked && !revealed && "!border-crayon bg-crayon/10 text-crayon-deep",
+							!picked && !revealed && "border-alloy border-b-graphite/50 hover:border-ink",
+							state === "correct" && "!border-crayon bg-crayon/10 text-ink",
+							state === "wrong" && "!border-ink bg-ink/10 text-ink animate-shake",
+							revealed && !state && "border-alloy opacity-60",
 						)}
 					>
 						<span className="block">{label(o)}</span>
-						{sub && <span className="block font-sans text-xs font-normal text-ink-soft">{sub(o)}</span>}
+						{sub && <span className="block font-sans text-sm font-normal text-graphite">{sub(o)}</span>}
+						{state === "correct" && <CrayonMark kind="right" className="pointer-events-none absolute -top-2.5 -right-2 size-10" />}
 					</button>
 				);
 			})}
@@ -205,14 +206,14 @@ export function AnglePanel({ q, answer, setAnswer, revealed }: ViewProps<AngleQu
 	return (
 		<div className="space-y-2">
 			<div className="flex items-end justify-between font-display">
-				<span className="text-sm text-ink-soft">0° {m.angle_flat()}</span>
+				<span className="text-sm text-graphite">0° {m.angle_flat()}</span>
 				<span className="text-4xl font-bold tabular-nums">{answer}°</span>
-				<span className="text-sm text-ink-soft">{m.angle_quarter()} 90°</span>
+				<span className="text-sm text-graphite">{m.angle_quarter()} 90°</span>
 			</div>
 			<AngleSlider value={answer} onChange={setAnswer} disabled={revealed} label={m.angle_label()} />
 			{revealed && (
 				<p className="text-center font-display text-lg">
-					{m.angle_truth({ angle: q.ringAngle })} · <span className={s > 0.7 ? "text-leaf-dark" : "text-tomato"}>{Math.round(s * 100)}%</span>
+					{m.angle_truth({ angle: q.ringAngle })} · <span className={s > 0.7 ? "text-crayon-deep" : "text-ink"}>{Math.round(s * 100)}%</span>
 				</p>
 			)}
 		</div>
@@ -375,7 +376,7 @@ function SawZonePanel({ q, answer, revealed }: ViewProps<SawZoneQuestion, string
 		<span
 			className={clsx(
 				"inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 font-display font-semibold",
-				ok === undefined ? "border-sawdust" : ok ? "border-leaf bg-leaf/15" : "border-tomato bg-tomato/15",
+				ok === undefined ? "border-alloy" : ok ? "border-crayon bg-crayon/15" : "border-ink bg-ink/15",
 			)}
 		>
 			<span className="size-3 rounded-full" style={{ background: ZONE_COLOR[z as keyof typeof ZONE_COLOR] }} />
@@ -384,7 +385,7 @@ function SawZonePanel({ q, answer, revealed }: ViewProps<SawZoneQuestion, string
 	);
 	return (
 		<div className="flex flex-wrap items-center gap-2">
-			<span className="text-sm text-ink-soft">{m.saw_zone_hint()}</span>
+			<span className="text-sm text-graphite">{m.saw_zone_hint()}</span>
 			{answer && chip(answer, revealed ? answer === q.target : undefined)}
 			{revealed && answer !== q.target && chip(q.target, true)}
 		</div>
@@ -395,17 +396,24 @@ function SawZonePanel({ q, answer, revealed }: ViewProps<SawZoneQuestion, string
  * Questions that draw their whole scene area themselves (drawings, sawn logs, tools);
  * null = use a PlayScene with QuestionScene.
  */
-export function QuestionBoard({
-	q,
-	answer,
-	setAnswer,
-	revealed,
-}: {
+type BoardProps = {
 	q: AnyQuestion;
 	answer: unknown;
 	setAnswer: (a: unknown) => void;
 	revealed: boolean;
-}) {
+};
+
+/** The 2D board for a question; its drawings keep their labels at a readable size. */
+export function QuestionBoard(props: BoardProps) {
+	const ref = useMinSvgText<HTMLDivElement>(12);
+	return (
+		<div ref={ref} className="h-full">
+			<BoardFor {...props} />
+		</div>
+	);
+}
+
+function BoardFor({ q, answer, setAnswer, revealed }: BoardProps) {
 	if (isTermQuestion(q)) return <TermBoard q={q} answer={answer as string | null} setAnswer={setAnswer} revealed={revealed} />;
 	if (isPlanQuestion(q)) return <PlanBoard q={q} answer={answer as PlanAnswer} setAnswer={setAnswer} revealed={revealed} />;
 	if (isToolQuestion(q)) return <ToolBoard q={q} answer={answer} setAnswer={setAnswer} revealed={revealed} />;

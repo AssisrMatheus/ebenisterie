@@ -142,7 +142,7 @@ function AssemblePanel(props: GameProps) {
 	const recent = st.flash && Date.now() - st.flash.at < 1500 ? st.flash : null;
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					dis
 						? tr(
@@ -167,10 +167,10 @@ function AssemblePanel(props: GameProps) {
 						className={clsx(
 							"rounded-full border-2 border-b-4 px-3 py-1.5 font-display text-sm font-semibold transition",
 							placed.has(id)
-								? "border-leaf bg-leaf/15 text-leaf-dark"
+								? "border-crayon bg-crayon/15 text-crayon-deep"
 								: recent?.id === id && recent.kind === "wrong"
-									? "animate-shake border-tomato bg-tomato/15"
-									: "border-sawdust bg-paper active:translate-y-0.5",
+									? "animate-shake border-ink bg-ink/15"
+									: "border-alloy bg-sheet active:translate-y-0.5",
 						)}
 					>
 						{placed.has(id) && "✓ "}
@@ -179,15 +179,15 @@ function AssemblePanel(props: GameProps) {
 				))}
 			</div>
 			<div className="flex items-center justify-between text-sm font-semibold">
-				<span className="text-ink-soft">
+				<span className="text-graphite">
 					{st.count}/{order.length}
 				</span>
-				<span className={st.mistakes ? "text-tomato" : "text-ink-soft"}>
+				<span className={st.mistakes ? "text-ink" : "text-graphite"}>
 					{"✗".repeat(st.mistakes) || " "}
 				</span>
 			</div>
 			{recent?.kind === "stays" && (
-				<p className="text-sm text-ink-soft">
+				<p className="text-sm text-graphite">
 					{t(
 						tr(
 							"That part stays on the base.",
@@ -198,7 +198,7 @@ function AssemblePanel(props: GameProps) {
 				</p>
 			)}
 			{revealed && (
-				<p className="rounded-2xl bg-cream/80 p-3 text-sm">
+				<p className="rounded-2xl bg-ground/80 p-3 text-sm">
 					{(dis ? [...order].reverse() : order).map(name).join(" → ")}
 				</p>
 			)}

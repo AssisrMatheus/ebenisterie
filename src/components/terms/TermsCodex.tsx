@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: I2 — emoji here are game content (module and lesson art, currencies, share grid, ◀ ▶ slider ends), not decoration
 /** Codex « Lexique » tab: searchable alphabetical list (thumbnails, category filter) and term pages. */
 import { Link } from "@tanstack/react-router";
 import clsx from "clsx";
@@ -18,9 +19,9 @@ const PRESENT: TermCategory[] = CATEGORY_ORDER.filter((c) => TERMS.some((d) => d
 
 function Thumb({ d }: { d: TermDef }) {
 	if (d.image)
-		return <img src={d.image.src} alt="" loading="lazy" className="size-12 shrink-0 rounded-xl border-2 border-sawdust bg-paper object-cover" />;
+		return <img src={d.image.src} alt="" loading="lazy" className="size-12 shrink-0 rounded-xl border-2 border-alloy bg-sheet object-cover" />;
 	return (
-		<div className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-rose/30 bg-rose/10 text-2xl">
+		<div className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-ink/30 bg-ink/10 text-2xl">
 			{d.scene ? "👁️" : (CATEGORY_INFO[d.category]?.icon ?? "📖")}
 		</div>
 	);
@@ -59,8 +60,8 @@ function TermList({ onPick }: { onPick: (id: string) => void }) {
 
 	return (
 		<div className="space-y-3">
-			<label className="flex items-center gap-2 rounded-2xl border-2 border-sawdust bg-paper px-3">
-				<Search className="size-4 text-ink-soft" />
+			<label className="flex items-center gap-2 rounded-2xl border-2 border-alloy bg-sheet px-3">
+				<Search className="size-4 text-graphite" />
 				<input value={q} onChange={(e) => setQ(e.target.value)} placeholder={m.search()} className="h-11 min-w-0 flex-1 bg-transparent font-semibold outline-none" />
 			</label>
 			<div className="flex flex-wrap gap-1.5">
@@ -72,17 +73,17 @@ function TermList({ onPick }: { onPick: (id: string) => void }) {
 							play("toggle");
 							setCat(c);
 						}}
-						className={clsx("rounded-full px-3 py-1 font-display text-sm font-semibold", cat === c ? "bg-ink text-cream" : "bg-sawdust/70 text-ink-soft")}
+						className={clsx("rounded-full px-3 py-1 font-display text-sm font-semibold", cat === c ? "bg-ink text-ground" : "bg-alloy/70 text-graphite")}
 					>
 						{c === "all" ? m.cat_all() : `${CATEGORY_INFO[c].icon} ${t(CATEGORY_INFO[c].label)}`}
 					</button>
 				))}
 			</div>
-			<div className="text-sm font-semibold text-ink-soft">{m.term_count({ n: list.length })}</div>
+			<div className="text-sm font-semibold text-graphite">{m.term_count({ n: list.length })}</div>
 			{list.length === 0 && <p className="text-sm">{m.term_none()}</p>}
 			{sections.map((s) => (
 				<section key={s.letter} className="space-y-2">
-					<h2 className="sticky top-14 z-10 w-fit rounded-xl bg-rose px-2.5 font-display text-lg font-bold text-white shadow-chunky-sm">{s.letter}</h2>
+					<h2 className="sticky top-14 z-10 w-fit rounded-xl bg-ink px-2.5 font-display text-lg font-bold text-white shadow-chunky-sm">{s.letter}</h2>
 					<div className="grid gap-2 md:grid-cols-2">
 						{s.items.map((d) => (
 							<button
@@ -93,14 +94,14 @@ function TermList({ onPick }: { onPick: (id: string) => void }) {
 									onPick(d.id);
 									window.scrollTo({ top: 0 });
 								}}
-								className="flex items-center gap-3 rounded-2xl border-2 border-b-4 border-sawdust bg-paper p-2 text-left transition hover:border-rose active:translate-y-[2px]"
+								className="flex items-center gap-3 rounded-2xl border-2 border-b-4 border-alloy bg-sheet p-2 text-left transition hover:border-ink active:translate-y-[2px]"
 							>
 								<Thumb d={d} />
 								<div className="min-w-0 flex-1">
 									<div className="font-display text-lg font-bold leading-tight">
-										{d.term} {d.gender && <span className="text-xs font-normal italic text-ink-soft">{genderLabel(d.gender)}</span>}
+										{d.term} {d.gender && <span className="text-xs font-normal italic text-graphite">{genderLabel(d.gender)}</span>}
 									</div>
-									<div className="line-clamp-2 text-xs text-ink-soft">{t(d.def)}</div>
+									<div className="line-clamp-2 text-xs text-graphite">{t(d.def)}</div>
 								</div>
 							</button>
 						))}
@@ -120,37 +121,37 @@ function TermPage({ d, onPick }: { d: TermDef; onPick: (id: string | undefined) 
 	const modes = termModes(d);
 	return (
 		<div className="space-y-3">
-			<button type="button" onClick={() => onPick(undefined)} className="inline-flex items-center gap-1 font-semibold text-ink-soft">
+			<button type="button" onClick={() => onPick(undefined)} className="inline-flex items-center gap-1 font-semibold text-graphite">
 				<ArrowLeft className="size-4" /> {m.term_back()}
 			</button>
 			<div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-				<div className="h-72 overflow-hidden rounded-3xl border-2 border-b-[6px] border-sawdust md:h-96">
+				<div className="h-72 overflow-hidden rounded-3xl border-2 border-b-[6px] border-alloy md:h-96">
 					<TermVisual d={d} renderScene={renderTermScene} />
 				</div>
 				<div className="space-y-3">
 					<div>
 						<h2 className="font-display text-3xl font-bold leading-tight">{d.term}</h2>
 						<div className="flex flex-wrap items-center gap-2 pt-1">
-							{d.gender && <span className="italic text-ink-soft">{genderLabel(d.gender)}</span>}
-							<Pill tone="rose" className="!text-xs">
+							{d.gender && <span className="italic text-graphite">{genderLabel(d.gender)}</span>}
+							<Pill tone="ink" className="!text-xs">
 								{info.icon} {t(info.label)}
 							</Pill>
 						</div>
 					</div>
 					<Card className="space-y-2">
 						<p className="text-lg leading-relaxed">{t(d.def)}</p>
-						{d.note && <p className="text-sm text-ink-soft">{t(d.note)}</p>}
+						{d.note && <p className="text-sm text-graphite">{t(d.note)}</p>}
 					</Card>
 					<dl className="grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1.5 text-sm">
 						{!!d.synonyms?.length && (
 							<>
-								<dt className="text-ink-soft">{m.term_synonyms()}</dt>
+								<dt className="text-graphite">{m.term_synonyms()}</dt>
 								<dd className="font-semibold">{d.synonyms.join(", ")}</dd>
 							</>
 						)}
 						{d.names && (
 							<>
-								<dt className="text-ink-soft">{m.term_names()}</dt>
+								<dt className="text-graphite">{m.term_names()}</dt>
 								<dd className="font-semibold">
 									🇬🇧 {d.names.en} · 🇧🇷 {d.names.pt}
 								</dd>
@@ -158,7 +159,7 @@ function TermPage({ d, onPick }: { d: TermDef; onPick: (id: string | undefined) 
 						)}
 						{!!d.source.length && (
 							<>
-								<dt className="text-ink-soft">{m.term_sources()}</dt>
+								<dt className="text-graphite">{m.term_sources()}</dt>
 								<dd>
 									{d.source
 										.map((s) => `${s.doc === "presentation" ? m.term_doc_presentation() : m.term_doc_lexique()}, ${m.term_page({ page: s.page })}`)
@@ -179,7 +180,7 @@ function TermPage({ d, onPick }: { d: TermDef; onPick: (id: string | undefined) 
 											play("select");
 											onPick(x.id);
 										}}
-										className="rounded-full border-2 border-b-4 border-rose/40 bg-paper px-3 py-1 font-display text-sm font-semibold text-rose-dark"
+										className="rounded-full border-2 border-b-4 border-ink/40 bg-sheet px-3 py-1 font-display text-sm font-semibold text-ink-edge"
 									>
 										{x.term}
 									</button>

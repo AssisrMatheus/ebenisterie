@@ -105,7 +105,7 @@ function GaugeSvg({
 				x={PIN_X + 33 * MM}
 				y={146}
 				textAnchor="end"
-				className="fill-ink-soft text-[9px] font-bold"
+				className="fill-graphite text-[9px] font-bold"
 			>
 				mm
 			</text>
@@ -230,7 +230,7 @@ function BevelSvg({
 								x={cx + Math.cos(rad(d)) * (R - 26)}
 								y={cy - Math.sin(rad(d)) * (R - 26) + 4}
 								textAnchor="middle"
-								className="fill-sky-dark text-[9px] font-bold"
+								className="fill-crayon-deep text-[9px] font-bold"
 							>
 								{d}
 							</text>

@@ -31,18 +31,20 @@ export function grow(b: Box, x0: number, y0: number, x1 = x0, y1 = y0) {
 	return b;
 }
 
-/** Rough text width (Nunito digits ≈ 0.56 em). */
+/** Rough text width, measured on Epilogue at 700 (digits ≈ 0.6 em). */
 export function textWidth(s: string, h: number) {
 	let w = 0;
 	for (const ch of s)
 		w +=
-			ch === " " || ch === "/"
-				? 0.32
-				: ch === '"'
-					? 0.3
-					: /[A-ZÉÈÔÇ]/.test(ch)
-						? 0.66
-						: 0.56;
+			ch === " "
+				? 0.25
+				: ch === "/"
+					? 0.43
+					: ch === '"'
+						? 0.42
+						: /[A-ZÉÈÔÇ]/.test(ch)
+							? 0.66
+							: 0.6;
 	return w * h;
 }
 

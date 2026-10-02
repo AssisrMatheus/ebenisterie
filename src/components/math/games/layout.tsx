@@ -530,7 +530,7 @@ function LayoutBoard(props: GameProps) {
 					</defs>
 
 					{/* dimensions */}
-					<g className="fill-ink-soft font-display font-bold">
+					<g className="fill-graphite font-display font-bold">
 						<line
 							x1={0}
 							x2={L}
@@ -566,7 +566,7 @@ function LayoutBoard(props: GameProps) {
 								x={0}
 								y={-px(19)}
 								fontSize={px(11)}
-								className="fill-sky-dark"
+								className="fill-crayon-deep"
 							>
 								⟷ {t(tr("grain", "fio", "fil"))}
 							</text>
@@ -648,7 +648,7 @@ function LayoutBoard(props: GameProps) {
 										paintOrder="stroke"
 										stroke="#fffdf8"
 										strokeWidth={px(3)}
-										className="fill-leaf-dark font-display font-bold"
+										className="fill-crayon-deep font-display font-bold"
 									>
 										{i + 1}
 									</text>
@@ -709,7 +709,7 @@ function LayoutBoard(props: GameProps) {
 										fontSize={numFont(r.w, r.h)}
 										className={clsx(
 											"font-display font-bold",
-											wrong ? "fill-tomato-dark" : "fill-sky-dark",
+											wrong ? "fill-ink" : "fill-crayon-deep",
 										)}
 									>
 										{wrong ? "!" : numOf.get(i)}
@@ -784,7 +784,7 @@ function LayoutPanel(props: GameProps) {
 
 	return (
 		<div className="space-y-2.5">
-			<p className={clsx("text-sm text-ink-soft", revealed && "hidden")}>
+			<p className={clsx("text-sm text-graphite", revealed && "hidden")}>
 				{t(
 					tr(
 						`Each saw cut takes ${fi(p.kerf)} in. Tap the ${board ? "board" : "sheet"} to try a layout, then give the count.`,
@@ -794,9 +794,9 @@ function LayoutPanel(props: GameProps) {
 				)}
 			</p>
 
-			<div className="divide-y-2 divide-sawdust rounded-2xl border-2 border-sawdust bg-paper">
+			<div className="divide-y-2 divide-alloy rounded-2xl border-2 border-alloy bg-sheet">
 				<div className="flex items-baseline gap-2 px-3 py-1.5">
-					<span className="w-[4.5rem] shrink-0 text-[11px] font-bold uppercase text-ink-soft">
+					<span className="w-20 shrink-0 font-display text-xs font-bold text-graphite">
 						{t(tr("Stock", "Material", "Matériau"))}
 					</span>
 					<span className="font-display text-sm font-semibold">
@@ -807,7 +807,7 @@ function LayoutPanel(props: GameProps) {
 					</span>
 				</div>
 				<div className="flex items-center gap-2 px-3 py-0.5">
-					<span className="w-[4.5rem] shrink-0 text-[11px] font-bold uppercase text-ink-soft">
+					<span className="w-20 shrink-0 font-display text-xs font-bold text-graphite">
 						{t(tr("Part", "Peça", "Pièce"))}
 					</span>
 					<span className="flex-1 font-display text-lg font-bold tabular-nums">
@@ -818,7 +818,7 @@ function LayoutPanel(props: GameProps) {
 				<p
 					className={clsx(
 						"px-3 py-1.5 text-xs font-semibold",
-						p.stock.grain ? "text-sky-dark" : "text-teal-dark",
+						p.stock.grain ? "text-crayon-deep" : "text-ink-edge",
 					)}
 				>
 					{p.stock.grain ? "🔒 " : "↻ "}
@@ -827,7 +827,7 @@ function LayoutPanel(props: GameProps) {
 			</div>
 
 			{!revealed && (
-				<div className="space-y-1.5 rounded-2xl bg-cream/80 px-3 py-2">
+				<div className="space-y-1.5 rounded-2xl bg-ground/80 px-3 py-2">
 					<div className="flex items-center justify-between gap-2 text-sm">
 						<span className="font-display font-semibold">
 							{t(tr("Trial layout", "Plano de teste", "Plan d’essai"))}
@@ -835,7 +835,7 @@ function LayoutPanel(props: GameProps) {
 						<span className="tabular-nums">
 							{good} {t(tr("part(s)", "peça(s)", "pièce(s)"))}
 							{red > 0 && (
-								<span className="font-semibold text-tomato">
+								<span className="font-semibold text-ink">
 									{" "}
 									· {red} {t(tr("in red", "em vermelho", "en rouge"))}
 								</span>
@@ -880,8 +880,8 @@ function LayoutPanel(props: GameProps) {
 										btn,
 										"w-11 text-lg leading-none",
 										(p.canRotate && st.rot) === r
-											? "border-sky-dark bg-sky text-white"
-											: "border-sawdust bg-paper",
+											? "border-crayon-deep bg-crayon text-ink"
+											: "border-alloy bg-sheet",
 									)}
 								>
 									{r ? "▯" : "▭"}
@@ -895,7 +895,7 @@ function LayoutPanel(props: GameProps) {
 								play("deselect", { volume: 0.5 });
 								commit({ ...st, placed: [] });
 							}}
-							className={clsx(btn, "flex-1 border-sawdust bg-paper")}
+							className={clsx(btn, "flex-1 border-alloy bg-sheet")}
 						>
 							{t(tr("Clear", "Limpar", "Effacer"))}
 						</button>
@@ -905,7 +905,7 @@ function LayoutPanel(props: GameProps) {
 							onClick={() => setCount(good)}
 							className={clsx(
 								btn,
-								"flex-1 border-sky-dark bg-paper text-sky-dark",
+								"flex-1 border-crayon-deep bg-sheet text-crayon-deep",
 							)}
 						>
 							{t(tr(`Answer ${good}`, `Responder ${good}`, `Répondre ${good}`))}
@@ -924,7 +924,7 @@ function LayoutPanel(props: GameProps) {
 						aria-label="−"
 						disabled={revealed || !st.count}
 						onClick={() => setCount((st.count ?? 1) - 1)}
-						className="grid size-12 place-items-center rounded-2xl border-2 border-b-4 border-sawdust bg-paper font-display text-3xl font-bold shadow-chunky-sm transition active:translate-y-0.5 disabled:opacity-40"
+						className="grid size-12 place-items-center rounded-2xl border-2 border-b-4 border-alloy bg-sheet font-display text-3xl font-bold shadow-chunky-sm transition active:translate-y-0.5 disabled:opacity-40"
 					>
 						−
 					</button>
@@ -933,11 +933,11 @@ function LayoutPanel(props: GameProps) {
 							"min-w-18 rounded-2xl border-2 px-2 py-0.5 text-center font-display text-4xl font-bold tabular-nums",
 							revealed
 								? score === 1
-									? "border-leaf bg-leaf/15"
+									? "border-crayon bg-crayon/15"
 									: score > 0
-										? "border-sun bg-sun/20"
-										: "border-tomato bg-tomato/10"
-								: "border-sky bg-paper",
+										? "border-crayon bg-crayon/20"
+										: "border-ink bg-ink/10"
+								: "border-crayon bg-sheet",
 						)}
 					>
 						{st.count ?? "?"}
@@ -947,7 +947,7 @@ function LayoutPanel(props: GameProps) {
 						aria-label="+"
 						disabled={revealed}
 						onClick={() => setCount((st.count ?? 0) + 1)}
-						className="grid size-12 place-items-center rounded-2xl border-2 border-b-4 border-sky-dark bg-sky font-display text-3xl font-bold text-white shadow-chunky-sm transition active:translate-y-0.5 disabled:opacity-40"
+						className="grid size-12 place-items-center rounded-2xl border-2 border-b-4 border-ink-edge bg-ink font-display text-3xl font-bold text-sheet shadow-chunky-sm transition active:translate-y-0.5 disabled:opacity-40"
 					>
 						+
 					</button>
@@ -955,7 +955,7 @@ function LayoutPanel(props: GameProps) {
 			</div>
 
 			{revealed && (
-				<div className="space-y-1 rounded-2xl bg-cream/80 p-3 text-sm">
+				<div className="space-y-1 rounded-2xl bg-ground/80 p-3 text-sm">
 					<ResultLine mine={st.count ?? "—"} target={sol.count} score={score} />
 					{explain(p, sol, t).map((l) => (
 						<p key={l}>{l}</p>

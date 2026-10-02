@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: I2 — emoji here are game content (module and lesson art, currencies, share grid, ◀ ▶ slider ends), not decoration
 /**
  * Setting up a bench plane, seen through a magnifier (C4 p. 70-72):
  *  - plane_depth: turn the roulette until the iron projects the asked amount (read the scale);
@@ -114,7 +115,7 @@ function SoleSight({
 							<text
 								x={294}
 								y={y0 - i * 0.1 * PX_MM + 4}
-								className="fill-tomato text-[11px] font-bold"
+								className="fill-ink text-[11px] font-bold"
 							>
 								{fmt(i / 10)}
 							</text>
@@ -148,7 +149,7 @@ function SoleSight({
 				x={220}
 				y={288}
 				textAnchor="middle"
-				className="fill-ink-soft text-[10px] font-semibold"
+				className="fill-graphite text-[10px] font-semibold"
 			>
 				mm
 			</text>
@@ -232,7 +233,7 @@ function SideView({ cb, revealed }: { cb: number; revealed: boolean }) {
 						<text
 							x={lx}
 							y={ly + 4}
-							className="fill-sky-dark text-[11px] font-bold"
+							className="fill-crayon-deep text-[11px] font-bold"
 							textAnchor="middle"
 						>
 							{i}
@@ -257,7 +258,7 @@ function SideView({ cb, revealed }: { cb: number; revealed: boolean }) {
 			<text
 				x={P(5.6, T + 5)[0]}
 				y={P(5.6, T + 5)[1]}
-				className="fill-sky-dark text-[10px] font-bold"
+				className="fill-crayon-deep text-[10px] font-bold"
 			>
 				mm
 			</text>
@@ -371,7 +372,7 @@ function PlanePanel({ q, answer, setAnswer, revealed }: GameProps) {
 								score={score}
 							/>
 							{(st.lastDir ?? 1) < 0 && (
-								<p className="text-sm text-tomato">
+								<p className="text-sm text-ink">
 									{t(
 										tr(
 											"Your last move backed the iron off: always finish by advancing it (C4).",

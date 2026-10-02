@@ -37,10 +37,10 @@ export function ToolPanel({
 			className={clsx(
 				"inline-flex items-center rounded-full border-2 px-3 py-1 font-display font-semibold",
 				ok === undefined
-					? "border-sawdust"
+					? "border-alloy"
 					: ok
-						? "border-leaf bg-leaf/15"
-						: "border-tomato bg-tomato/15",
+						? "border-crayon bg-crayon/15"
+						: "border-ink bg-ink/15",
 			)}
 		>
 			{text}
@@ -52,7 +52,7 @@ export function ToolPanel({
 			q.kind === "tool_job" ? t(toolById(id).names) : partName(q.tool, id, t);
 		return (
 			<div className="flex flex-wrap items-center gap-2">
-				<span className="text-sm text-ink-soft">
+				<span className="text-sm text-graphite">
 					{t(
 						q.kind === "tool_job"
 							? tr(

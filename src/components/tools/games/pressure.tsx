@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: I2 — emoji here are game content (module and lesson art, currencies, share grid, ◀ ▶ slider ends), not decoration
 /**
  * Where to press during a plane stroke (C4: pommeau at the start, both hands in the middle,
  * poignée at the end). Three moments, one choice each, in the side panel:
@@ -171,7 +172,7 @@ function PressureBoard({ answer, revealed }: GameProps) {
 					<text
 						x={BX0}
 						y={BY + 50}
-						className="fill-ink-soft text-[10px] font-bold"
+						className="fill-graphite text-[10px] font-bold"
 					>
 						◀ {t(tr("board start", "início da tábua", "début de la planche"))}
 					</text>
@@ -179,7 +180,7 @@ function PressureBoard({ answer, revealed }: GameProps) {
 						x={BX1}
 						y={BY + 50}
 						textAnchor="end"
-						className="fill-ink-soft text-[10px] font-bold"
+						className="fill-graphite text-[10px] font-bold"
 					>
 						{t(tr("board end", "fim da tábua", "fin de la planche"))} ▶
 					</text>
@@ -235,7 +236,7 @@ function PressureBoard({ answer, revealed }: GameProps) {
 							textAnchor={j === 0 ? "start" : "end"}
 							className={clsx(
 								"font-display text-[18px] font-bold",
-								ok ? "fill-leaf-dark" : "fill-tomato",
+								ok ? "fill-crayon-deep" : "fill-ink",
 							)}
 						>
 							{ok ? "✓" : "✗"}
@@ -265,7 +266,7 @@ function PressurePanel({ answer, setAnswer, revealed }: GameProps) {
 	};
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					tr(
 						"For each moment of the stroke, where do you press?",
@@ -280,8 +281,8 @@ function PressurePanel({ answer, setAnswer, revealed }: GameProps) {
 					className={clsx(
 						"rounded-2xl border-2 p-2",
 						st.active === i && !revealed
-							? "border-sky bg-sky/5"
-							: "border-sawdust",
+							? "border-crayon bg-crayon/5"
+							: "border-alloy",
 					)}
 					onPointerDown={() =>
 						!revealed &&
@@ -294,7 +295,7 @@ function PressurePanel({ answer, setAnswer, revealed }: GameProps) {
 				>
 					<div className="mb-1.5 flex items-baseline justify-between gap-2">
 						<span className="font-display font-bold">{t(mo.name)}</span>
-						<span className="text-xs text-ink-soft">{t(mo.sub)}</span>
+						<span className="text-xs text-graphite">{t(mo.sub)}</span>
 					</div>
 					<div className="grid grid-cols-3 gap-1.5">
 						{HANDS.map((h, hi) => {
@@ -310,13 +311,13 @@ function PressurePanel({ answer, setAnswer, revealed }: GameProps) {
 										"rounded-xl border-2 border-b-4 px-1 py-1.5 font-display text-sm font-semibold transition",
 										revealed
 											? right
-												? "border-leaf bg-leaf/15"
+												? "border-crayon bg-crayon/15"
 												: chosen
-													? "border-tomato bg-tomato/10"
-													: "border-sawdust opacity-50"
+													? "border-ink bg-ink/10"
+													: "border-alloy opacity-50"
 											: chosen
-												? "border-sky bg-sky text-white"
-												: "border-sawdust bg-paper active:translate-y-0.5",
+												? "border-crayon bg-crayon text-ink"
+												: "border-alloy bg-sheet active:translate-y-0.5",
 									)}
 								>
 									{t(h)}

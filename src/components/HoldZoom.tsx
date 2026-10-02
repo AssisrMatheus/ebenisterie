@@ -88,11 +88,11 @@ export function HoldZoom({
 			</div>
 			{open &&
 				createPortal(
-					<div className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-2 bg-ink/70 p-3 backdrop-blur-sm">
-						<div className="flex max-h-[86dvh] w-[min(96vw,1000px)] animate-pop items-center justify-center overflow-hidden rounded-3xl border-2 border-b-[6px] border-sawdust bg-paper p-3 shadow-2xl [&_svg]:max-h-[80dvh]">
+					<div className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-2 bg-ink/85 p-3">
+						<div className="flex max-h-[86dvh] w-[min(96vw,1000px)] animate-pop items-center justify-center overflow-hidden rounded-3xl border-2 border-b-[6px] border-alloy bg-sheet p-3 shadow-2xl [&_svg]:max-h-[80dvh]">
 							{zoom ?? children}
 						</div>
-						{label && <div className="rounded-full bg-paper px-3 py-1 font-display text-sm font-semibold">{label}</div>}
+						{label && <div className="rounded-full bg-sheet px-3 py-1 font-display text-sm font-semibold">{label}</div>}
 					</div>,
 					document.body,
 				)}

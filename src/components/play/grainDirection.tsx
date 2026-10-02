@@ -41,8 +41,8 @@ function numberMaterial(n: number) {
 		g.beginPath();
 		g.arc(32, 32, 30, 0, Math.PI * 2);
 		g.fill();
-		g.fillStyle = "#fff8ec";
-		g.font = "bold 38px 'Fredoka Variable', sans-serif";
+		g.fillStyle = "#fafbf9";
+		g.font = "800 38px 'Epilogue Variable', sans-serif";
 		g.textAlign = "center";
 		g.textBaseline = "middle";
 		g.fillText(String(n), 32, 35);
@@ -315,7 +315,7 @@ export function DirectionPanel({ q, answer, setAnswer, revealed }: Props) {
 	const unitLabel = q.assembly === "board" ? m.dir_zone : m.dir_piece;
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">{m.dir_swipe_hint()}</p>
+			<p className="text-sm text-graphite">{m.dir_swipe_hint()}</p>
 			<div className="flex flex-wrap gap-1.5">
 				{q.regions.map((r, i) => {
 					const pick = answer.picks[r.id];
@@ -325,7 +325,7 @@ export function DirectionPanel({ q, answer, setAnswer, revealed }: Props) {
 							key={r.id}
 							className={clsx(
 								"flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-2.5 py-1 font-display text-sm font-semibold",
-								revealed ? (ok ? "border-leaf bg-leaf/15" : "border-tomato bg-tomato/10") : pick ? "border-sun-dark bg-sun/30" : "border-sawdust bg-paper",
+								revealed ? (ok ? "border-crayon bg-crayon/15" : "border-ink bg-ink/10") : pick ? "border-crayon-deep bg-crayon/30" : "border-alloy bg-sheet",
 							)}
 						>
 							{unitLabel({ n: i + 1 })}
@@ -340,7 +340,7 @@ export function DirectionPanel({ q, answer, setAnswer, revealed }: Props) {
 										delete picks[r.id];
 										setAnswer({ ...answer, picks });
 									}}
-									className="rounded-md px-1 text-ink-soft hover:bg-sawdust"
+									className="rounded-md px-1 text-graphite hover:bg-alloy"
 								>
 									×
 								</button>

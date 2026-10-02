@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: I2 — emoji here are game content (module and lesson art, currencies, share grid, ◀ ▶ slider ends), not decoration
 /**
  * Measuring and squaring (C3 p. 3-10, C4 p. 38-47, 139-140). One decision per question, the
  * control in the side panel, the reading in the scene:
@@ -23,6 +24,7 @@ import {
 	useT,
 } from "./shared";
 
+// avoid-ai-design-ignore: CP3 (a code comment, not a CTA)
 /** 5 9/16 → "5 9/16", 0.5 → "1/2" */
 export function inchFraction(v: number) {
 	const whole = Math.floor(v + 1e-6);
@@ -148,7 +150,7 @@ function RuleBoard({ q, answer, revealed }: GameProps) {
 					x={420}
 					y={162}
 					textAnchor="end"
-					className="fill-ink-soft text-[10px] font-bold"
+					className="fill-graphite text-[10px] font-bold"
 				>
 					{mm ? "cm" : "po"}
 				</text>
@@ -282,7 +284,7 @@ function FlipBoard({ q, revealed }: GameProps) {
 				<text
 					x={24}
 					y={base + 20}
-					className="fill-ink-soft text-[10px] font-bold"
+					className="fill-graphite text-[10px] font-bold"
 				>
 					{t(
 						tr(
@@ -324,14 +326,14 @@ function FlipBoard({ q, revealed }: GameProps) {
 				<text
 					x={bx + dx + 6}
 					y={topY + 18}
-					className="fill-sky-dark text-[10px] font-bold"
+					className="fill-crayon-deep text-[10px] font-bold"
 				>
 					1
 				</text>
 				<text
 					x={bx - dx - 14}
 					y={topY + 18}
-					className="fill-tomato text-[10px] font-bold"
+					className="fill-ink text-[10px] font-bold"
 				>
 					2
 				</text>
@@ -343,7 +345,7 @@ function FlipBoard({ q, revealed }: GameProps) {
 						width={120}
 						height={20}
 						rx={4}
-						fill="#fff8ec"
+						fill="#fafbf9"
 						stroke="#2b2118"
 					/>
 					{Array.from({ length: 9 }, (_, i) => (
@@ -373,7 +375,7 @@ function FlipBoard({ q, revealed }: GameProps) {
 						stroke="#ff595e"
 						strokeWidth={2}
 					/>
-					<text x={64} y={-10} className="fill-ink-soft text-[9px] font-bold">
+					<text x={64} y={-10} className="fill-graphite text-[9px] font-bold">
 						{t(tr("×10, 1 mm/tick", "×10, 1 mm/traço", "×10, 1 mm/trait"))}
 					</text>
 				</g>
@@ -503,7 +505,7 @@ function EdgeBoard({ q, answer, revealed }: GameProps) {
 				<text
 					x={130}
 					y={top - 20}
-					className="fill-ink-soft text-[9px] font-bold"
+					className="fill-graphite text-[9px] font-bold"
 				>
 					{t(tr("reference face", "face de referência", "face de référence"))}
 				</text>
@@ -542,7 +544,7 @@ function EdgePanel({ q, answer, setAnswer, revealed }: GameProps) {
 	const right = edgeAnswer(edgeCase(q.seed));
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					tr(
 						"The square’s stock is pressed on the reference face, its blade against the edge. Look at the light under the blade.",
@@ -563,16 +565,16 @@ function EdgePanel({ q, answer, setAnswer, revealed }: GameProps) {
 							setAnswer({ done: true, v: i, score: i === right ? 1 : 0 });
 						}}
 						className={clsx(
-							"w-full rounded-2xl border-2 border-b-4 bg-paper px-3 py-2.5 text-left font-display font-semibold transition",
+							"w-full rounded-2xl border-2 border-b-4 bg-sheet px-3 py-2.5 text-left font-display font-semibold transition",
 							revealed
 								? i === right
-									? "border-leaf bg-leaf/15"
+									? "border-crayon bg-crayon/15"
 									: chosen
-										? "border-tomato bg-tomato/10"
-										: "border-sawdust opacity-60"
+										? "border-ink bg-ink/10"
+										: "border-alloy opacity-60"
 								: chosen
-									? "border-sky bg-sky/10"
-									: "border-sawdust",
+									? "border-crayon bg-crayon/10"
+									: "border-alloy",
 						)}
 					>
 						{t(o)}
@@ -687,7 +689,7 @@ function DiagBoard({ q, answer, revealed }: GameProps) {
 						width={62}
 						height={20}
 						rx={10}
-						fill="#fff8ec"
+						fill="#fafbf9"
 						stroke={col(d1, d2)}
 						strokeWidth={2}
 					/>
@@ -707,7 +709,7 @@ function DiagBoard({ q, answer, revealed }: GameProps) {
 						width={62}
 						height={20}
 						rx={10}
-						fill="#fff8ec"
+						fill="#fafbf9"
 						stroke={col(d2, d1)}
 						strokeWidth={2}
 					/>
@@ -755,7 +757,7 @@ function DiagPanel({ q, answer, setAnswer, revealed }: GameProps) {
 							target="Δ 0 mm"
 							score={diagScore(s)}
 						/>
-						<p className="text-sm text-ink-soft">
+						<p className="text-sm text-graphite">
 							{t(
 								tr(
 									"The guide’s rule: with 8 mm of difference, bring the long diagonal in by 4 mm (a clamp across it).",
@@ -836,11 +838,11 @@ function DivideSvg({
 				x={lx - 6}
 				y={40}
 				textAnchor="end"
-				className="fill-ink-soft text-[9px] font-bold"
+				className="fill-graphite text-[9px] font-bold"
 			>
 				{t(tr("left edge", "borda esq.", "rive gauche"))}
 			</text>
-			<text x={rx + 6} y={40} className="fill-ink-soft text-[9px] font-bold">
+			<text x={rx + 6} y={40} className="fill-graphite text-[9px] font-bold">
 				{t(tr("right edge", "borda dir.", "rive droite"))}
 			</text>
 			<text
@@ -901,7 +903,7 @@ function DivideSvg({
 			<text
 				x={lx + 8}
 				y={py + 18}
-				className="fill-sky-dark text-[9px] font-bold"
+				className="fill-crayon-deep text-[9px] font-bold"
 			>
 				{t(tr("0 stays here", "0 fica aqui", "le 0 reste ici"))}
 			</text>
@@ -921,7 +923,7 @@ function DivideSvg({
 							width={58}
 							height={22}
 							rx={11}
-							fill="#fff8ec"
+							fill="#fafbf9"
 							stroke="#ff595e"
 							strokeWidth={2}
 						/>
@@ -948,7 +950,7 @@ function DivideSvg({
 								x={px}
 								y={pyy - 14}
 								textAnchor="middle"
-								className="fill-tomato text-[9px] font-bold"
+								className="fill-ink text-[9px] font-bold"
 							>
 								{fmt(d, Number.isInteger(d) ? 0 : 1)}
 							</text>
@@ -1051,7 +1053,7 @@ function DivideHow({ n }: { n: number }) {
 		),
 	];
 	return (
-		<div className="rounded-2xl bg-cream/80 p-3 text-sm">
+		<div className="rounded-2xl bg-ground/80 p-3 text-sm">
 			<p className="mb-1 font-display font-bold">
 				{t(tr("How it works", "Como fazer", "Comment faire"))}
 			</p>
@@ -1060,7 +1062,7 @@ function DivideHow({ n }: { n: number }) {
 					<li key={s.en}>{t(s)}</li>
 				))}
 			</ol>
-			<p className="mt-1 text-xs text-ink-soft">
+			<p className="mt-1 text-xs text-graphite">
 				{t(
 					tr(
 						"Example (C4 p. 47): 8 in board in 3 → put 9 on the edge → marks at 3 and 6.",

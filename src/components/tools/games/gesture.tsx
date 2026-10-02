@@ -192,7 +192,7 @@ function FlattenPanel({ answer, revealed }: GameProps) {
 	const done = st.left < 0.03;
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					tr(
 						"Felt marker on the surface. Rub it back and forth on the abrasive (drag on the scene) until the marker is gone everywhere.",
@@ -201,9 +201,9 @@ function FlattenPanel({ answer, revealed }: GameProps) {
 					),
 				)}
 			</p>
-			<div className="h-3 overflow-hidden rounded-full bg-sawdust">
+			<div className="h-3 overflow-hidden rounded-full bg-alloy">
 				<div
-					className="h-full rounded-full bg-sky transition-all"
+					className="h-full rounded-full bg-crayon transition-all"
 					style={{ width: `${Math.round((1 - st.left) * 100)}%` }}
 				/>
 			</div>
@@ -213,7 +213,7 @@ function FlattenPanel({ answer, revealed }: GameProps) {
 					: `${Math.round((1 - st.left) * 100)} % · ${st.strokes} ${t(tr("strokes", "passadas", "passes"))}`}
 			</p>
 			{revealed && (
-				<p className="text-sm text-ink-soft">
+				<p className="text-sm text-graphite">
 					{t(
 						tr(
 							"The low spots keep the marker longest: they show where the surface is hollow.",
@@ -349,7 +349,7 @@ function SawBoard({ q, answer, setAnswer, revealed }: GameProps) {
 					x={wasteRight ? 320 : 120}
 					y={top - 8}
 					textAnchor="middle"
-					className="fill-ink-soft text-[11px] font-bold"
+					className="fill-graphite text-[11px] font-bold"
 				>
 					{t(tr("waste", "refugo", "rebut"))}
 				</text>
@@ -413,7 +413,7 @@ function SawPanel({ answer }: GameProps) {
 	};
 	return (
 		<div className="space-y-2">
-			<p className="text-sm text-ink-soft">
+			<p className="text-sm text-graphite">
 				{t(
 					tr(
 						"Drag down the board to saw. Keep the kerf beside the line, on the waste side.",
@@ -422,14 +422,14 @@ function SawPanel({ answer }: GameProps) {
 					),
 				)}
 			</p>
-			<div className="h-3 overflow-hidden rounded-full bg-sawdust">
+			<div className="h-3 overflow-hidden rounded-full bg-alloy">
 				<div
-					className="h-full rounded-full bg-sky transition-all"
+					className="h-full rounded-full bg-crayon transition-all"
 					style={{ width: `${Math.round(st.progress * 100)}%` }}
 				/>
 			</div>
 			{st.onLine && (
-				<p className="text-center font-display font-semibold text-tomato">
+				<p className="text-center font-display font-semibold text-ink">
 					{t(
 						tr(
 							"You’re biting into the line!",

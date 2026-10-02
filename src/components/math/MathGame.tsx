@@ -92,7 +92,7 @@ function NumericPanel({ q, answer, setAnswer, revealed }: MathProps) {
 				}
 			/>
 			{revealed && (
-				<div className="space-y-1 rounded-2xl bg-cream/80 p-3 text-center font-display">
+				<div className="space-y-1 rounded-2xl bg-ground/80 p-3 text-center font-display">
 					<p>
 						{t(tr("You:", "Você:", "Vous :"))}{" "}
 						<b>{v === null ? "—" : `${raw} ${p.unit}`}</b> ·{" "}
@@ -101,17 +101,17 @@ function NumericPanel({ q, answer, setAnswer, revealed }: MathProps) {
 						<span
 							className={
 								score > 0.8
-									? "text-leaf-dark"
+									? "text-crayon-deep"
 									: score > 0.4
-										? "text-sun-dark"
-										: "text-tomato"
+										? "text-crayon-deep"
+										: "text-ink"
 							}
 						>
 							{Math.round(score * 100)} %
 						</span>
 					</p>
 					{score === 0.5 && p.reduced && (
-						<p className="text-sm text-sun-dark">
+						<p className="text-sm text-crayon-deep">
 							{t(
 								tr(
 									"Right value, but simplify the fraction.",
@@ -121,7 +121,7 @@ function NumericPanel({ q, answer, setAnswer, revealed }: MathProps) {
 							)}
 						</p>
 					)}
-					<p className="text-sm text-ink-soft">{p.solution}</p>
+					<p className="text-sm text-graphite">{p.solution}</p>
 				</div>
 			)}
 		</div>

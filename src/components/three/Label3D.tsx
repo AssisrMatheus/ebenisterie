@@ -9,7 +9,7 @@ function labelMaterial(text: string, bg: string, fg: string) {
 	if (!hit) {
 		const c = document.createElement("canvas");
 		const g = c.getContext("2d")!;
-		const font = "600 44px 'Fredoka Variable', 'Nunito Variable', sans-serif";
+		const font = "700 44px 'Epilogue Variable', sans-serif";
 		g.font = font;
 		const w = Math.ceil(g.measureText(text).width) + 44;
 		c.width = w;
@@ -37,8 +37,8 @@ export function Label3D({
 	text,
 	position,
 	height = 0.28,
-	bg = "#2b2118",
-	fg = "#fff8ec",
+	bg = "#22272a",
+	fg = "#fafbf9",
 }: {
 	text: string;
 	position: [number, number, number];

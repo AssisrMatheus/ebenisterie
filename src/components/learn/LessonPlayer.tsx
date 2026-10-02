@@ -1,9 +1,12 @@
+// avoid-ai-design-ignore-file: I2 — emoji here are game content (module and lesson art, currencies, share grid, ◀ ▶ slider ends), not decoration
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { RotateCcw, X } from "lucide-react";
 import {
+	createContext,
 	Fragment,
 	type ReactNode,
+	useContext,
 	useCallback,
 	useEffect,
 	useMemo,
@@ -22,7 +25,7 @@ import {
 	hasBoard,
 	scoreOf,
 } from "#/components/play/questions";
-import { Button, Card, Meter } from "#/components/ui";
+import { Button, Meter, markOf, PileEdges, Stars, Verdict } from "#/components/ui";
 import { useTRPC } from "#/integrations/trpc/react";
 import type { ModuleId } from "#/lib/games/common";
 import { generateCutsQuestion } from "#/lib/games/cuts";
@@ -45,7 +48,7 @@ import { LessonScene, type TapLayer } from "./LessonScene";
 export function rich(text: string): ReactNode {
 	return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).map((part, i) =>
 		part.startsWith("**") ? (
-			<b key={i} className="text-sky-dark">
+			<b key={i} className="font-bold text-ink underline decoration-crayon decoration-[3px] underline-offset-[3px]">
 				{part.slice(2, -2)}
 			</b>
 		) : part.length > 2 && part.startsWith("*") && part.endsWith("*") ? (
@@ -201,40 +204,28 @@ export function LessonPlayer({
 
 	if (done) {
 		return (
-			<div className="flex min-h-dvh items-center justify-center p-4">
-				<Card className="w-full max-w-md animate-pop space-y-5 text-center">
+			<div className="flex min-h-dvh items-center justify-center bg-ground p-4">
+				<div className="sheet w-full max-w-md animate-pop space-y-6 rounded-xl p-6 text-center">
 					<div className="text-6xl">{lesson.icon}</div>
-					<h1 className="font-display text-3xl font-bold">{m.lesson_done()}</h1>
-					<p className="text-ink-soft">{t(lesson.title)}</p>
-					<div className="flex justify-center gap-2 text-5xl">
-						{[0, 1, 2].map((i) => (
-							<span
-								key={i}
-								className={clsx(
-									i < done.stars ? "animate-pop" : "opacity-20 grayscale",
-								)}
-								style={{ animationDelay: `${i * 180}ms` }}
-							>
-								⭐
-							</span>
-						))}
+					<div className="space-y-2">
+						<h1 className="font-display text-5xl font-extrabold leading-none tracking-[-0.035em]">{m.lesson_done()}</h1>
+						<p className="text-lg text-graphite">{t(lesson.title)}</p>
 					</div>
-					<div className="grid grid-cols-2 gap-2">
-						<Card tone="leaf" className="!p-2">
-							<div className="text-xs font-semibold">{m.accuracy()}</div>
-							<div className="font-display text-2xl font-bold">
-								{Math.round(done.score * 100)}%
-							</div>
-						</Card>
-						<Card tone="sun" className="!p-2">
-							<div className="text-xs font-semibold">XP</div>
-							<div className="font-display text-2xl font-bold">+{done.xp}</div>
-						</Card>
-					</div>
-					<Button tone="sky" size="lg" className="w-full" onClick={onExit}>
+					<Stars n={done.stars} />
+					<dl className="grid grid-cols-2 divide-x-[1.5px] divide-alloy border-y-[1.5px] border-alloy py-3">
+						<div>
+							<dt className="text-sm text-graphite">{m.accuracy()}</dt>
+							<dd className="font-display text-4xl font-extrabold tabular-nums">{Math.round(done.score * 100)}%</dd>
+						</div>
+						<div>
+							<dt className="text-sm text-graphite">XP</dt>
+							<dd className="font-display text-4xl font-extrabold tabular-nums text-crayon-deep">+{done.xp}</dd>
+						</div>
+					</dl>
+					<Button tone="crayon" size="lg" className="w-full" onClick={onExit}>
 						{m.continue_btn()}
 					</Button>
-				</Card>
+				</div>
 			</div>
 		);
 	}
@@ -249,18 +240,19 @@ export function LessonPlayer({
 						play("deselect");
 						onExit();
 					}}
-					className="grid size-10 shrink-0 place-items-center rounded-2xl bg-paper shadow-chunky-sm"
+					className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-b-4 border-alloy border-b-graphite/60 bg-sheet"
 					aria-label={m.quit()}
 				>
 					<X className="size-5" />
 				</button>
-				<Meter value={pos / queue.length} tone="leaf" label={m.progress()} />
+				<Meter value={pos / queue.length} tone="crayon" label={m.progress()} />
 				{item.retry && (
-					<span className="flex shrink-0 items-center gap-1 rounded-full bg-sun/40 px-2 py-0.5 font-display text-xs font-semibold">
+					<span className="flex shrink-0 items-center gap-1 font-display text-sm font-bold text-crayon-deep">
 						<RotateCcw className="size-3" /> {m.retry_badge()}
 					</span>
 				)}
 			</div>
+			<LeftContext.Provider value={queue.length - pos - 1}>
 			<StepView
 				key={`${item.key}-${pos}`}
 				item={item}
@@ -269,11 +261,15 @@ export function LessonPlayer({
 				onNext={next}
 				record={record.mutateAsync}
 			/>
+			</LeftContext.Provider>
 		</div>
 	);
 }
 
 // ---------------------------------------------------------------------------
+
+/** How many queue items are still under the current one (drawn as sheet edges). */
+const LeftContext = createContext(0);
 
 function Shell({
 	scene,
@@ -282,11 +278,12 @@ function Shell({
 	scene?: ReactNode;
 	children: ReactNode;
 }) {
+	const left = useContext(LeftContext);
 	return (
 		<div
 			className={clsx(
 				"flex min-h-0 flex-1 flex-col lg:flex-row",
-				!scene && "items-center justify-center",
+				!scene && "items-center justify-center p-4",
 			)}
 		>
 			{scene && (
@@ -294,14 +291,31 @@ function Shell({
 			)}
 			<div
 				className={clsx(
-					"pb-safe relative z-20 flex max-h-[60dvh] shrink-0 flex-col gap-3 overflow-y-auto overscroll-contain bg-paper p-4",
-					scene
-						? "-mt-4 rounded-t-3xl border-t-2 border-sawdust shadow-[0_-8px_24px_rgb(0_0_0/0.08)] lg:order-1 lg:mt-0 lg:max-h-none lg:w-[440px] lg:rounded-none lg:border-r-2 lg:border-t-0"
-						: "w-full max-w-lg rounded-3xl border-2 border-b-[6px] border-sawdust",
+					"relative z-20 flex shrink-0 flex-col",
+					scene ? "-mt-4 max-h-[60dvh] lg:order-1 lg:mt-0 lg:max-h-none lg:w-[460px]" : "w-full max-w-lg",
 				)}
 			>
-				{children}
+				{scene ? <PileEdgesRight left={left} /> : <PileEdges left={left} />}
+				<div
+					className={clsx(
+						"pb-safe relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain bg-sheet p-5 lg:p-7 lg:[&>:last-child]:mt-auto",
+						scene
+							? "rounded-t-xl border-t-[1.5px] border-alloy lg:rounded-none lg:rounded-r-xl lg:border-t-0 lg:border-r-[1.5px]"
+							: "rounded-xl border-[1.5px] border-alloy",
+					)}
+				>
+					{children}
+				</div>
 			</div>
+		</div>
+	);
+}
+
+/** The lesson panel sits on the left on wide screens, so its pile shows on the right. */
+function PileEdgesRight({ left }: { left: number }) {
+	return (
+		<div className="contents lg:[&>span]:right-[calc(var(--off)*-1)] lg:[&>span]:left-auto">
+			<PileEdges left={left} />
 		</div>
 	);
 }
@@ -316,26 +330,9 @@ function Feedback({
 	onNext: () => void;
 }) {
 	return (
-		<div
-			className={clsx(
-				"animate-pop space-y-2 rounded-2xl p-3",
-				ok ? "bg-leaf/15 text-leaf-dark" : "bg-tomato/10 text-tomato-dark",
-			)}
-		>
-			<div className="font-display text-xl font-bold">
-				{ok ? m.grade_good() : m.not_quite()}
-			</div>
-			<p className="text-sm text-ink">{rich(text)}</p>
-			<Button
-				tone={ok ? "leaf" : "tomato"}
-				size="lg"
-				className="w-full"
-				onClick={onNext}
-				sound={null}
-			>
-				{m.continue_btn()}
-			</Button>
-		</div>
+		<Verdict kind={ok ? "right" : "wrong"} title={ok ? m.grade_good() : m.not_quite()} action={m.continue_btn()} onAction={onNext}>
+			<p>{rich(text)}</p>
+		</Verdict>
 	);
 }
 
@@ -365,10 +362,10 @@ function StepView({
 	if (s.type === "explain") {
 		return (
 			<Shell scene={s.scene && <LessonScene spec={s.scene} />}>
-				<h2 className="font-display text-2xl font-bold">{t(s.title)}</h2>
-				<p className="text-lg leading-relaxed">{rich(t(s.body))}</p>
+				<h2 className="font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] text-balance">{t(s.title)}</h2>
+				<p className="text-xl leading-relaxed">{rich(t(s.body))}</p>
 				<Button
-					tone="sky"
+					tone="ink"
 					size="lg"
 					className="w-full"
 					onClick={onNext}
@@ -435,17 +432,17 @@ function TapStep({
 	return (
 		<Shell scene={<LessonScene spec={step.scene} tap={tap} />}>
 			<div className="flex items-center gap-2">
-				<span className="rounded-full bg-sky px-2 py-0.5 font-display text-xs font-semibold text-white">
+				<span className="font-display text-sm font-bold text-graphite">
 					👆 {m.tap_badge()}
 				</span>
 			</div>
-			<h2 className="font-display text-2xl font-bold">
+			<h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-balance">
 				{rich(t(step.prompt))}
 			</h2>
 			{result ? (
 				<Feedback ok={result.ok} text={t(step.explain)} onNext={onNext} />
 			) : (
-				<p className="text-sm text-ink-soft">{m.tap_hint()}</p>
+				<p className="text-base text-graphite">{m.tap_hint()}</p>
 			)}
 		</Shell>
 	);
@@ -471,11 +468,11 @@ function ChoiceStep({
 	return (
 		<Shell scene={scene && <LessonScene spec={scene} />}>
 			{step.type === "predict" && (
-				<span className="w-fit rounded-full bg-grape px-2 py-0.5 font-display text-xs font-semibold text-white">
+				<span className="w-fit font-display text-sm font-bold text-graphite">
 					🔮 {m.predict_badge()}
 				</span>
 			)}
-			<h2 className="font-display text-2xl font-bold">
+			<h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-balance">
 				{rich(t(step.prompt))}
 			</h2>
 			<div className="grid gap-2">
@@ -493,17 +490,17 @@ function ChoiceStep({
 								onAnswered(isAnswer);
 							}}
 							className={clsx(
-								"min-h-12 rounded-2xl border-2 border-b-[5px] bg-paper px-3 py-2 text-left font-display font-semibold transition active:translate-y-[2px]",
-								!done && "border-sawdust hover:border-sky",
-								done && isAnswer && "border-leaf bg-leaf/15 text-leaf-dark",
+								"min-h-13 rounded-lg border-2 border-b-[5px] bg-sheet px-4 py-2.5 text-left font-display text-lg font-bold leading-tight transition active:translate-y-[2px] active:border-b-2",
+								!done && "border-alloy border-b-graphite/50 hover:border-ink",
+								done && isAnswer && "border-crayon bg-crayon/10 text-ink",
 								done &&
 									picked === k &&
 									!isAnswer &&
-									"animate-shake border-tomato bg-tomato/10 text-tomato-dark",
+									"animate-shake border-ink bg-ink/10 text-ink",
 								done &&
 									picked !== k &&
 									!isAnswer &&
-									"border-sawdust opacity-50",
+									"border-alloy opacity-50",
 							)}
 						>
 							{rich(t(o))}
@@ -522,7 +519,8 @@ function ChoiceStep({
 	);
 }
 
-const PAIR_COLORS = ["bg-tomato", "bg-sun", "bg-leaf", "bg-sky", "bg-grape"];
+/** Pair numbers are their own identity; they are all engraved plates. */
+const PAIR_COLORS = ["border-2 border-b-4 border-ink-edge bg-ink text-sheet"];
 
 function MatchStep({
 	step,
@@ -574,10 +572,10 @@ function MatchStep({
 	};
 	return (
 		<Shell scene={<LessonScene spec={step.scene} tap={tap} />}>
-			<span className="w-fit rounded-full bg-leaf px-2 py-0.5 font-display text-xs font-semibold text-white">
+			<span className="w-fit font-display text-sm font-bold text-graphite">
 				🔗 {m.match_badge()}
 			</span>
-			<h2 className="font-display text-xl font-bold">{rich(t(step.prompt))}</h2>
+			<h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-balance">{rich(t(step.prompt))}</h2>
 			<div className="grid gap-2">
 				{labels.map((l) => {
 					const done = matched[l.part];
@@ -597,18 +595,18 @@ function MatchStep({
 									setSel(sel === l.i ? null : l.i);
 								}}
 								className={clsx(
-									"flex-1 rounded-2xl border-2 border-b-4 px-3 py-2 text-left font-semibold transition",
+									"flex-1 rounded-lg border-2 border-b-4 px-3 py-2 text-left font-semibold transition",
 									done
-										? "border-leaf bg-leaf/15 text-leaf-dark"
+										? "border-crayon bg-crayon/10 text-ink"
 										: sel === l.i
-											? "border-sky bg-sky/10"
-											: "border-sawdust bg-paper",
+											? "border-crayon bg-crayon/10"
+											: "border-alloy bg-sheet",
 								)}
 							>
 								{t(l.label as L10n)}
 							</button>
 							{done && (
-								<span className="font-display font-bold text-leaf-dark">
+								<span className="font-display font-bold text-crayon-deep">
 									#{markers.indexOf(l.part) + 1}
 								</span>
 							)}
@@ -618,7 +616,7 @@ function MatchStep({
 			</div>
 			{sel !== null && (
 				<div className="flex flex-wrap items-center gap-2">
-					<span className="text-sm text-ink-soft">{m.match_pick_number()}</span>
+					<span className="text-sm text-graphite">{m.match_pick_number()}</span>
 					{markers.map((p, i) => (
 						<button
 							key={p}
@@ -626,7 +624,7 @@ function MatchStep({
 							disabled={matched[p]}
 							onClick={() => tryPair(sel, p)}
 							className={clsx(
-								"grid size-10 place-items-center rounded-xl font-display font-bold text-ink shadow-chunky-sm disabled:opacity-30",
+								"grid size-10 place-items-center rounded-lg font-display text-lg font-extrabold disabled:opacity-30",
 								PAIR_COLORS[i % PAIR_COLORS.length],
 							)}
 						>
@@ -679,7 +677,7 @@ function QuizStep({
 		play(sc >= 0.999 ? "correct" : sc >= 0.5 ? "partial" : "wrong");
 		onAnswered(sc >= 0.8);
 		if (sc >= 0.999) {
-			floatText("✓", window.innerWidth / 2, window.innerHeight / 2, "#5f9a0f");
+			floatText("◯", window.innerWidth / 2, window.innerHeight / 2, "#ff6b1a");
 		}
 		void record({
 			module: moduleOfKey(q.itemKey),
@@ -696,7 +694,7 @@ function QuizStep({
 			scene={
 				<div className="relative h-full">
 					<div className="absolute inset-x-3 top-3 z-10">
-						<div className="mx-auto w-fit max-w-full rounded-2xl bg-ink/80 px-4 py-2 text-center font-display text-lg font-semibold text-cream shadow-chunky">
+						<div className="plaque mx-auto w-fit max-w-full py-2.5 text-center font-display text-lg font-bold leading-snug tracking-tight md:text-xl">
 							{promptOf(q)}
 						</div>
 					</div>
@@ -722,7 +720,7 @@ function QuizStep({
 				</div>
 			}
 		>
-			<span className="w-fit rounded-full bg-tomato px-2 py-0.5 font-display text-xs font-semibold text-white">
+			<span className="w-fit font-display text-sm font-bold text-graphite">
 				🎯 {m.quiz_badge()}
 			</span>
 			<QuestionPanel
@@ -733,33 +731,12 @@ function QuizStep({
 				onFrame={setFrame}
 			/>
 			{revealed ? (
-				<div
-					className={clsx(
-						"animate-pop space-y-2 rounded-2xl p-3",
-						grade.tone === "leaf"
-							? "bg-leaf/15"
-							: grade.tone === "sun"
-								? "bg-sun/25"
-								: "bg-tomato/10",
-					)}
-				>
-					<div className="font-display text-xl font-bold">{grade.label}</div>
-					<div className="text-sm">
-						<Explanation q={q} t={t} />
-					</div>
-					<Button
-						tone={grade.tone}
-						size="lg"
-						className="w-full"
-						onClick={onNext}
-						sound={null}
-					>
-						{m.continue_btn()}
-					</Button>
-				</div>
+				<Verdict kind={markOf(grade.tone)} title={grade.label} action={m.continue_btn()} onAction={onNext}>
+					<Explanation q={q} t={t} />
+				</Verdict>
 			) : (
 				<Button
-					tone="leaf"
+					tone="crayon"
 					size="lg"
 					className="w-full"
 					disabled={!canCheck(q, answer)}
