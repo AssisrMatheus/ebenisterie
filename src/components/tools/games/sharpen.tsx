@@ -85,7 +85,10 @@ function Stone({ fine }: { fine?: boolean }) {
 	);
 }
 
-/** Chisel side view: tip at (TX, TY), laid at `angle` (bevel down); `flat` = back on the stone. */
+/**
+ * Chisel side view: tip at (TX, TY), back at `angle` to the stone, bevel down and
+ * lying flat on it (edge and heel both touch); `flat` = back on the stone.
+ */
 function Chisel({
 	angle,
 	flat,
@@ -95,27 +98,54 @@ function Chisel({
 	flat?: boolean;
 	ghost?: boolean;
 }) {
+	const th = 12;
+	const rad = (angle * Math.PI) / 180;
+	// the bevel ground at this angle: its face ends up level with the stone
+	const bevel = Math.min(140, th / Math.tan(Math.max(rad, 1e-3)));
+	// blade drawn under the back line, so the ferrule and handle drop with it
+	const dy = flat ? 0 : th;
+	// very low angles: the bevel no longer fits the blade, the chisel rests on its heel/handle
+	const lift = flat
+		? 0
+		: Math.max(
+				0,
+				...[
+					[bevel, th],
+					[150, th],
+					[164, 4 + dy],
+					[274, 8 + dy],
+				].map(([x, y]) => -x * Math.sin(rad) + y * Math.cos(rad)),
+			);
 	return (
-		<g transform={`rotate(${-angle} ${TX} ${TY})`} opacity={ghost ? 0.35 : 1}>
+		<g
+			transform={`translate(0 ${-lift}) rotate(${-angle} ${TX} ${TY})`}
+			opacity={ghost ? 0.35 : 1}
+		>
 			{flat ? (
 				<polygon
-					points={`${TX},${TY} ${TX + 150},${TY} ${TX + 150},${TY - 12} ${TX + 24},${TY - 12}`}
+					points={`${TX},${TY} ${TX + 150},${TY} ${TX + 150},${TY - th} ${TX + 24},${TY - th}`}
 					fill="#d9dee5"
 					stroke="#6b7480"
 					strokeWidth={1.5}
 				/>
 			) : (
 				<polygon
-					points={`${TX},${TY} ${TX + 26},${TY - 12} ${TX + 150},${TY - 12} ${TX + 150},${TY}`}
+					points={`${TX},${TY} ${TX + 150},${TY} ${TX + 150},${TY + th} ${TX + bevel},${TY + th}`}
 					fill="#d9dee5"
 					stroke="#6b7480"
 					strokeWidth={1.5}
 				/>
 			)}
-			<rect x={TX + 150} y={TY - 16} width={14} height={20} fill="#d2a24c" />
+			<rect
+				x={TX + 150}
+				y={TY - 16 + dy}
+				width={14}
+				height={20}
+				fill="#d2a24c"
+			/>
 			<rect
 				x={TX + 164}
-				y={TY - 20}
+				y={TY - 20 + dy}
 				width={110}
 				height={28}
 				rx={11}

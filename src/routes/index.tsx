@@ -2,7 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import clsx from "clsx";
-import { GraduationCap, Play, RotateCcw } from "lucide-react";
+import { Dices, GraduationCap, Play, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { LogRound } from "#/components/three/LogRound";
 import { Stage } from "#/components/three/Stage";
@@ -18,7 +18,7 @@ import { m } from "#/paraglide/messages";
 
 export const Route = createFileRoute("/")({ component: Home });
 
-const MODULES = [
+export const MODULES = [
 	{ id: "grain", emoji: "🧭", title: () => m.module_grain(), tagline: () => m.module_grain_tag() },
 	{ id: "tools", emoji: "🔨", title: () => m.module_tools(), tagline: () => m.module_tools_tag() },
 	{ id: "cuts", emoji: "🪚", title: () => m.module_cuts(), tagline: () => m.module_cuts_tag() },
@@ -134,6 +134,14 @@ function Home() {
 					<RotateCcw className="size-5 shrink-0 text-crayon-deep" /> {m.due_reviews({ count: due })}
 				</Link>
 			)}
+
+			<Link
+				to="/sandbox"
+				onClick={() => play("click")}
+				className="flex items-center gap-3 border-y-[1.5px] border-graphite/40 py-3 text-lg font-semibold"
+			>
+				<Dices className="size-5 shrink-0 text-crayon-deep" /> {m.sandbox_home()}
+			</Link>
 
 			{/* the modules: a pile of index sheets */}
 			<section className="mx-auto max-w-4xl space-y-4">

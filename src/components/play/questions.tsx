@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { type ReactNode, useCallback } from "react";
 import type * as THREE from "three";
 import { Assembly, FaceHighlight, PieceMesh } from "#/components/three/Pieces";
-import { AngleSlider, CrayonMark } from "#/components/ui";
+import { AngleSlider, CrayonMark, KeyHint } from "#/components/ui";
 import { useMinSvgText } from "#/lib/useMinSvgText";
 import { pieceSize, speciesById, type Vec3 } from "#/lib/games/common";
 import { type CutId, type CutIdQuestion, type AngleQuestion, cutById, type SawZoneQuestion, scoreAngle } from "#/lib/games/cuts";
@@ -91,8 +91,8 @@ export function OptionGrid<T extends string>({
 	cols?: number;
 }) {
 	return (
-		<div className={clsx("grid gap-2", cols === 3 ? "grid-cols-3" : "grid-cols-2")}>
-			{options.map((o) => {
+		<div data-choices className={clsx("grid gap-2", cols === 3 ? "grid-cols-3" : "grid-cols-2")}>
+			{options.map((o, i) => {
 				const picked = value === o;
 				const state = revealed ? (o === correct ? "correct" : picked ? "wrong" : null) : null;
 				return (
@@ -105,7 +105,7 @@ export function OptionGrid<T extends string>({
 							onPick(o);
 						}}
 						className={clsx(
-							"relative min-h-14 rounded-lg border-2 border-b-[5px] bg-sheet px-3 py-2 text-left font-display text-[1.0625rem] font-bold leading-tight transition active:translate-y-[2px] active:border-b-2",
+							"relative min-h-14 rounded-lg border-2 border-b-[5px] bg-sheet px-3 py-2 text-left font-display text-[1.0625rem] font-bold leading-tight transition active:translate-y-[2px] active:border-b-2 pointer-fine:pr-7",
 							picked && !revealed && "!border-crayon bg-crayon/10 text-crayon-deep",
 							!picked && !revealed && "border-alloy border-b-graphite/50 hover:border-ink",
 							state === "correct" && "!border-crayon bg-crayon/10 text-ink",
@@ -115,6 +115,7 @@ export function OptionGrid<T extends string>({
 					>
 						<span className="block">{label(o)}</span>
 						{sub && <span className="block font-sans text-sm font-normal text-graphite">{sub(o)}</span>}
+						{!revealed && <KeyHint n={i + 1} />}
 						{state === "correct" && <CrayonMark kind="right" className="pointer-events-none absolute -top-2.5 -right-2 size-10" />}
 					</button>
 				);

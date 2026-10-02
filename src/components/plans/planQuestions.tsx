@@ -10,6 +10,7 @@ import { bom, type Furniture, partLabel } from "#/lib/plans/model";
 import { getPlanUnits } from "#/lib/plans/prefs";
 import { play } from "#/lib/sfx";
 import { m } from "#/paraglide/messages";
+import { KeyHint } from "#/components/ui";
 import { HoldZoom } from "#/components/HoldZoom";
 import { Label3D } from "#/components/three/Label3D";
 import { Furniture3D, fitScale, partPieces } from "./Furniture3D";
@@ -365,8 +366,8 @@ function TextChoices<T extends string | number>({
 	correct: T;
 }) {
 	return (
-		<div className="grid grid-cols-2 gap-2">
-			{options.map((o) => {
+		<div data-choices className="grid grid-cols-2 gap-2">
+			{options.map((o, i) => {
 				const picked = value === o;
 				const ok = o === correct;
 				return (
@@ -379,7 +380,7 @@ function TextChoices<T extends string | number>({
 							setValue(o);
 						}}
 						className={clsx(
-							"min-h-12 rounded-2xl border-2 border-b-[5px] bg-sheet px-3 py-2 text-left font-display font-semibold leading-tight transition active:translate-y-[2px]",
+							"relative min-h-12 rounded-2xl border-2 border-b-[5px] bg-sheet px-3 py-2 text-left font-display font-semibold leading-tight transition active:translate-y-[2px] pointer-fine:pr-7",
 							picked && !revealed && "!border-crayon bg-crayon/10 text-crayon-deep",
 							!picked && !revealed && "border-alloy",
 							revealed && ok && "!border-crayon bg-crayon/15 text-crayon-deep",
@@ -388,6 +389,7 @@ function TextChoices<T extends string | number>({
 						)}
 					>
 						{label(o)}
+						{!revealed && <KeyHint n={i + 1} />}
 					</button>
 				);
 			})}
@@ -418,7 +420,7 @@ export function PlanPanel({
 		case "plan_view":
 			return (
 				<>
-					<div className="grid grid-cols-2 gap-2">
+					<div data-choices className="grid grid-cols-2 gap-2">
 						{q.options.map((o, i) => (
 							<Choice
 								key={i}
@@ -436,7 +438,7 @@ export function PlanPanel({
 		case "plan_section":
 			return (
 				<>
-					<div className="grid grid-cols-3 gap-2">
+					<div data-choices className="grid grid-cols-3 gap-2">
 						{q.options.map((o, i) => (
 							<Choice
 								key={i}
@@ -454,7 +456,7 @@ export function PlanPanel({
 		case "plan_iso":
 			return (
 				<>
-					<div className="grid grid-cols-3 gap-2">
+					<div data-choices className="grid grid-cols-3 gap-2">
 						{q.options.map((o, i) => (
 							<Choice key={o.id} {...idx(i)} correct={i === q.answer} render={(cls) => <IsoView furniture={o} background={false} className={cls} />} />
 						))}

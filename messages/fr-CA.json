@@ -341,5 +341,18 @@
   "key_map": "La clé",
   "key_legend": "en haut = oui · en bas = non",
   "tip_key_1": "Les pores et les rayons se lisent sur un bout net, à la loupe; la couleur et le dessin, sur les faces. Utilise « Regarder » et « Montre-moi ».",
-  "key_walk": "Suivre la clé"
+  "key_walk": "Suivre la clé",
+  "nav_sandbox": "Bac à sable",
+  "sandbox_intro": "Choisis exactement à quels jeux jouer, de la Révision et des leçons. Chaque question est générée à neuf : la réponse change à chaque fois.",
+  "sandbox_home": "Bac à sable : choisis exactement ton jeu",
+  "sandbox_picked": "{n} choisis",
+  "sandbox_none": "Coche les jeux voulus, ou appuie sur ▶ pour ne jouer qu’à celui-là.",
+  "sandbox_clear": "Effacer",
+  "sandbox_only": "Jouer seulement à ça",
+  "sandbox_variants": "Choisir les variantes",
+  "sandbox_all": "Toutes",
+  "sandbox_variant_count": "{picked}/{total} variantes",
+  "sandbox_score": "{ok}/{n} justes",
+  "sandbox_in_a_row": "{n} d’affilée",
+  "sandbox_retry": "Encore, avec d’autres valeurs"
 }

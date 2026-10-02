@@ -344,6 +344,19 @@ M = {
 "key_legend": ("up = yes · down = no", "acima = sim · abaixo = não", "en haut = oui · en bas = non"),
 "tip_key_1": ("Pores and rays are read on a clean end grain under the hand lens; colour and figure on the faces. Use “Look” and “Show me”.", "Poros e raios se leem num topo limpo com a lupa; cor e desenho, nas faces. Use “Olhar” e “Mostrar”.", "Les pores et les rayons se lisent sur un bout net, à la loupe; la couleur et le dessin, sur les faces. Utilise « Regarder » et « Montre-moi »."),
 "key_walk": ("Walk the key", "Seguir a chave", "Suivre la clé"),
+"nav_sandbox": ("Sandbox", "Sandbox", "Bac à sable"),
+"sandbox_intro": ("Pick exactly which games to play, from Review and from the lessons. Every question is generated fresh, so the answer changes every time.", "Escolha exatamente quais jogos jogar, da Revisão e das lições. Cada pergunta é gerada na hora, então a resposta muda sempre.", "Choisis exactement à quels jeux jouer, de la Révision et des leçons. Chaque question est générée à neuf : la réponse change à chaque fois."),
+"sandbox_home": ("Sandbox: pick exactly which game to play", "Sandbox: escolha exatamente o jogo", "Bac à sable : choisis exactement ton jeu"),
+"sandbox_picked": ("{n} picked", "{n} escolhidos", "{n} choisis"),
+"sandbox_none": ("Tick the games you want, or press ▶ on one to play only that.", "Marque os jogos que quiser, ou aperte ▶ num deles para jogar só esse.", "Coche les jeux voulus, ou appuie sur ▶ pour ne jouer qu’à celui-là."),
+"sandbox_clear": ("Clear", "Limpar", "Effacer"),
+"sandbox_only": ("Play only this", "Jogar só este", "Jouer seulement à ça"),
+"sandbox_variants": ("Choose variants", "Escolher variantes", "Choisir les variantes"),
+"sandbox_all": ("All", "Todas", "Toutes"),
+"sandbox_variant_count": ("{picked}/{total} variants", "{picked}/{total} variantes", "{picked}/{total} variantes"),
+"sandbox_score": ("{ok}/{n} right", "{ok}/{n} certas", "{ok}/{n} justes"),
+"sandbox_in_a_row": ("{n} in a row", "{n} seguidas", "{n} d’affilée"),
+"sandbox_retry": ("Again, with new values", "De novo, com novos valores", "Encore, avec d’autres valeurs"),
 }
 out = {"en": {}, "pt-BR": {}, "fr-CA": {}}
 for k, (en, pt, fr) in M.items():

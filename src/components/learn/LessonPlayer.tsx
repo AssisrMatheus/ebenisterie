@@ -26,7 +26,7 @@ import {
 	lookOf,
 	scoreOf,
 } from "#/components/play/questions";
-import { Button, Meter, markOf, PileEdges, Stars, Verdict } from "#/components/ui";
+import { Button, KeyHint, Meter, markOf, PileEdges, Stars, Verdict } from "#/components/ui";
 import { useTRPC } from "#/integrations/trpc/react";
 import type { ModuleId } from "#/lib/games/common";
 import { generateCutsQuestion } from "#/lib/games/cuts";
@@ -61,7 +61,7 @@ export function rich(text: string): ReactNode {
 }
 
 /** One entry of the lesson queue (quiz steps expand into several). */
-interface Item {
+export interface Item {
 	key: string;
 	step: Step;
 	question?: AnyQuestion;
@@ -84,7 +84,7 @@ function moduleOfKey(key: string): ModuleId {
 							: "grain";
 }
 
-function makeQuestion(key: string, seed: number): AnyQuestion {
+export function makeQuestion(key: string, seed: number): AnyQuestion {
 	const rng = createRng(seed);
 	const mod = moduleOfKey(key);
 	if (mod === "grain") return generateGrainQuestion(rng, key);
@@ -223,7 +223,7 @@ export function LessonPlayer({
 							<dd className="font-display text-4xl font-extrabold tabular-nums text-crayon-deep">+{done.xp}</dd>
 						</div>
 					</dl>
-					<Button tone="crayon" size="lg" className="w-full" onClick={onExit}>
+					<Button tone="crayon" size="lg" className="w-full" onClick={onExit} data-confirm>
 						{m.continue_btn()}
 					</Button>
 				</div>
@@ -270,7 +270,7 @@ export function LessonPlayer({
 // ---------------------------------------------------------------------------
 
 /** How many queue items are still under the current one (drawn as sheet edges). */
-const LeftContext = createContext(0);
+export const LeftContext = createContext(0);
 
 function Shell({
 	scene,
@@ -337,14 +337,14 @@ function Feedback({
 	);
 }
 
-function StepView({
+export function StepView({
 	item,
 	onAnswered,
 	onNext,
 	record,
 }: {
 	item: Item;
-	lesson: Lesson;
+	lesson?: Lesson;
 	onAnswered: (ok: boolean) => void;
 	onNext: () => void;
 	record: (input: {
@@ -371,6 +371,7 @@ function StepView({
 					className="w-full"
 					onClick={onNext}
 					sound={null}
+					data-confirm
 				>
 					{m.continue_btn()}
 				</Button>
@@ -476,7 +477,7 @@ function ChoiceStep({
 			<h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-balance">
 				{rich(t(step.prompt))}
 			</h2>
-			<div className="grid gap-2">
+			<div data-choices className="grid gap-2">
 				{step.options.map((o, k) => {
 					const isAnswer = k === step.answer;
 					const done = picked !== null;
@@ -491,7 +492,7 @@ function ChoiceStep({
 								onAnswered(isAnswer);
 							}}
 							className={clsx(
-								"min-h-13 rounded-lg border-2 border-b-[5px] bg-sheet px-4 py-2.5 text-left font-display text-lg font-bold leading-tight transition active:translate-y-[2px] active:border-b-2",
+								"relative min-h-13 rounded-lg border-2 border-b-[5px] bg-sheet px-4 py-2.5 text-left font-display text-lg font-bold leading-tight transition active:translate-y-[2px] active:border-b-2 pointer-fine:pr-8",
 								!done && "border-alloy border-b-graphite/50 hover:border-ink",
 								done && isAnswer && "border-crayon bg-crayon/10 text-ink",
 								done &&
@@ -505,6 +506,7 @@ function ChoiceStep({
 							)}
 						>
 							{rich(t(o))}
+							{!done && <KeyHint n={k + 1} />}
 						</button>
 					);
 				})}
@@ -577,8 +579,8 @@ function MatchStep({
 				🔗 {m.match_badge()}
 			</span>
 			<h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-balance">{rich(t(step.prompt))}</h2>
-			<div className="grid gap-2">
-				{labels.map((l) => {
+			<div data-choices className="grid gap-2">
+				{labels.map((l, k) => {
 					const done = matched[l.part];
 					return (
 						<div
@@ -596,7 +598,7 @@ function MatchStep({
 									setSel(sel === l.i ? null : l.i);
 								}}
 								className={clsx(
-									"flex-1 rounded-lg border-2 border-b-4 px-3 py-2 text-left font-semibold transition",
+									"relative flex-1 rounded-lg border-2 border-b-4 px-3 py-2 text-left font-semibold transition pointer-fine:pr-7",
 									done
 										? "border-crayon bg-crayon/10 text-ink"
 										: sel === l.i
@@ -605,6 +607,7 @@ function MatchStep({
 								)}
 							>
 								{t(l.label as L10n)}
+								{sel === null && !done && <KeyHint n={k + 1} />}
 							</button>
 							{done && (
 								<span className="font-display font-bold text-crayon-deep">
@@ -616,7 +619,7 @@ function MatchStep({
 				})}
 			</div>
 			{sel !== null && (
-				<div className="flex flex-wrap items-center gap-2">
+				<div data-choices className="flex flex-wrap items-center gap-2">
 					<span className="text-sm text-graphite">{m.match_pick_number()}</span>
 					{markers.map((p, i) => (
 						<button
@@ -744,6 +747,7 @@ function QuizStep({
 					disabled={!canCheck(q, answer)}
 					onClick={check}
 					sound={null}
+					data-confirm
 				>
 					{m.check_btn()}
 				</Button>

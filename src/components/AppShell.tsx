@@ -2,9 +2,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
 import clsx from "clsx";
-import { BookOpen, Home, Ruler, Settings } from "lucide-react";
+import { BookOpen, Dices, Home, Ruler, Settings } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { unlockAll } from "#/lib/devFlags";
+import { useHotkeys } from "#/lib/hotkeys";
 import { useTRPC } from "#/integrations/trpc/react";
 import { localeLabels, useLocale } from "#/lib/i18n";
 import { levelOf } from "#/lib/level";
@@ -32,10 +33,11 @@ function useAudioUnlock() {
 
 export function AppShell({ children }: { children: ReactNode }) {
 	useAudioUnlock();
+	useHotkeys();
 	const trpc = useTRPC();
 	const profile = useQuery(trpc.profile.get.queryOptions());
 	const path = useRouterState({ select: (s) => s.location.pathname });
-	const inGame = path.startsWith("/play") || path.startsWith("/lesson");
+	const inGame = path.startsWith("/play") || path.startsWith("/lesson") || path.startsWith("/sandbox/play");
 	const [settings, setSettings] = useState(false);
 
 	// testing flags from the URL (?unlock=1 / ?unlock=0), remembered across pages
@@ -60,6 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 					</Link>
 					<nav className="hidden gap-1 md:flex">
 						<NavLink to="/" icon={<Home className="size-4" />} label={m.nav_home()} active={path === "/"} />
+						<NavLink to="/sandbox" icon={<Dices className="size-4" />} label={m.nav_sandbox()} active={path.startsWith("/sandbox")} />
 						<NavLink to="/codex" icon={<BookOpen className="size-4" />} label={m.nav_codex()} active={path.startsWith("/codex")} />
 						<NavLink to="/stats" icon={<Ruler className="size-4" />} label={m.nav_stats()} active={path.startsWith("/stats")} />
 					</nav>
@@ -95,6 +98,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 			{/* mobile tab bar */}
 			<nav className="pb-safe fixed inset-x-0 bottom-0 z-30 flex border-t-[1.5px] border-graphite/70 bg-sheet md:hidden">
 				<TabLink to="/" icon={<Home className="size-6" />} label={m.nav_home()} active={path === "/"} />
+				<TabLink to="/sandbox" icon={<Dices className="size-6" />} label={m.nav_sandbox()} active={path.startsWith("/sandbox")} />
 				<TabLink to="/codex" icon={<BookOpen className="size-6" />} label={m.nav_codex()} active={path.startsWith("/codex")} />
 				<TabLink to="/stats" icon={<Ruler className="size-6" />} label={m.nav_stats()} active={path.startsWith("/stats")} />
 			</nav>

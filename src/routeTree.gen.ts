@@ -18,6 +18,8 @@ import { Route as DevToolsRouteImport } from './routes/dev.tools'
 import { Route as LearnModuleRouteImport } from './routes/learn.$module'
 import { Route as LessonLessonIdRouteImport } from './routes/lesson.$lessonId'
 import { Route as PlayModuleRouteImport } from './routes/play.$module'
+import { Route as SandboxIndexRouteImport } from './routes/sandbox.index'
+import { Route as SandboxPlayRouteImport } from './routes/sandbox.play'
 import { Route as ApiTrpcSplatRouteImport } from './routes/api.trpc.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +67,16 @@ const PlayModuleRoute = PlayModuleRouteImport.update({
   path: '/play/$module',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SandboxIndexRoute = SandboxIndexRouteImport.update({
+  id: '/sandbox/',
+  path: '/sandbox/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SandboxPlayRoute = SandboxPlayRouteImport.update({
+  id: '/sandbox/play',
+  path: '/sandbox/play',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTrpcSplatRoute = ApiTrpcSplatRouteImport.update({
   id: '/api/trpc/$',
   path: '/api/trpc/$',
@@ -81,6 +93,8 @@ export interface FileRoutesByFullPath {
   '/learn/$module': typeof LearnModuleRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/play/$module': typeof PlayModuleRoute
+  '/sandbox/play': typeof SandboxPlayRoute
+  '/sandbox/': typeof SandboxIndexRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +107,8 @@ export interface FileRoutesByTo {
   '/learn/$module': typeof LearnModuleRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/play/$module': typeof PlayModuleRoute
+  '/sandbox/play': typeof SandboxPlayRoute
+  '/sandbox': typeof SandboxIndexRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
 export interface FileRoutesById {
@@ -106,6 +122,8 @@ export interface FileRoutesById {
   '/learn/$module': typeof LearnModuleRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/play/$module': typeof PlayModuleRoute
+  '/sandbox/play': typeof SandboxPlayRoute
+  '/sandbox/': typeof SandboxIndexRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +138,8 @@ export interface FileRouteTypes {
     | '/learn/$module'
     | '/lesson/$lessonId'
     | '/play/$module'
+    | '/sandbox/play'
+    | '/sandbox/'
     | '/api/trpc/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +152,8 @@ export interface FileRouteTypes {
     | '/learn/$module'
     | '/lesson/$lessonId'
     | '/play/$module'
+    | '/sandbox/play'
+    | '/sandbox'
     | '/api/trpc/$'
   id:
     | '__root__'
@@ -144,6 +166,8 @@ export interface FileRouteTypes {
     | '/learn/$module'
     | '/lesson/$lessonId'
     | '/play/$module'
+    | '/sandbox/play'
+    | '/sandbox/'
     | '/api/trpc/$'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +181,8 @@ export interface RootRouteChildren {
   LearnModuleRoute: typeof LearnModuleRoute
   LessonLessonIdRoute: typeof LessonLessonIdRoute
   PlayModuleRoute: typeof PlayModuleRoute
+  SandboxPlayRoute: typeof SandboxPlayRoute
+  SandboxIndexRoute: typeof SandboxIndexRoute
   ApiTrpcSplatRoute: typeof ApiTrpcSplatRoute
 }
 
@@ -225,6 +251,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlayModuleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sandbox/': {
+      id: '/sandbox/'
+      path: '/sandbox'
+      fullPath: '/sandbox/'
+      preLoaderRoute: typeof SandboxIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sandbox/play': {
+      id: '/sandbox/play'
+      path: '/sandbox/play'
+      fullPath: '/sandbox/play'
+      preLoaderRoute: typeof SandboxPlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/trpc/$': {
       id: '/api/trpc/$'
       path: '/api/trpc/$'
@@ -245,6 +285,8 @@ const rootRouteChildren: RootRouteChildren = {
   LearnModuleRoute: LearnModuleRoute,
   LessonLessonIdRoute: LessonLessonIdRoute,
   PlayModuleRoute: PlayModuleRoute,
+  SandboxPlayRoute: SandboxPlayRoute,
+  SandboxIndexRoute: SandboxIndexRoute,
   ApiTrpcSplatRoute: ApiTrpcSplatRoute,
 }
 export const routeTree = rootRouteImport

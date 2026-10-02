@@ -4,6 +4,8 @@
  */
 import clsx from "clsx";
 import { Delete } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { isSpace, plainKey } from "#/lib/hotkeys";
 import { play } from "#/lib/sfx";
 
 export function NumberPad({
@@ -33,6 +35,38 @@ export function NumberPad({
 		if (k === "," && (value.includes(",") || !/\d$/.test(value))) return;
 		onChange(value + k);
 	};
+	const pressRef = useRef(press);
+	pressRef.current = press;
+
+	// a physical keyboard types too: digits (row or numpad), "." or ",", "/" and Space for fractions,
+	// Backspace, Delete / Escape to clear. Capture phase: ahead of the app's 1…9 / Space hotkeys.
+	useEffect(() => {
+		if (disabled) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (!plainKey(e)) return;
+			const digit = /^(?:Digit|Numpad)(\d)$/.exec(e.code)?.[1] ?? (/^\d$/.test(e.key) ? e.key : null);
+			const k =
+				digit ??
+				(e.key === "Backspace"
+					? "⌫"
+					: e.key === "Delete" || e.key === "Escape"
+						? "C"
+						: mode === "fraction"
+							? e.key === "/" || e.code === "NumpadDivide"
+								? "/"
+								: isSpace(e)
+									? "␣"
+									: null
+							: e.key === "," || e.key === "." || e.code === "NumpadDecimal"
+								? ","
+								: null);
+			if (!k) return;
+			e.preventDefault();
+			pressRef.current(k);
+		};
+		window.addEventListener("keydown", onKey, true);
+		return () => window.removeEventListener("keydown", onKey, true);
+	}, [disabled, mode]);
 	const keys = [
 		"7",
 		"8",

@@ -341,5 +341,18 @@
   "key_map": "The key",
   "key_legend": "up = yes · down = no",
   "tip_key_1": "Pores and rays are read on a clean end grain under the hand lens; colour and figure on the faces. Use “Look” and “Show me”.",
-  "key_walk": "Walk the key"
+  "key_walk": "Walk the key",
+  "nav_sandbox": "Sandbox",
+  "sandbox_intro": "Pick exactly which games to play, from Review and from the lessons. Every question is generated fresh, so the answer changes every time.",
+  "sandbox_home": "Sandbox: pick exactly which game to play",
+  "sandbox_picked": "{n} picked",
+  "sandbox_none": "Tick the games you want, or press ▶ on one to play only that.",
+  "sandbox_clear": "Clear",
+  "sandbox_only": "Play only this",
+  "sandbox_variants": "Choose variants",
+  "sandbox_all": "All",
+  "sandbox_variant_count": "{picked}/{total} variants",
+  "sandbox_score": "{ok}/{n} right",
+  "sandbox_in_a_row": "{n} in a row",
+  "sandbox_retry": "Again, with new values"
 }

@@ -46,8 +46,9 @@ export function LetterPad({ value, onChange, disabled }: { value: string; onChan
 			e.preventDefault();
 			type(k);
 		};
-		window.addEventListener("keydown", onKey);
-		return () => window.removeEventListener("keydown", onKey);
+		// capture phase: runs before the app's hotkeys, so Space types a space (Enter still checks)
+		window.addEventListener("keydown", onKey, true);
+		return () => window.removeEventListener("keydown", onKey, true);
 	}, []);
 
 	const key = (k: string, cls?: string) => (

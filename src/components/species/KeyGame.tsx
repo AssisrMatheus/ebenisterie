@@ -10,7 +10,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type * as THREE from "three";
 import { framesForBox, type SceneFrame } from "#/components/play/PlayScene";
 import { Assembly, PieceMesh } from "#/components/three/Pieces";
-import { Button, CrayonMark } from "#/components/ui";
+import { Button, CrayonMark, KeyHint } from "#/components/ui";
+import { plainKey } from "#/lib/hotkeys";
 import { type KeyStep, keyPath, leavesUnder } from "#/data/species-key";
 import { pieceSize, speciesById } from "#/lib/games/common";
 import type { SpeciesKeyQuestion } from "#/lib/games/species";
@@ -149,19 +150,19 @@ export function KeyPanel({
 		wasDone.current = done;
 	}, [done]);
 
-	// Y / N (and O / S for oui / sim) answer, Enter goes on after a correction
+	// Y / N (and O / S for oui / sim) answer, as do 1 / 2; Space or Enter goes on after a correction
 	const keys = useRef<(e: KeyboardEvent) => void>(() => {});
 	keys.current = (e) => {
-		if (e.metaKey || e.ctrlKey || e.altKey) return;
+		if (!plainKey(e)) return;
 		const k = e.key.toLowerCase();
-		if (k === "enter" && a.miss !== null) goOn();
-		else if (k === "y" || k === "o" || k === "s") pick(true);
-		else if (k === "n") pick(false);
+		if (k !== "y" && k !== "o" && k !== "s" && k !== "n") return;
+		e.preventDefault();
+		pick(k !== "n");
 	};
 	useEffect(() => {
 		const on = (e: KeyboardEvent) => keys.current(e);
-		window.addEventListener("keydown", on);
-		return () => window.removeEventListener("keydown", on);
+		window.addEventListener("keydown", on, true);
+		return () => window.removeEventListener("keydown", on, true);
 	}, []);
 
 	// once the name is reached (and again at the verdict), bring the buttons below into view
@@ -278,8 +279,8 @@ export function KeyPanel({
 							)}
 						</div>
 
-						<div className="grid grid-cols-2 gap-2">
-							{([true, false] as const).map((yes) => {
+						<div data-choices className="grid grid-cols-2 gap-2">
+							{([true, false] as const).map((yes, k) => {
 								const branch = yes ? c.yes : c.no;
 								const n = leavesUnder(branch.to).length;
 								const right =
@@ -307,6 +308,7 @@ export function KeyPanel({
 											{yes ? m.key_yes() : m.key_no()}
 										</span>
 										<Stack n={n} className="text-graphite" />
+										{!locked && <KeyHint n={k + 1} />}
 										{right && (
 											<CrayonMark
 												kind="right"
@@ -335,6 +337,7 @@ export function KeyPanel({
 									className="w-full"
 									onClick={goOn}
 									sound={null}
+									data-confirm
 								>
 									{m.key_go_on({
 										answer: step.answer ? m.key_yes() : m.key_no(),

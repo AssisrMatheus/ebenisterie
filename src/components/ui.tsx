@@ -179,11 +179,26 @@ export function Verdict({
 			</div>
 			{children && <div className="text-lg leading-snug text-ink">{children}</div>}
 			<div className="-mr-12">
-				<Button tone={kind === "wrong" ? "ink" : "crayon"} size="lg" className="w-full" onClick={onAction} sound={null}>
+				<Button tone={kind === "wrong" ? "ink" : "crayon"} size="lg" className="w-full" onClick={onAction} sound={null} data-confirm>
 					{action}
 				</Button>
 			</div>
 		</output>
+	);
+}
+
+/** The key that presses a choice (1…9), shown only where there is a fine pointer, so likely a keyboard. */
+export function KeyHint({ n, className }: { n: number; className?: string }) {
+	return (
+		<kbd
+			aria-hidden
+			className={clsx(
+				"pointer-events-none absolute top-1 right-1.5 hidden min-w-4 rounded-sm border-[1.5px] border-b-2 border-alloy bg-sheet px-0.5 text-center font-display text-[0.6875rem] font-bold leading-3.5 text-graphite tabular-nums pointer-fine:block",
+				className,
+			)}
+		>
+			{n}
+		</kbd>
 	);
 }
 
@@ -258,6 +273,7 @@ export function Modal({
 			<Dialog.Portal>
 				<Dialog.Backdrop className="fixed inset-0 z-40 bg-ink/45 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
 				<Dialog.Popup
+					data-hotkey-scope
 					className={clsx(
 						"fixed bottom-0 left-1/2 z-50 max-h-[85dvh] w-full max-w-lg -translate-x-1/2 overflow-y-auto rounded-t-xl p-5 pb-safe transition-all duration-300 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:rounded-xl",
 						"data-ending-style:translate-y-8 data-ending-style:opacity-0 data-starting-style:translate-y-8 data-starting-style:opacity-0",

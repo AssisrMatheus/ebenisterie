@@ -4,7 +4,7 @@
  * picture / scene / card and the panel marks the right option.
  */
 import clsx from "clsx";
-import { CrayonMark } from "#/components/ui";
+import { CrayonMark, KeyHint } from "#/components/ui";
 import { LessonScene } from "#/components/learn/LessonScene";
 import { dataLang, type L10n, useLocale } from "#/lib/i18n";
 import { firstSentence, hasQuizVisual, maskTerm, normalizeSpelling, scoreSpelling, type TermQuestion, termById } from "#/lib/terms/questions";
@@ -68,8 +68,8 @@ function Options({
 	cols,
 }: TermProps & { label: (id: string) => string; sub?: (id: string) => string | undefined; cols: 1 | 2 }) {
 	return (
-		<div className={clsx("grid gap-2", cols === 2 ? "grid-cols-2" : "grid-cols-1")}>
-			{q.options.map((o) => {
+		<div data-choices className={clsx("grid gap-2", cols === 2 ? "grid-cols-2" : "grid-cols-1")}>
+			{q.options.map((o, i) => {
 				const picked = answer === o;
 				const state = revealed ? (o === q.termId ? "correct" : picked ? "wrong" : null) : null;
 				const s = sub?.(o);
@@ -83,7 +83,7 @@ function Options({
 							setAnswer(o);
 						}}
 						className={clsx(
-							"relative min-h-14 rounded-lg border-2 border-b-[5px] bg-sheet px-3 py-2.5 text-left transition active:translate-y-[2px] active:border-b-2",
+							"relative min-h-14 rounded-lg border-2 border-b-[5px] bg-sheet px-3 py-2.5 text-left transition active:translate-y-[2px] active:border-b-2 pointer-fine:pr-7",
 							cols === 2 ? "font-display font-bold leading-tight" : "text-base leading-snug",
 							picked && !revealed && "!border-crayon bg-crayon/10 text-crayon-deep",
 							!picked && !revealed && "border-alloy border-b-graphite/50 hover:border-ink",
@@ -94,6 +94,7 @@ function Options({
 					>
 						<span className="block">{label(o)}</span>
 						{s && <span className="mt-0.5 block font-sans text-sm font-normal text-graphite">{s}</span>}
+						{!revealed && <KeyHint n={i + 1} />}
 						{state === "correct" && <CrayonMark kind="right" className="pointer-events-none absolute -top-2.5 -right-2 size-10" />}
 					</button>
 				);

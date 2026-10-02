@@ -323,18 +323,6 @@ function Session({
 		void qc.invalidateQueries({ queryKey: trpc.progress.stats.queryKey() });
 	}, [idx, questions.length, results, streakUp, module, submitDaily, qc, trpc]);
 
-	// keyboard: Enter = check / continue
-	useEffect(() => {
-		const onKey = (e: KeyboardEvent) => {
-			if (e.key !== "Enter") return;
-			if (done) return;
-			if (revealed) void next();
-			else void check();
-		};
-		window.addEventListener("keydown", onKey);
-		return () => window.removeEventListener("keydown", onKey);
-	}, [revealed, check, next, done]);
-
 	if (done) {
 		return (
 			<SessionEnd
@@ -464,6 +452,7 @@ function Session({
 						disabled={!canCheck(q, answer) || record.isPending}
 						onClick={() => void check()}
 						sound={null}
+						data-confirm
 					>
 						{m.check_btn()}
 					</Button>
@@ -545,7 +534,7 @@ function SessionEnd({
 				</dl>
 				<div className="flex flex-col gap-2">
 					{module !== "daily" && (
-						<Button tone="crayon" size="lg" onClick={onReplay}>
+						<Button tone="crayon" size="lg" onClick={onReplay} data-confirm>
 							{m.replay()}
 						</Button>
 					)}
@@ -553,7 +542,7 @@ function SessionEnd({
 						<Button tone="sheet" onClick={() => void share()}>
 							<Share2 className="size-5" /> {copied ? m.copied() : m.share()}
 						</Button>
-						<Button tone="ink" onClick={onHome}>
+						<Button tone="ink" onClick={onHome} data-confirm={module === "daily" || undefined}>
 							{m.home()}
 						</Button>
 					</div>

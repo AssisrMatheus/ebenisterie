@@ -341,5 +341,18 @@
   "key_map": "A chave",
   "key_legend": "acima = sim · abaixo = não",
   "tip_key_1": "Poros e raios se leem num topo limpo com a lupa; cor e desenho, nas faces. Use “Olhar” e “Mostrar”.",
-  "key_walk": "Seguir a chave"
+  "key_walk": "Seguir a chave",
+  "nav_sandbox": "Sandbox",
+  "sandbox_intro": "Escolha exatamente quais jogos jogar, da Revisão e das lições. Cada pergunta é gerada na hora, então a resposta muda sempre.",
+  "sandbox_home": "Sandbox: escolha exatamente o jogo",
+  "sandbox_picked": "{n} escolhidos",
+  "sandbox_none": "Marque os jogos que quiser, ou aperte ▶ num deles para jogar só esse.",
+  "sandbox_clear": "Limpar",
+  "sandbox_only": "Jogar só este",
+  "sandbox_variants": "Escolher variantes",
+  "sandbox_all": "Todas",
+  "sandbox_variant_count": "{picked}/{total} variantes",
+  "sandbox_score": "{ok}/{n} certas",
+  "sandbox_in_a_row": "{n} seguidas",
+  "sandbox_retry": "De novo, com novos valores"
 }
