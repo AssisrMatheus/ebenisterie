@@ -225,6 +225,17 @@ export const MATH_COURSE: Lesson[] = [
 			quiz("math:area", 3),
 			{
 				type: "explain",
+				title: t("Odd-shaped pieces", "Peças irregulares", "Les pièces composées"),
+				body: t(
+					"Cut an odd shape into **rectangles, triangles and circle parts**, add their areas, and **take away** what is missing: here, the overall rectangle **−** the notch **−** the chamfer. A side marked **?** is the overall dimension minus the other parts of that side. The **perimeter** only follows the outline. In square feet: po² **÷ 144**.",
+					"Divida a forma em **retângulos, triângulos e partes de círculo**, some as áreas e **subtraia** o que falta: o retângulo total **−** o entalhe **−** o chanfro. Um lado **?** é a cota total menos as outras partes. O **perímetro** segue só o contorno. Em pés quadrados: pol² ÷ 144.",
+					"On découpe une forme irrégulière en **rectangles, triangles et parties de cercle**, on additionne leurs aires et on **soustrait** ce qui manque : ici, le rectangle hors tout **−** l’encoche **−** le chanfrein. Un côté marqué **?** vaut la cote hors tout moins les autres parties de ce côté. Le **périmètre** suit seulement le contour. En pieds carrés : po² **÷ 144**.",
+				),
+				scene: ex("composite", 7),
+			},
+			quiz("math:composite", 2),
+			{
+				type: "explain",
 				title: t("Volume: the space inside", "Volume: o espaço", "Le volume : l’espace"),
 				body: t(
 					"The **volume** is length × width × height, all in the same unit: a drawer in litres (1 L = 1 dm³), a cabinet in m³ for shipping. A PMP is a volume too: 144 in³.",

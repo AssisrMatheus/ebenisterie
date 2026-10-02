@@ -295,7 +295,7 @@ const MATH_GROUPS: { name: string; title: L10n; match: (key: string) => boolean 
 	{ name: "fractions", title: T("Fractions and decimals", "Frações e decimais", "Fractions et décimales"), match: (k) => k.startsWith("frac_") || k === "dec_frac" },
 	{ name: "convert", title: T("Unit conversions", "Conversões", "Conversions"), match: (k) => k === "in_mm" || k === "mm_in" || k.startsWith("ftin_") },
 	{ name: "pmp", title: T("Board feet", "Pés de tábua", "Pieds mesure de planche (PMP)"), match: (k) => k.startsWith("pmp_") },
-	{ name: "geometry", title: T("Perimeter, area, volume", "Perímetro, área, volume", "Périmètre, aire, volume"), match: (k) => ["perimeter", "area", "volume", "pythag", "polygon", "scale"].includes(k) },
+	{ name: "geometry", title: T("Perimeter, area, volume", "Perímetro, área, volume", "Périmètre, aire, volume"), match: (k) => ["perimeter", "area", "composite", "volume", "pythag", "polygon", "scale"].includes(k) },
 	{ name: "layout", title: T("Fit parts in a board or sheet", "Encaixar peças na tábua", "Placer les pièces dans une planche"), match: (k) => k.startsWith("layout:") },
 ];
 

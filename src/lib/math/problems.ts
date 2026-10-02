@@ -36,6 +36,7 @@ export type MathGameId =
 	| "debit_rough"
 	| "debit_total"
 	| "layout"
+	| "composite"
 	| "debit";
 
 export interface MathQuestion {
@@ -163,7 +164,7 @@ const po = (v: number) => `${toFraction(v)} po`;
 
 type Gen = (r: Rng, variant?: string) => NumericProblem;
 
-const GEN: Record<Exclude<MathGameId, "layout" | "debit">, Gen> = {
+const GEN: Record<Exclude<MathGameId, "layout" | "composite" | "debit">, Gen> = {
 	frac_simplify: (r) => {
 		const d = r.pick([4, 8, 16, 32, 64]);
 		let n = r.int(1, d - 1);

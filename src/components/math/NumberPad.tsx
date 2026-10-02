@@ -14,12 +14,15 @@ export function NumberPad({
 	mode,
 	unit,
 	disabled,
+	bare,
 }: {
 	value: string;
 	onChange: (v: string) => void;
 	mode: "fraction" | "decimal";
 	unit: string;
 	disabled?: boolean;
+	/** keys only: the caller shows the value */
+	bare?: boolean;
 }) {
 	const press = (k: string) => {
 		if (disabled) return;
@@ -83,6 +86,7 @@ export function NumberPad({
 	];
 	return (
 		<div className="space-y-2">
+			{!bare && (
 			<div className="flex h-14 items-center justify-between rounded-2xl border-2 border-b-4 border-alloy bg-sheet px-4 font-display">
 				<span
 					className={clsx(
@@ -94,6 +98,7 @@ export function NumberPad({
 				</span>
 				<span className="text-lg font-semibold text-graphite">{unit}</span>
 			</div>
+			)}
 			<div className="grid grid-cols-3 gap-1.5">
 				{keys.map((k) => (
 					<button

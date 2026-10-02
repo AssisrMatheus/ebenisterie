@@ -17,6 +17,7 @@ import {
 	scoreNumeric,
 	toFraction,
 } from "#/lib/math/problems";
+import { COMPOSITE } from "./games/composite";
 import { LAYOUT } from "./games/layout";
 import { MathFigure } from "./MathFigure";
 import { NumberPad } from "./NumberPad";
@@ -36,6 +37,8 @@ export function MathBoard(props: MathProps) {
 		return (
 			<LAYOUT.Board key={props.q.seed} {...(props as unknown as GameProps)} />
 		);
+	if (props.q.game === "composite")
+		return <COMPOSITE.Board key={props.q.seed} {...props} />;
 	return <NumericBoard {...props} />;
 }
 
@@ -65,6 +68,8 @@ export function MathPanel(props: MathProps) {
 		return (
 			<LAYOUT.Panel key={props.q.seed} {...(props as unknown as GameProps)} />
 		);
+	if (props.q.game === "composite")
+		return <COMPOSITE.Panel key={props.q.seed} {...props} />;
 	return <NumericPanel {...props} />;
 }
 

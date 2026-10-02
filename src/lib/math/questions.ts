@@ -1,6 +1,7 @@
 /** « Calculs d'atelier » review items and question generator. */
 import type { L10n } from "#/lib/i18n";
 import type { Rng } from "#/lib/rng";
+import { compositePuzzle, compositeSolution } from "./composite";
 import { type MathGameId, type MathQuestion, numericProblem } from "./problems";
 
 const T = (en: string, pt: string, fr: string): L10n => ({ en, pt, fr });
@@ -230,6 +231,37 @@ export const MATH_GAMES: {
 				"Rectangle : longueur × largeur. 1 pi² = 144 po² ; 1 m² = 1 000 000 mm².",
 			),
 			T("Circle: π × radius².", "Círculo: π × raio².", "Cercle : π × rayon²."),
+		],
+	},
+	{
+		key: "composite",
+		game: "composite",
+		title: T(
+			"Odd shape: perimeter, area",
+			"Peça irregular: perímetro, área",
+			"Pièce composée : périmètre, aire",
+		),
+		tips: [
+			T(
+				"Cut it into rectangles, triangles and circle parts. You may take pieces away: a big rectangle − the notch.",
+				"Divida em retângulos, triângulos e partes de círculo. Pode-se subtrair: um retângulo grande − o entalhe.",
+				"Découpez en rectangles, triangles et parties de cercle. On peut soustraire : un grand rectangle − l’encoche.",
+			),
+			T(
+				"A « ? » side: the overall dimension minus the other parts of that side.",
+				"Um lado « ? »: a cota total menos as outras partes desse lado.",
+				"Un côté « ? » : la cote hors tout moins les autres parties de ce côté.",
+			),
+			T(
+				"Triangle: base × height ÷ 2. Half circle: π × r² ÷ 2, its curve π × r. Quarter: ÷ 4 and π × r ÷ 2.",
+				"Triângulo: base × altura ÷ 2. Semicírculo: π × r² ÷ 2, a curva π × r. Quarto: ÷ 4 e π × r ÷ 2.",
+				"Triangle : base × hauteur ÷ 2. Demi-cercle : π × r² ÷ 2, sa courbe π × r. Quart de cercle : ÷ 4 et π × r ÷ 2.",
+			),
+			T(
+				"po² ÷ 144 = pi². The perimeter only follows the outline: not the cut lines.",
+				"pol² ÷ 144 = pés². O perímetro segue só o contorno, não as linhas de divisão.",
+				"po² ÷ 144 = pi². Le périmètre suit seulement le contour, pas les lignes de découpage.",
+			),
 		],
 	},
 	{
@@ -568,4 +600,6 @@ export function generateMathQuestion(rng: Rng, itemKey?: string): MathQuestion {
 export const mathGame = (q: MathQuestion) =>
 	MATH_GAMES.find((g) => `math:${g.key}` === q.itemKey);
 export const mathSolution = (q: MathQuestion) =>
-	numericProblem(q)?.solution ?? "";
+	q.game === "composite"
+		? compositeSolution(compositePuzzle(q.seed)).join(" · ")
+		: (numericProblem(q)?.solution ?? "");
