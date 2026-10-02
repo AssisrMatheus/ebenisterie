@@ -9,6 +9,7 @@ import type { Lesson, Step, Unit } from "#/lib/learn/types";
 import { PLANS_COURSE, PLANS_UNITS } from "./course-plans";
 import { SAWING_COURSE, SAWING_UNITS } from "./course-sawing";
 import { WOOD_COURSE, WOOD_UNITS } from "./course-wood";
+import { KEY_COURSE, KEY_UNITS } from "./course-key";
 import { TOOLS_COURSE, TOOLS_UNITS } from "./course-tools";
 import { MATH_COURSE, MATH_UNITS } from "./course-math";
 import { TERMS_COURSE, TERMS_UNITS } from "./course-terms";
@@ -2458,5 +2459,5 @@ const SPECIES: Lesson[] = [
 ];
 
 /** Every lesson, ordered along the path (module by module, unit by unit). */
-export const COURSE: Lesson[] = [...GRAIN, ...TOOLS_COURSE, ...CUTS, ...SAWING_COURSE, ...WOOD_COURSE, ...SPECIES, ...PLANS_COURSE, ...MATH_COURSE, ...TERMS_COURSE];
-export const UNITS: Unit[] = [...BASE_UNITS, ...TOOLS_UNITS, ...SAWING_UNITS, ...WOOD_UNITS, ...PLANS_UNITS, ...MATH_UNITS, ...TERMS_UNITS];
+export const COURSE: Lesson[] = [...GRAIN, ...TOOLS_COURSE, ...CUTS, ...SAWING_COURSE, ...WOOD_COURSE, ...SPECIES, ...KEY_COURSE, ...PLANS_COURSE, ...MATH_COURSE, ...TERMS_COURSE];
+export const UNITS: Unit[] = [...BASE_UNITS, ...TOOLS_UNITS, ...SAWING_UNITS, ...WOOD_UNITS, ...KEY_UNITS, ...PLANS_UNITS, ...MATH_UNITS, ...TERMS_UNITS];

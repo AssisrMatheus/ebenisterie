@@ -65,3 +65,26 @@ export function generateSpeciesQuestion(rng: Rng, itemKey?: string, optionCount 
 		options: rng.shuffle([answer, ...distractors]),
 	};
 }
+
+// ---------------------------------------------------------------------------
+// Identification key: walk the dichotomous key (src/data/species-key.ts) on one sample
+// ---------------------------------------------------------------------------
+
+export interface SpeciesKeyQuestion {
+	kind: "species_key";
+	itemKey: string;
+	piece: PieceSpec;
+	answer: string;
+}
+
+export const KEY_ITEM_KEYS = SPECIES.map((s) => `species:key:${s.id}`);
+
+export function generateKeyQuestion(rng: Rng, itemKey?: string): SpeciesKeyQuestion {
+	const answer = itemKey?.split(":")[2] ?? rng.pick(SPECIES).id;
+	return { kind: "species_key", itemKey: `species:key:${answer}`, piece: speciesSample(rng, answer), answer };
+}
+
+/** Any species-module item: "species:<id>" (name it) or "species:key:<id>" (walk the key). */
+export function generateSpeciesItem(rng: Rng, itemKey?: string, optionCount = 4): SpeciesQuestion | SpeciesKeyQuestion {
+	return itemKey?.startsWith("species:key:") ? generateKeyQuestion(rng, itemKey) : generateSpeciesQuestion(rng, itemKey, optionCount);
+}

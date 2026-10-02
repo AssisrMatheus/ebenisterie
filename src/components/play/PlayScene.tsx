@@ -101,6 +101,7 @@ export function PlayScene({
 	loupeZoom = 5,
 	vignette = true,
 	viewSet = "wood",
+	look,
 }: {
 	children: ReactNode;
 	frame: SceneFrame | null;
@@ -115,6 +116,8 @@ export function PlayScene({
 	vignette?: boolean;
 	/** button names: wood surfaces (face / chant / bout) or drawing views (élévation / plan / profil) */
 	viewSet?: "wood" | "plans";
+	/** move the camera on request: a new `n` = a new request */
+	look?: { view: ViewName; loupe: boolean; n: number } | null;
 }) {
 	const [view, setView] = useState<ViewName>(initialView);
 	const [loupe, setLoupe] = useState(initialLoupe);
@@ -124,6 +127,13 @@ export function PlayScene({
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [resetKey]);
 	const [tick, setTick] = useState(0);
+	useEffect(() => {
+		if (!look) return;
+		setView(look.view);
+		setLoupe(look.loupe);
+		setTick((t) => t + 1);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [look?.n]);
 	const box = useRef<HTMLDivElement>(null);
 	const [aspect, setAspect] = useState(1);
 	useEffect(() => {

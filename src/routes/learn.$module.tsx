@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, RotateCcw } from "lucide-react";
+import { ArrowLeft, Network, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { PathNode } from "#/components/learn/PathNode";
 import { z } from "zod";
@@ -83,6 +83,18 @@ function LearnPath() {
 					</section>
 				);
 			})}
+
+			{module === "species" && (
+				<Link to="/play/$module" params={{ module: "key" }} className="block" onClick={() => play("click")}>
+					<Card className="flex items-center gap-4">
+						<Network className="size-8 shrink-0 text-crayon-deep" />
+						<div>
+							<div className="font-display text-xl font-extrabold tracking-tight">{m.module_key()}</div>
+							<div className="text-base text-graphite">{m.module_key_tag()}</div>
+						</div>
+					</Card>
+				</Link>
+			)}
 
 			<Link to="/play/$module" params={{ module }} className="block" onClick={() => play("click")}>
 				<Card className="flex items-center gap-4">

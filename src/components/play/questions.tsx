@@ -25,7 +25,8 @@ import {
 	type SurfaceName,
 	scoreDirection,
 } from "#/lib/games/grain";
-import type { SpeciesQuestion } from "#/lib/games/species";
+import type { SpeciesKeyQuestion, SpeciesQuestion } from "#/lib/games/species";
+import { type KeyAnswer, keyCanCheck, keyInitial, KeyPanel, KeyScene, keyScore } from "#/components/species/KeyGame";
 import type { PlanQuestion } from "#/lib/games/plans";
 import {
 	isPlanQuestion,
@@ -51,6 +52,7 @@ export type AnyQuestion =
 	| AngleQuestion
 	| SawZoneQuestion
 	| SpeciesQuestion
+	| SpeciesKeyQuestion
 	| PlanQuestion
 	| ToolQuestion
 	| MathQuestion
@@ -256,6 +258,8 @@ export function initialAnswer(q: AnyQuestion): unknown {
 			return { picks: {}, active: q.regions[0]?.id ?? null } satisfies DirAnswer;
 		case "angle":
 			return 45;
+		case "species_key":
+			return keyInitial();
 		default:
 			return null;
 	}
@@ -268,6 +272,7 @@ export function canCheck(q: AnyQuestion, a: unknown) {
 	if (isMathQuestion(q)) return !!(a as ToolGameAnswer | null)?.done;
 	if (q.kind === "direction") return q.regions.every((r) => (a as DirAnswer | null)?.picks?.[r.id]);
 	if (q.kind === "angle") return true;
+	if (q.kind === "species_key") return keyCanCheck(q, a as KeyAnswer | null);
 	return a != null;
 }
 
@@ -292,6 +297,8 @@ export function scoreOf(q: AnyQuestion, a: unknown): number {
 			return a === q.target ? 1 : 0;
 		case "species":
 			return a === q.answer ? 1 : 0;
+		case "species_key":
+			return keyScore(q, a as KeyAnswer | null);
 	}
 }
 
@@ -322,7 +329,16 @@ export function promptOf(q: AnyQuestion): string {
 						: m.q_zone_croute();
 		case "species":
 			return m.q_species();
+		case "species_key":
+			return m.q_key();
 	}
+}
+
+/** A camera move the question asks the scene for (the key's "Look" button), or null. */
+export function lookOf(q: AnyQuestion, a: unknown) {
+	return !isToolQuestion(q) && !isPlanQuestion(q) && !isMathQuestion(q) && !isTermQuestion(q) && q.kind === "species_key"
+		? ((a as KeyAnswer | null)?.look ?? null)
+		: null;
 }
 
 export function QuestionScene(props: ViewProps<AnyQuestion, unknown>) {
@@ -340,6 +356,8 @@ export function QuestionScene(props: ViewProps<AnyQuestion, unknown>) {
 			return <CutScene {...p} />;
 		case "species":
 			return <SpeciesScene {...p} />;
+		case "species_key":
+			return <KeyScene {...p} />;
 		case "saw_zone":
 			return null;
 	}
@@ -367,6 +385,8 @@ export function QuestionPanel(props: ViewProps<AnyQuestion, unknown>) {
 			return <SawZonePanel {...p} />;
 		case "species":
 			return <SpeciesPanel {...p} />;
+		case "species_key":
+			return <KeyPanel {...p} />;
 	}
 }
 

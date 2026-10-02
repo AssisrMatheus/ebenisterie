@@ -256,6 +256,8 @@ export type SceneSpec =
 			view: PlanViewId;
 	  }
 	// ---- Lexique ------------------------------------------------------------------------
+	/** The species identification key as a dendrogram; with `species`, that species' path is walked. */
+	| { kind: "key_map"; species?: string }
 	/** A term of the lexicon: its picture (with credit), its linked scene, or a big typographic card. */
 	| { kind: "term"; id: string }
 	/** Numbered definition cards of several terms (match steps). Tap targets = term ids. */

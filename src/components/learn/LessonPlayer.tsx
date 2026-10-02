@@ -23,6 +23,7 @@ import {
 	QuestionBoard,
 	QuestionScene,
 	hasBoard,
+	lookOf,
 	scoreOf,
 } from "#/components/play/questions";
 import { Button, Meter, markOf, PileEdges, Stars, Verdict } from "#/components/ui";
@@ -30,7 +31,7 @@ import { useTRPC } from "#/integrations/trpc/react";
 import type { ModuleId } from "#/lib/games/common";
 import { generateCutsQuestion } from "#/lib/games/cuts";
 import { generateGrainQuestion } from "#/lib/games/grain";
-import { generateSpeciesQuestion } from "#/lib/games/species";
+import { generateSpeciesItem } from "#/lib/games/species";
 import { generateToolQuestion } from "#/lib/games/tools";
 import { generateMathQuestion } from "#/lib/math/questions";
 import { generateTermQuestion } from "#/lib/terms/questions";
@@ -92,7 +93,7 @@ function makeQuestion(key: string, seed: number): AnyQuestion {
 	if (mod === "tools") return generateToolQuestion(rng, key);
 	if (mod === "math") return generateMathQuestion(rng, key);
 	if (mod === "terms") return generateTermQuestion(rng, key);
-	return generateSpeciesQuestion(rng, key, 4);
+	return generateSpeciesItem(rng, key, 4);
 }
 
 function buildQueue(lesson: Lesson, salt: number): Item[] {
@@ -707,6 +708,7 @@ function QuizStep({
 							hideNamedViews={q.kind === "naming"}
 							resetKey={q.itemKey}
 							initialView={q.kind === "angle" ? "bout" : "iso"}
+							look={lookOf(q, answer)}
 						>
 							<QuestionScene
 								q={q}

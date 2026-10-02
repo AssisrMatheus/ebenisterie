@@ -4,6 +4,7 @@ import { cutById } from "#/lib/games/cuts";
 import type { SurfaceName } from "#/lib/games/grain";
 import type { L10n } from "#/lib/i18n";
 import { m } from "#/paraglide/messages";
+import { KeyExplanation } from "#/components/species/KeyGame";
 import { isPlanQuestion, planExplain, planTips } from "#/components/plans/planQuestions";
 import { zoneName } from "#/components/learn/SawScenes";
 import { toolExplain, toolTips } from "#/components/tools/text";
@@ -54,6 +55,8 @@ export function tipsFor(q: AnyQuestion, t: T): string[] {
 		}
 		case "species":
 			return speciesById(q.answer).tips.map((x) => t(x));
+		case "species_key":
+			return [m.tip_key_1(), ...speciesById(q.answer).tips.slice(0, 2).map((x) => t(x))];
 		case "saw_zone":
 			return [m.tip_zone_1(), m.tip_zone_2(), q.target === "croute" ? m.tip_zone_3_croute() : m.tip_zone_3()];
 	}
@@ -104,6 +107,8 @@ export function Explanation({ q, t }: { q: AnyQuestion; t: T }): ReactNode {
 				</div>
 			);
 		}
+		case "species_key":
+			return <KeyExplanation q={q} t={t} />;
 		case "species": {
 			const s = speciesById(q.answer);
 			return (

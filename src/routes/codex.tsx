@@ -1,7 +1,7 @@
 import { Tabs } from "@base-ui/react/tabs";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import clsx from "clsx";
-import { Play, Search } from "lucide-react";
+import { Network, Play, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { z } from "zod";
 import { PlayScene, type SceneFrame } from "#/components/play/PlayScene";
@@ -153,6 +153,11 @@ function SpeciesTab({ id, onPick }: { id?: string; onPick: (id: string) => void 
 					<Link to="/play/$module" params={{ module: "species" }} search={{ focus: `species:${current.id}` }}>
 						<Button tone="crayon" size="sm" sound="click">
 							<Play className="size-4" /> {m.practice_this()}
+						</Button>
+					</Link>
+					<Link to="/play/$module" params={{ module: "key" }} search={{ focus: `species:key:${current.id}` }}>
+						<Button tone="sheet" size="sm" sound="click">
+							<Network className="size-4" /> {m.key_walk()}
 						</Button>
 					</Link>
 				</div>

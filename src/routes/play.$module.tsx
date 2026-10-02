@@ -17,6 +17,7 @@ import {
 	QuestionBoard,
 	QuestionScene,
 	hasBoard,
+	lookOf,
 	scoreOf,
 } from "#/components/play/questions";
 import { Button, Card, MarkRow, Meter, markOf, PileEdges, Stars, Verdict } from "#/components/ui";
@@ -24,7 +25,7 @@ import { useTRPC } from "#/integrations/trpc/react";
 import type { ModuleId } from "#/lib/games/common";
 import { CUTS_ITEM_KEYS, generateCutsQuestion } from "#/lib/games/cuts";
 import { GRAIN_ITEM_KEYS, generateGrainQuestion } from "#/lib/games/grain";
-import { generateSpeciesQuestion, SPECIES_ITEM_KEYS } from "#/lib/games/species";
+import { generateSpeciesItem, KEY_ITEM_KEYS, SPECIES_ITEM_KEYS } from "#/lib/games/species";
 import { generatePlanQuestion, PLANS_ITEM_KEYS } from "#/lib/games/plans";
 import { isPlanQuestion } from "#/components/plans/planQuestions";
 import { generateToolQuestion, isToolQuestion, TOOLS_ITEM_KEYS } from "#/lib/games/tools";
@@ -38,7 +39,7 @@ import { createRng, hashString, randomSeed, type Rng, today } from "#/lib/rng";
 import { play } from "#/lib/sfx";
 import { m } from "#/paraglide/messages";
 
-const moduleSchema = z.enum(["grain", "tools", "cuts", "species", "plans", "math", "terms", "daily"]);
+const moduleSchema = z.enum(["grain", "tools", "cuts", "species", "plans", "math", "terms", "daily", "key"]);
 type PlayModule = z.infer<typeof moduleSchema>;
 
 export const Route = createFileRoute("/play/$module")({
@@ -54,6 +55,8 @@ const TIP_COST = 3;
 const TIP_PENALTY = 0.2;
 const SESSION_LENGTH = 8;
 const DAILY_LENGTH = 6;
+/** walks through the identification key are long: fewer per session */
+const KEY_LENGTH = 5;
 
 const KEYS: Record<ModuleId, string[]> = {
 	grain: GRAIN_ITEM_KEYS,
@@ -70,7 +73,7 @@ function moduleOfQuestion(q: AnyQuestion): ModuleId {
 	if (isToolQuestion(q)) return "tools";
 	if (isMathQuestion(q)) return "math";
 	if (isTermQuestion(q)) return "terms";
-	if (q.kind === "species") return "species";
+	if (q.kind === "species" || q.kind === "species_key") return "species";
 	if (q.kind === "cut_id" || q.kind === "angle" || q.kind === "saw_zone") return "cuts";
 	return "grain";
 }
@@ -82,7 +85,7 @@ function generate(module: ModuleId, rng: Rng, key?: string): AnyQuestion {
 	if (module === "tools") return generateToolQuestion(rng, key);
 	if (module === "math") return generateMathQuestion(rng, key);
 	if (module === "terms") return generateTermQuestion(rng, key);
-	return generateSpeciesQuestion(rng, key, 4);
+	return generateSpeciesItem(rng, key, 4);
 }
 
 /** Choose item keys: mostly due/unseen ones (FSRS order), sprinkled with random picks. */
@@ -107,6 +110,7 @@ export const MODULE_TONE: Record<PlayModule, "sky" | "sun" | "leaf" | "tomato" |
 	cuts: "sun",
 	species: "leaf",
 	daily: "tomato",
+	key: "leaf",
 };
 
 export function moduleTitle(mod: PlayModule) {
@@ -124,7 +128,9 @@ export function moduleTitle(mod: PlayModule) {
 				? m.module_species()
 				: mod === "plans"
 					? m.module_plans()
-					: m.module_daily();
+					: mod === "key"
+						? m.module_key()
+						: m.module_daily();
 }
 
 interface Result {
@@ -142,8 +148,8 @@ function PlayPage() {
 
 	const queueQueries = useQuery({
 		...trpc.progress.queue.queryOptions({
-			module: module === "daily" ? "grain" : module,
-			keys: module === "daily" ? [] : KEYS[module],
+			module: module === "daily" ? "grain" : module === "key" ? "species" : module,
+			keys: module === "daily" ? [] : module === "key" ? KEY_ITEM_KEYS : KEYS[module],
 		}),
 		enabled: module !== "daily",
 		staleTime: Number.POSITIVE_INFINITY,
@@ -160,8 +166,9 @@ function PlayPage() {
 		if (!queueQueries.data) return null;
 		const rng = createRng(sessionSeed);
 		const ordered = queueQueries.data.map((x) => x.key);
-		const keys = focus ? Array.from({ length: SESSION_LENGTH }, () => focus) : pickKeys(rng, ordered, SESSION_LENGTH);
-		return keys.map((k) => generate(module, rng, k));
+		const n = module === "key" ? KEY_LENGTH : SESSION_LENGTH;
+		const keys = focus ? Array.from({ length: n }, () => focus) : pickKeys(rng, ordered, n);
+		return keys.map((k) => generate(module === "key" ? "species" : module, rng, k));
 	}, [module, queueQueries.data, sessionSeed, focus, day]);
 
 	if (module === "daily" && dailyDone.data) {
@@ -380,6 +387,7 @@ function Session({
 						hideNamedViews={q.kind === "naming"}
 						resetKey={idx}
 						initialView={q.kind === "angle" ? "bout" : "iso"}
+						look={lookOf(q, answer)}
 					>
 						<QuestionScene q={q} answer={answer} setAnswer={setAnswer} revealed={revealed} onFrame={setFrame} />
 					</PlayScene>

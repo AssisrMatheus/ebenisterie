@@ -48,6 +48,8 @@ import { createRng, hashString } from "#/lib/rng";
 import { play } from "#/lib/sfx";
 import { FurnitureStage, viewName } from "#/components/plans/planQuestions";
 import { HoldZoom } from "#/components/HoldZoom";
+import { KeyMap } from "#/components/species/KeyMap";
+import { keyPath } from "#/data/species-key";
 import { LineTypesDrawing } from "#/components/plans/LineTypesDrawing";
 import { Nomenclature } from "#/components/plans/Nomenclature";
 import { PlanView } from "#/components/plans/PlanView";
@@ -1313,6 +1315,17 @@ export function LessonScene({
 			return <WarpScene spec={spec} />;
 		case "cells":
 			return <CellsScene spec={spec} t={tap} />;
+		case "key_map":
+			return (
+				<div className="flex h-full items-center justify-center bg-stage p-4">
+					<div className="sheet w-full max-w-[560px] rounded-xl p-3">
+						<KeyMap
+							path={spec.species ? keyPath(spec.species).map((s) => s.couplet.id) : []}
+							current={spec.species ?? null}
+						/>
+					</div>
+				</div>
+			);
 		case "term": {
 			const d = termById(spec.id);
 			return d ? (
