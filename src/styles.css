@@ -1,0 +1,129 @@
+@import "@fontsource-variable/fredoka";
+@import "@fontsource-variable/nunito";
+@import "tailwindcss";
+
+@theme {
+	--font-display: "Fredoka Variable", "Nunito Variable", system-ui, sans-serif;
+	--font-sans: "Nunito Variable", system-ui, sans-serif;
+
+	--color-cream: #fff8ec;
+	--color-paper: #fffdf8;
+	--color-ink: #2b2118;
+	--color-ink-soft: #6b5a4a;
+	--color-sawdust: #f3e3c7;
+
+	--color-tomato: #ff595e;
+	--color-tomato-dark: #d63c42;
+	--color-sun: #ffca3a;
+	--color-sun-dark: #e0a800;
+	--color-leaf: #8ac926;
+	--color-leaf-dark: #5f9a0f;
+	--color-sky: #1982c4;
+	--color-sky-dark: #0f5f94;
+	--color-grape: #6a4c93;
+	--color-teal: #1fa39a;
+	--color-teal-dark: #147a73;
+	--color-rose: #ff70a6;
+	--color-rose-dark: #d94f86;
+
+	--shadow-chunky: 0 4px 0 0 rgb(0 0 0 / 0.18);
+	--shadow-chunky-sm: 0 2px 0 0 rgb(0 0 0 / 0.18);
+
+	--animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+	--animate-shake: shake 0.4s ease-in-out;
+	--animate-float: float 3s ease-in-out infinite;
+
+	@keyframes pop {
+		0% {
+			transform: scale(0.85);
+			opacity: 0;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+	@keyframes rub {
+		0%,
+		100% {
+			transform: translateX(0);
+		}
+		50% {
+			transform: translateX(-34px);
+		}
+	}
+	@keyframes shake {
+		0%,
+		100% {
+			transform: translateX(0);
+		}
+		25% {
+			transform: translateX(-6px);
+		}
+		75% {
+			transform: translateX(6px);
+		}
+	}
+	@keyframes float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-6px);
+		}
+	}
+}
+
+@layer base {
+	html,
+	body,
+	#app {
+		height: 100%;
+	}
+	body {
+		margin: 0;
+		background: var(--color-cream);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		-webkit-tap-highlight-color: transparent;
+		overscroll-behavior: none;
+	}
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+	}
+	button {
+		cursor: pointer;
+	}
+}
+
+@utility bg-workshop {
+	background-color: var(--color-cream);
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 100;
+	background: url("/textures/paper.jpg");
+	background-size: 512px;
+	mix-blend-mode: multiply;
+	opacity: 0.07;
+}
+
+@utility bg-stage {
+	background:
+		radial-gradient(ellipse at 50% 35%, #fffaf0 0%, #fbe9c8 55%, #f1d3a2 100%);
+}
+
+@utility pb-safe {
+	padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@utility pt-safe {
+	padding-top: max(0.5rem, env(safe-area-inset-top));
+}

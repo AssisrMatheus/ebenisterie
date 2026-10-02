@@ -1,0 +1,178 @@
+{
+  "basePath": "/sfx/",
+  "format": "ogg",
+  "license": "CC0 (Kenney.nl)",
+  "sounds": {
+    "click": {
+      "file": "click.ogg",
+      "volume": 0.5,
+      "duration": 0.1,
+      "description": "Button press",
+      "fallback": "mp3/click.mp3"
+    },
+    "hover": {
+      "file": "hover.ogg",
+      "volume": 0.2,
+      "duration": 0.06,
+      "description": "Very soft hover / focus tick",
+      "fallback": "mp3/hover.mp3"
+    },
+    "toggle": {
+      "file": "toggle.ogg",
+      "volume": 0.5,
+      "duration": 0.14,
+      "description": "Switch / checkbox toggle",
+      "fallback": "mp3/toggle.mp3"
+    },
+    "select": {
+      "file": "select.ogg",
+      "volume": 0.55,
+      "duration": 0.04,
+      "description": "Pick an answer option",
+      "fallback": "mp3/select.mp3"
+    },
+    "deselect": {
+      "file": "deselect.ogg",
+      "volume": 0.45,
+      "duration": 0.06,
+      "description": "Unpick an option / back",
+      "fallback": "mp3/deselect.mp3"
+    },
+    "correct": {
+      "file": "correct.ogg",
+      "volume": 0.7,
+      "duration": 0.29,
+      "description": "Correct answer (warm rising arpeggio)",
+      "fallback": "mp3/correct.mp3"
+    },
+    "wrong": {
+      "file": "wrong.ogg",
+      "volume": 0.5,
+      "duration": 0.5,
+      "description": "Wrong answer (soft low tones)",
+      "fallback": "mp3/wrong.mp3"
+    },
+    "partial": {
+      "file": "partial.ogg",
+      "volume": 0.55,
+      "duration": 0.33,
+      "description": "Partially correct (neutral 'hmm' tones)",
+      "fallback": "mp3/partial.mp3"
+    },
+    "tip": {
+      "file": "tip.ogg",
+      "volume": 0.5,
+      "duration": 0.69,
+      "description": "Hint revealed (glassy sparkle)",
+      "fallback": "mp3/tip.mp3"
+    },
+    "level_complete": {
+      "file": "level_complete.ogg",
+      "volume": 0.7,
+      "duration": 0.91,
+      "description": "Short win jingle (steel drum, 4 rising notes)",
+      "fallback": "mp3/level_complete.mp3"
+    },
+    "perfect": {
+      "file": "perfect.ogg",
+      "volume": 0.8,
+      "duration": 1.39,
+      "description": "Bigger win jingle (steel drum, full rising run)",
+      "fallback": "mp3/perfect.mp3"
+    },
+    "streak": {
+      "file": "streak.ogg",
+      "volume": 0.6,
+      "duration": 0.54,
+      "description": "Answer streak (rising power-up blip)",
+      "fallback": "mp3/streak.mp3"
+    },
+    "wood_knock": {
+      "file": "wood_knock.ogg",
+      "volume": 0.7,
+      "duration": 0.33,
+      "description": "Wood impact, medium (place/snap plank)",
+      "fallback": "mp3/wood_knock.mp3"
+    },
+    "wood_tap_1": {
+      "file": "wood_tap_1.ogg",
+      "volume": 0.6,
+      "duration": 0.27,
+      "description": "Light wood tap variant 1 (rotate/nudge plank)",
+      "fallback": "mp3/wood_tap_1.mp3"
+    },
+    "wood_tap_2": {
+      "file": "wood_tap_2.ogg",
+      "volume": 0.6,
+      "duration": 0.27,
+      "description": "Light wood tap variant 2",
+      "fallback": "mp3/wood_tap_2.mp3"
+    },
+    "wood_tap_3": {
+      "file": "wood_tap_3.ogg",
+      "volume": 0.6,
+      "duration": 0.27,
+      "description": "Light wood tap variant 3",
+      "fallback": "mp3/wood_tap_3.mp3"
+    },
+    "wood_place": {
+      "file": "wood_place.ogg",
+      "volume": 0.7,
+      "duration": 0.78,
+      "description": "Plank set down (heavier, longer)",
+      "fallback": "mp3/wood_place.mp3"
+    },
+    "whoosh": {
+      "file": "whoosh.ogg",
+      "volume": 0.35,
+      "duration": 0.35,
+      "description": "Rotation / swipe",
+      "fallback": "mp3/whoosh.mp3"
+    },
+    "page": {
+      "file": "page.ogg",
+      "volume": 0.5,
+      "duration": 0.23,
+      "description": "Page flip (next question)",
+      "fallback": "mp3/page.mp3"
+    },
+    "card_flip": {
+      "file": "card_flip.ogg",
+      "volume": 0.5,
+      "duration": 0.6,
+      "description": "Card slide/flip",
+      "fallback": "mp3/card_flip.mp3"
+    },
+    "coin": {
+      "file": "coin.ogg",
+      "volume": 0.45,
+      "duration": 0.2,
+      "description": "XP gain",
+      "fallback": "mp3/coin.mp3"
+    },
+    "error_buzz": {
+      "file": "error_buzz.ogg",
+      "volume": 0.4,
+      "duration": 0.14,
+      "description": "Soft buzz (tip costs XP / not allowed)",
+      "fallback": "mp3/error_buzz.mp3"
+    },
+    "pop": {
+      "file": "pop.ogg",
+      "volume": 0.5,
+      "duration": 0.19,
+      "description": "Soft pop (badge/toast appear)",
+      "fallback": "mp3/pop.mp3"
+    }
+  },
+  "groups": {
+    "wood_tap": [
+      "wood_tap_1",
+      "wood_tap_2",
+      "wood_tap_3"
+    ]
+  },
+  "fallbackFormat": "mp3",
+  "fallbackPath": "/sfx/mp3/",
+  "note": "Use .ogg first; use the .mp3 fallback where Ogg Vorbis can't be decoded (older iOS Safari). Howler: src:[ogg, mp3]."
+}
